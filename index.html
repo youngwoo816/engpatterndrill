@@ -470,7 +470,20 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .pksh{position:absolute;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);pointer-events:none}
 .pkc .pkgo{position:absolute;left:14px;right:14px;bottom:14px;height:44px;border-radius:13px;background:#0E1222;color:#fff;font-weight:700;font-size:15px;z-index:3;display:flex;align-items:center;justify-content:center}
 .pkc .pkgo:active{transform:scale(.98)}
-.pkfoot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:-6px 4px 0}
+.pkfoot{display:flex;justify-content:center;margin-top:-4px}
+.ordbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:99px}
+.ordbtn:active{background:var(--sunken)}
+.ordlist{list-style:none;display:flex;flex-direction:column;gap:8px;padding:14px 0 6px}
+.ordlist li{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 8px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line);user-select:none;-webkit-user-select:none;position:relative}
+.ordlist li.drag{z-index:2;box-shadow:0 0 0 2px var(--accent),0 14px 28px -10px rgba(20,26,46,.45);transition:none}
+.ordlist li.anim{transition:transform .18s}
+.ordic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(165deg,var(--p1),var(--p2))}
+.ordic img{width:32px;height:32px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.ordlist b{flex:1;font-size:15px}
+.ordn{font:700 12px/1 var(--f-mono);color:var(--muted);width:16px;text-align:center}
+.ordh{width:44px;height:44px;display:grid;place-items:center;color:var(--muted);touch-action:none;cursor:grab;border-radius:12px}
+.ordh:active{cursor:grabbing;background:var(--sunken)}
+.ordact{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 0 4px}
 .wdots{display:flex;justify-content:center;gap:6px;margin-top:-2px}
 .wdots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s,background .3s}
 .wdots i.on{width:18px;background:var(--accent)}
@@ -688,6 +701,14 @@ function toast(msg, ms=2200){ if (!msg) return; const t=$("#toast"); t.textConte
 /* ---------- storage ---------- */
 const DEFAULT = { v:2, settings:{ daily:10, rate:1, auto:true, accent:"us", voiceUS:"", voiceGB:"", theme:"system", reviewMax:20, reviewType:"mix", mode:"full", remind:{ on:false, time:"20:00", days:[0,1,2,3,4,5,6] } }, learned:{}, sessions:[], activity:{}, newBy:{}, revDone:{}, exRead:{}, onboarded:false, lastBackup:"", snooze:{}, tour:{}, profile:{ id:"", name:"" }, sync:{ on:true, last:"" } };
 let S = load();
+// 카테고리 순서: 사용자가 바꾼 순서(S.catOrder)를 CATS에 반영 → 홈 카드·진행 링·탭이 모두 같은 순서
+const CAT_DEFAULT = CATS.map(c => c.key);
+function applyCatOrder(){
+  const o = Array.isArray(S.catOrder) ? S.catOrder : [];
+  const rank = k => { const i = o.indexOf(k); return i < 0 ? 100 + CAT_DEFAULT.indexOf(k) : i; };
+  CATS.sort((a, b) => rank(a.key) - rank(b.key));
+}
+applyCatOrder();
 function normalize(o){
   const s = { ...JSON.parse(JSON.stringify(DEFAULT)), ...o };
   s.settings = { ...DEFAULT.settings, ...(o.settings||{}) };
@@ -1036,7 +1057,8 @@ function viewLearn(){
       <p class="pks">${P.sub}</p>
       <p class="pkp">${allDone ? '모든 문장 학습 완료' : `오늘 ${Math.min(tn, n)}/${n} · <b class="en">${esc(nextS.pat.p)}</b>`}</p>
       ${objs}<button class="pkgo" data-start="${k}">${label}</button></article>`; }).join("")}</div>
-    <div class="wdots" aria-hidden="true">${CATS.map(c => `<i class="${c.key === front ? 'on' : ''}"></i>`).join("")}</div>`;
+    <div class="wdots" aria-hidden="true">${CATS.map(c => `<i class="${c.key === front ? 'on' : ''}"></i>`).join("")}</div>
+    <div class="pkfoot"><button class="ordbtn" data-catorder><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>카드 순서 변경</button></div>`;
   if (due) { const now = Math.min(due, S.settings.reviewMax);
     h += `<div class="card review-card"><div class="stack" style="gap:2px"><b>복습할 문장</b><span class="muted" style="font-size:13px">${due > now ? `밀린 ${due}개 중 ${now}개` : '오늘 다시 볼 문장'}</span></div>
     <div class="row"><span class="n">${now}</span><button class="btn" data-review>복습</button></div></div>`; }
@@ -1054,6 +1076,50 @@ function wSetFront(k, smooth = true){
   const rail = $(".pkrail"), el = rail && rail.querySelector(`[data-wk="${k}"]`); if (!el) return;
   rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
   wMark(k);
+}
+// 카드 순서 변경: 손잡이를 끌어서 위아래로 옮기기
+function openCatOrder(){
+  if ($("#ordsheet")) return;
+  const el = document.createElement("div");
+  el.className = "sheet"; el.id = "ordsheet";
+  const li = c => { const P = CAT_PK[c.key] || CAT_PK.daily;
+    return `<li data-k="${c.key}"><span class="ordn"></span><span class="ordic" style="--p1:${P.p1};--p2:${P.p2}"><img src="img/3d/${P.o[1][0]}.webp" alt=""></span><b>${c.ko}</b>
+      <span class="ordh" role="button" aria-label="${c.ko} 끌어서 순서 바꾸기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg></span></li>`; };
+  el.innerHTML = `<div class="sheet-in" role="dialog" aria-label="카드 순서 변경"><div class="sheet-h"><div class="stack" style="gap:0"><b>카드 순서 변경</b><span class="muted" style="font-size:12px">오른쪽 손잡이(≡)를 끌어서 순서를 바꿔요</span></div><button class="x" data-ordclose aria-label="닫기">${ICON.x}</button></div>
+    <div class="sheet-b"><ul class="ordlist">${CATS.map(li).join("")}</ul>
+      <div class="ordact"><button class="btn line" data-ordreset>기본 순서</button><button class="btn" data-ordsave>완료</button></div></div></div>`;
+  document.body.appendChild(el); document.body.style.overflow = "hidden";
+  const list = el.querySelector(".ordlist");
+  const renum = () => list.querySelectorAll("li").forEach((x, i) => x.querySelector(".ordn").textContent = i + 1);
+  renum();
+  const close = () => { el.remove(); document.body.style.overflow = ""; };
+  el.addEventListener("click", e => {
+    if (e.target === el || e.target.closest("[data-ordclose]")) close();
+    else if (e.target.closest("[data-ordreset]")) { CAT_DEFAULT.forEach(k => list.appendChild(list.querySelector(`[data-k="${k}"]`))); renum(); }
+    else if (e.target.closest("[data-ordsave]")) {
+      S.catOrder = [...list.children].map(x => x.dataset.k); save(); applyCatOrder(); close(); render(); toast("카드 순서를 바꿨어요");
+    }
+  });
+  // 드래그: 손가락 위치를 따라 행이 움직이고, 다른 행의 가운데를 넘으면 자리를 바꿈
+  let drag = null;
+  list.addEventListener("pointerdown", e => {
+    const h = e.target.closest(".ordh"); if (!h) return;
+    e.preventDefault();
+    const row = h.closest("li");
+    drag = { row, y0: e.clientY, id: e.pointerId };
+    h.setPointerCapture(e.pointerId); row.classList.add("drag");
+  });
+  list.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { row } = drag; let dy = e.clientY - drag.y0;
+    const step = row.offsetHeight + 8;
+    const prev = row.previousElementSibling, next = row.nextElementSibling;
+    if (dy > step / 2 && next) { list.insertBefore(next, row); drag.y0 += step; dy -= step; renum(); }
+    else if (dy < -step / 2 && prev) { list.insertBefore(row, prev); drag.y0 -= step; dy += step; renum(); }
+    row.style.transform = `translateY(${dy}px)`;
+  });
+  const end = e => { if (!drag || (e && e.pointerId !== drag.id)) return; const r = drag.row; r.classList.remove("drag"); r.classList.add("anim"); r.style.transform = ""; setTimeout(() => r.classList.remove("anim"), 200); drag = null; };
+  list.addEventListener("pointerup", end); list.addEventListener("pointercancel", end);
 }
 function bindWallet(){
   const rail = $(".pkrail"); if (!rail) return;
@@ -1369,6 +1435,7 @@ function bind(r){
     const b = e.target.closest("button");
     if (!b) { const row = e.target.closest("[data-exi]"); if (row) row.classList.toggle("show"); return; }
     const d = b.dataset;
+    if ("catorder" in d) { openCatOrder(); return; }
     if ("themeToggle" in d) { S.settings.theme = isDark() ? "light" : "dark"; save(); applyTheme(); render(); }
     else if (d.front) { wSetFront(d.front); if (b.classList.contains("ring-b")) $(".pkrail")?.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
     else if (d.start) startLearn(d.start, DATA[d.start].list.length <= learnedIn(d.start) ? 0 : firstUnlearned(d.start));
@@ -1409,7 +1476,7 @@ function bind(r){
       b.disabled = true;
       restoreFromCode(code).then(j => {
         const keepRemind = S.settings.remind;
-        S = normalize(j.backup); if (keepRemind) S.settings.remind = keepRemind;
+        S = normalize(j.backup); applyCatOrder(); if (keepRemind) S.settings.remind = keepRemind;
         save(); applyTheme(); toast(`불러왔어요 (${new Date(j.updatedAt).toLocaleString("ko-KR")} 기록)`, 3500);
         if (RM().on && pushState() === "ok") remindSave();
         render();
@@ -1443,7 +1510,7 @@ function bind(r){
     }
     else if ("restore" in d) {
       try { const o = JSON.parse(decodeURIComponent(escape(atob($("#restore").value.trim()))));
-        if (!o || !o.learned) throw 0; S = normalize(o); save(); applyTheme(); toast("복원했어요"); render(); }
+        if (!o || !o.learned) throw 0; S = normalize(o); applyCatOrder(); save(); applyTheme(); toast("복원했어요"); render(); }
       catch(err){ toast("코드를 읽지 못했어요. 전체를 빠짐없이 붙여 넣었는지 확인하세요"); }
     }
     else if ("reset" in d) {
