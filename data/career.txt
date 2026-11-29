@@ -1,0 +1,606 @@
+# 자기소개
+## My name is ~ and I'm a ~ | 저는 ~이고 ~입니다 | 첫인사·자기소개
+My name is Minji, and I'm a marketing specialist. | 저는 민지이고 마케팅 전문가입니다.
+My name is Jun, and I'm a software engineer. | 저는 준이고 소프트웨어 엔지니어입니다.
+My name is Sora, and I'm a recent graduate. | 저는 소라이고 최근에 졸업했습니다.
+I'm a product designer based in Seoul. | 저는 서울에서 일하는 프로덕트 디자이너입니다.
+I'm an accountant by training. | 저는 회계를 전공한 사람입니다.
+I'm a data analyst at a fintech company. | 저는 핀테크 회사의 데이터 분석가입니다.
+Thanks for having me today. | 오늘 이렇게 불러 주셔서 감사합니다.
+It's great to finally meet you in person. | 드디어 직접 뵙게 되어 반갑습니다.
+
+## I've been working as ~ for ~ | ~로 ~째 일하고 있어요 | 경력 기간 말하기
+I've been working as a nurse for six years. | 간호사로 6년째 일하고 있어요.
+I've been working as a project manager for three years. | 프로젝트 매니저로 3년째 일하고 있어요.
+I've been working in sales for about a decade. | 영업 쪽에서 10년 정도 일했어요.
+I've been in the IT industry since 2018. | 2018년부터 IT 업계에 있었어요.
+I've worked in logistics my whole career. | 경력 내내 물류 분야에서 일했어요.
+I've been freelancing for the past two years. | 지난 2년간 프리랜서로 일했어요.
+I've been with my current company for four years. | 지금 회사에서 4년째 일하고 있어요.
+This would be my first full-time job. | 이번이 첫 정규직이 될 거예요.
+
+## I majored in ~ | ~를 전공했어요 | 학력 말하기
+I majored in business administration. | 경영학을 전공했어요.
+I majored in computer science at Korea University. | 고려대에서 컴퓨터공학을 전공했어요.
+I minored in statistics. | 통계학을 부전공했어요.
+I have a master's degree in economics. | 경제학 석사 학위가 있어요.
+I studied abroad in Canada for a year. | 캐나다에서 1년간 유학했어요.
+I graduated in February. | 2월에 졸업했어요.
+I'm currently finishing my degree. | 지금 학위를 마무리하고 있어요.
+I took a bootcamp course in web development. | 웹 개발 부트캠프 과정을 들었어요.
+
+## I'm currently responsible for ~ | 현재 ~를 담당하고 있어요 | 현재 업무 설명
+I'm currently responsible for our social media channels. | 현재 저희 SNS 채널을 담당하고 있어요.
+I'm currently responsible for a team of five. | 현재 다섯 명으로 된 팀을 맡고 있어요.
+I'm in charge of the company's payroll. | 회사 급여 업무를 맡고 있어요.
+I handle client onboarding. | 신규 고객 온보딩을 담당해요.
+I manage our vendor relationships. | 협력업체 관리를 맡고 있어요.
+I oversee the quality control process. | 품질 관리 프로세스를 총괄해요.
+My main role is to analyze sales data. | 제 주 업무는 판매 데이터 분석이에요.
+I work closely with the engineering team. | 개발팀과 긴밀하게 협업해요.
+
+## I'm interested in ~ | ~에 관심이 있어요 | 관심 분야
+I'm interested in renewable energy. | 신재생 에너지에 관심이 있어요.
+I'm interested in user experience design. | 사용자 경험 디자인에 관심이 있어요.
+I'm really passionate about education. | 교육에 정말 열정이 있어요.
+I've always been fascinated by finance. | 금융에 항상 매력을 느꼈어요.
+I'm curious about how AI can improve healthcare. | AI가 의료를 어떻게 개선할 수 있는지 궁금해요.
+I'd love to work more on the strategy side. | 전략 쪽 일을 더 해 보고 싶어요.
+I'm eager to learn more about global markets. | 글로벌 시장에 대해 더 배우고 싶어요.
+That's what got me interested in this field. | 그게 이 분야에 관심을 갖게 된 계기예요.
+
+## In my free time, I ~ | 여가 시간에는 ~해요 | 개인적인 면 소개
+In my free time, I volunteer at an animal shelter. | 여가 시간에는 유기동물 보호소에서 봉사해요.
+In my free time, I run marathons. | 여가 시간에는 마라톤을 해요.
+Outside of work, I enjoy photography. | 일 외에는 사진 찍는 걸 좋아해요.
+On weekends, I take coding classes. | 주말에는 코딩 수업을 들어요.
+I've been learning Spanish lately. | 요즘 스페인어를 배우고 있어요.
+I'm part of a book club. | 독서 모임에 참여하고 있어요.
+I write a blog about design. | 디자인에 관한 블로그를 써요.
+It helps me stay balanced. | 그게 균형을 유지하는 데 도움이 돼요.
+
+## I'm originally from ~ | 원래 ~ 출신이에요 | 출신·거주지
+I'm originally from Busan. | 원래 부산 출신이에요.
+I grew up in a small town near Daegu. | 대구 근처 작은 도시에서 자랐어요.
+I moved to Seoul for university. | 대학 때문에 서울로 왔어요.
+I've lived in Singapore for three years. | 싱가포르에서 3년 살았어요.
+I'm willing to relocate for this position. | 이 자리를 위해 이사할 의향이 있어요.
+I currently live about thirty minutes from the office. | 지금 사무실에서 30분 정도 거리에 살아요.
+I'm open to working remotely or on-site. | 재택이든 출근이든 둘 다 괜찮아요.
+I'm planning to move back to Korea next year. | 내년에 한국으로 돌아갈 계획이에요.
+
+## I'd describe myself as ~ | 저는 ~한 사람이라고 생각해요 | 성격 표현
+I'd describe myself as detail-oriented. | 저는 꼼꼼한 사람이라고 생각해요.
+I'd describe myself as a team player. | 저는 팀워크를 중시하는 사람이라고 생각해요.
+My friends would say I'm calm under pressure. | 친구들은 제가 압박 속에서도 침착하다고 할 거예요.
+My coworkers often call me the problem solver. | 동료들은 저를 해결사라고 자주 불러요.
+I'm the type of person who plans ahead. | 저는 미리 계획하는 타입이에요.
+I'm very organized and reliable. | 저는 체계적이고 믿을 만한 사람이에요.
+I'm naturally curious. | 저는 원래 호기심이 많아요.
+I'm a fast learner. | 저는 배우는 속도가 빨라요.
+
+# 경력·강점 설명
+## I'm good at ~ | ~를 잘해요 | 강점 말하기
+I'm good at explaining complex ideas simply. | 복잡한 내용을 쉽게 설명하는 걸 잘해요.
+I'm good at managing tight deadlines. | 빠듯한 마감을 관리하는 걸 잘해요.
+I'm really good with numbers. | 숫자에 정말 강해요.
+I'm good at building relationships with clients. | 고객과 관계를 쌓는 걸 잘해요.
+I'm skilled in Python and SQL. | 파이썬과 SQL을 잘 다뤄요.
+I'm fluent in Korean and English. | 한국어와 영어가 유창해요.
+I'm comfortable speaking in front of large groups. | 많은 사람 앞에서 말하는 게 편해요.
+I'm strong at prioritizing tasks. | 업무 우선순위를 잘 정해요.
+
+## One of my strengths is ~ | 제 강점 중 하나는 ~예요 | 강점 강조
+One of my strengths is my attention to detail. | 제 강점 중 하나는 꼼꼼함이에요.
+One of my strengths is adaptability. | 제 강점 중 하나는 적응력이에요.
+My biggest strength is communication. | 제 가장 큰 강점은 소통 능력이에요.
+I think my greatest asset is persistence. | 제 가장 큰 자산은 끈기라고 생각해요.
+What sets me apart is my global experience. | 저를 차별화하는 건 해외 경험이에요.
+I bring a unique mix of tech and business skills. | 저는 기술과 비즈니스 역량을 독특하게 겸비하고 있어요.
+That's where I can add the most value. | 그 부분에서 제가 가장 큰 가치를 더할 수 있어요.
+People often come to me for advice on that. | 사람들이 그 부분에 대해 저한테 조언을 자주 구해요.
+
+## I have experience in ~ | ~ 경험이 있어요 | 경험 말하기
+I have experience in B2B sales. | B2B 영업 경험이 있어요.
+I have experience in launching mobile apps. | 모바일 앱 출시 경험이 있어요.
+I have some experience with digital advertising. | 디지털 광고 경험이 좀 있어요.
+I have hands-on experience with cloud servers. | 클라우드 서버를 직접 다뤄 본 경험이 있어요.
+I've worked with international clients before. | 해외 고객과 일해 본 적이 있어요.
+I've led several cross-functional projects. | 여러 부서가 함께하는 프로젝트를 여러 번 이끌었어요.
+I have a background in finance. | 금융 쪽 배경이 있어요.
+I don't have direct experience, but I'm a quick learner. | 직접 해 본 경험은 없지만 빨리 배워요.
+
+## I was able to ~ | ~할 수 있었어요 | 성과 말하기
+I was able to cut costs by twenty percent. | 비용을 20% 줄일 수 있었어요.
+I was able to double our user base in a year. | 1년 만에 사용자 수를 두 배로 늘릴 수 있었어요.
+I managed to close the biggest deal of the quarter. | 분기 최대 규모 계약을 성사시켰어요.
+I helped reduce customer complaints by half. | 고객 불만을 절반으로 줄이는 데 기여했어요.
+We finished the project two weeks ahead of schedule. | 프로젝트를 일정보다 2주 일찍 끝냈어요.
+I was promoted within my first year. | 입사 첫해에 승진했어요.
+I won the employee of the year award. | 올해의 직원상을 받았어요.
+My work increased sales by fifteen percent. | 제 업무로 매출이 15% 늘었어요.
+
+## I led ~ | ~를 이끌었어요 | 리더십 경험
+I led a team of eight developers. | 개발자 여덟 명으로 된 팀을 이끌었어요.
+I led the redesign of our website. | 웹사이트 리뉴얼을 주도했어요.
+I took the lead on the merger project. | 합병 프로젝트를 주도했어요.
+I was in charge of training new hires. | 신입사원 교육을 맡았어요.
+I coordinated a launch event for two hundred people. | 200명 규모의 출시 행사를 총괄했어요.
+I mentored three junior designers. | 주니어 디자이너 세 명을 멘토링했어요.
+I stepped up when my manager was on leave. | 팀장님이 휴직했을 때 제가 나서서 맡았어요.
+I had to make a tough call. | 어려운 결정을 내려야 했어요.
+
+## I learned how to ~ | ~하는 법을 배웠어요 | 배운 점
+I learned how to manage my time better. | 시간 관리를 더 잘하는 법을 배웠어요.
+I learned how to handle difficult customers. | 까다로운 고객을 대하는 법을 배웠어요.
+I learned the importance of clear communication. | 명확한 소통의 중요성을 배웠어요.
+That experience taught me to stay flexible. | 그 경험으로 유연하게 대처하는 법을 배웠어요.
+I realized I needed to delegate more. | 업무를 더 위임해야 한다는 걸 깨달았어요.
+It was a great learning experience. | 정말 많이 배운 경험이었어요.
+I picked up a lot of new skills there. | 거기서 새로운 기술을 많이 익혔어요.
+Looking back, I'd do it differently now. | 돌이켜 보면 지금이라면 다르게 할 거예요.
+
+## I'm certified in ~ | ~ 자격증이 있어요 | 자격·기술
+I'm certified in project management. | 프로젝트 관리 자격증이 있어요.
+I have a CPA license. | 공인회계사 자격증이 있어요.
+I have an AWS certification. | AWS 자격증이 있어요.
+I'm proficient in Excel and PowerPoint. | 엑셀과 파워포인트를 능숙하게 다뤄요.
+I'm familiar with Figma and Adobe tools. | 피그마와 어도비 툴에 익숙해요.
+I'm currently studying for the TOEIC. | 지금 토익을 준비하고 있어요.
+I scored nine hundred on the TOEIC. | 토익 900점을 받았어요.
+I'm working toward an MBA. | MBA 과정을 밟고 있어요.
+
+## I've worked on ~ | ~를 해 봤어요 | 프로젝트 소개
+I've worked on several e-commerce projects. | 이커머스 프로젝트를 여러 개 해 봤어요.
+I've worked on a mobile banking app. | 모바일 뱅킹 앱 작업을 해 봤어요.
+I've been involved in product launches. | 제품 출시에 참여해 봤어요.
+I contributed to an open-source project. | 오픈소스 프로젝트에 기여했어요.
+I built our internal dashboard from scratch. | 사내 대시보드를 처음부터 만들었어요.
+I helped set up the company's first CRM. | 회사의 첫 CRM 구축을 도왔어요.
+I was part of the team that expanded into Japan. | 일본 진출을 맡은 팀의 일원이었어요.
+I can walk you through my portfolio. | 제 포트폴리오를 설명해 드릴게요.
+
+## I'm used to ~ | ~에 익숙해요 | 업무 환경 적응
+I'm used to working under pressure. | 압박 속에서 일하는 데 익숙해요.
+I'm used to working with remote teams. | 원격 팀과 일하는 데 익숙해요.
+I'm used to fast-paced environments. | 빠르게 돌아가는 환경에 익숙해요.
+I'm comfortable working independently. | 혼자서 일하는 것도 편해요.
+I'm used to juggling multiple projects. | 여러 프로젝트를 동시에 하는 데 익숙해요.
+I don't mind traveling for work. | 출장 다니는 거 괜찮아요.
+I'm flexible with my working hours. | 근무 시간은 유연하게 맞출 수 있어요.
+I adapt quickly to new tools. | 새로운 툴에 빨리 적응해요.
+
+## My weakness is ~, but ~ | 제 약점은 ~지만 ~ | 약점 말하기
+My weakness is public speaking, but I'm working on it. | 제 약점은 발표지만 개선하고 있어요.
+I sometimes take on too much, so I've learned to say no. | 가끔 일을 너무 많이 맡아서 거절하는 법을 배웠어요.
+I tend to be a perfectionist. | 완벽주의 성향이 좀 있어요.
+I used to struggle with delegating. | 예전엔 업무 위임을 어려워했어요.
+I'm not very experienced with budgeting yet. | 아직 예산 관리 경험은 많지 않아요.
+I'm improving my presentation skills through a course. | 강의를 들으며 발표 실력을 키우고 있어요.
+Now I use a task list to stay on track. | 지금은 할 일 목록으로 진행 상황을 관리해요.
+I've gotten much better at it over time. | 시간이 지나면서 훨씬 나아졌어요.
+
+# 면접 질문 답변
+## The reason I applied is ~ | 지원한 이유는 ~예요 | 지원 동기
+The reason I applied is your focus on innovation. | 지원한 이유는 귀사의 혁신 중심 문화 때문이에요.
+I applied because I love your products. | 귀사 제품을 정말 좋아해서 지원했어요.
+I've admired your company for a long time. | 오랫동안 귀사를 동경해 왔어요.
+Your mission really resonates with me. | 귀사의 미션에 크게 공감해요.
+This role matches my skills perfectly. | 이 직무는 제 역량과 딱 맞아요.
+I'm looking for a place where I can grow. | 성장할 수 있는 곳을 찾고 있어요.
+I want to make a bigger impact. | 더 큰 영향력을 만들고 싶어요.
+I heard great things about your team culture. | 팀 문화에 대해 좋은 얘기를 많이 들었어요.
+
+## I'm looking for ~ | ~를 찾고 있어요 | 이직 사유
+I'm looking for new challenges. | 새로운 도전을 찾고 있어요.
+I'm looking for a role with more responsibility. | 책임이 더 큰 자리를 찾고 있어요.
+I'm ready for the next step in my career. | 커리어의 다음 단계로 갈 준비가 됐어요.
+I feel like I've stopped growing in my current job. | 지금 직장에서는 성장이 멈춘 느낌이에요.
+My company is going through a restructuring. | 회사가 구조조정 중이에요.
+I want to move into a management position. | 관리직으로 가고 싶어요.
+I'd like to work in a more international environment. | 좀 더 국제적인 환경에서 일하고 싶어요.
+I want to focus more on product development. | 제품 개발에 더 집중하고 싶어요.
+
+## In five years, I see myself ~ | 5년 후에 저는 ~하고 있을 거예요 | 미래 목표
+In five years, I see myself leading a team. | 5년 후에는 팀을 이끌고 있을 거예요.
+In five years, I see myself as an expert in this field. | 5년 후에는 이 분야의 전문가가 되어 있을 거예요.
+My long-term goal is to become a director. | 장기적인 목표는 이사가 되는 거예요.
+I hope to grow with the company. | 회사와 함께 성장하고 싶어요.
+I'd like to mentor others someday. | 언젠가 다른 사람들을 멘토링하고 싶어요.
+I want to deepen my technical expertise. | 기술 전문성을 더 깊게 쌓고 싶어요.
+I'm aiming to work on global projects. | 글로벌 프로젝트를 하는 게 목표예요.
+I want to keep learning and growing here. | 여기서 계속 배우고 성장하고 싶어요.
+
+## There was a time when ~ | ~했던 적이 있어요 | 경험 사례 답변
+There was a time when a client cancelled at the last minute. | 고객이 막판에 취소했던 적이 있어요.
+There was a time when our server went down during a launch. | 출시 중에 서버가 다운된 적이 있어요.
+At my last job, we had a major deadline issue. | 지난 직장에서 큰 마감 문제가 있었어요.
+The situation was that our budget was cut in half. | 상황은 예산이 반으로 줄어든 거였어요.
+My task was to fix it within a week. | 제 임무는 일주일 안에 그걸 해결하는 거였어요.
+So I set up daily check-ins with the team. | 그래서 팀과 매일 점검 회의를 잡았어요.
+As a result, we delivered on time. | 그 결과 제때 납품했어요.
+In the end, the client renewed their contract. | 결국 고객이 계약을 갱신했어요.
+
+## I handled it by ~ | ~해서 해결했어요 | 문제 해결 답변
+I handled it by talking to each person separately. | 한 명씩 따로 이야기해서 해결했어요.
+I handled it by breaking the project into smaller tasks. | 프로젝트를 작은 업무로 나눠서 해결했어요.
+I resolved the conflict by finding common ground. | 공통점을 찾아서 갈등을 해결했어요.
+I stayed calm and listened to the customer. | 침착하게 고객의 말을 들었어요.
+I asked my manager for guidance. | 팀장님께 조언을 구했어요.
+I gathered data to support my decision. | 결정을 뒷받침할 데이터를 모았어요.
+I took responsibility for the mistake. | 실수에 대해 책임을 졌어요.
+We came up with a solution together. | 같이 해결책을 찾았어요.
+
+## That's a great question ~ | 좋은 질문이네요 ~ | 답변 시간 벌기
+That's a great question. | 좋은 질문이네요.
+Let me think about that for a second. | 잠깐 생각해 볼게요.
+That's a tough one. | 어려운 질문이네요.
+I haven't thought about it that way before. | 그렇게는 생각해 본 적이 없네요.
+Could you repeat the question? | 질문을 다시 한번 말씀해 주시겠어요?
+Do you mean in my current role? | 지금 직무에서 말씀하시는 건가요?
+Let me give you an example. | 예를 하나 들어 볼게요.
+To be honest, I'm not completely sure. | 솔직히 말씀드리면 확실하진 않아요.
+
+## I work best when ~ | 저는 ~할 때 일이 가장 잘돼요 | 업무 스타일
+I work best when I have clear goals. | 저는 목표가 명확할 때 일이 가장 잘돼요.
+I work best when I can collaborate with others. | 저는 다른 사람과 협업할 때 일이 가장 잘돼요.
+I prefer to get feedback early and often. | 피드백을 일찍, 자주 받는 걸 선호해요.
+I like to plan my week on Monday mornings. | 월요일 아침에 한 주 계획을 세우는 걸 좋아해요.
+I'm most productive in the morning. | 오전에 가장 생산적이에요.
+I like having a mix of teamwork and solo work. | 팀 업무와 혼자 하는 일이 섞여 있는 게 좋아요.
+I value open communication. | 열린 소통을 중요하게 생각해요.
+I try to keep my manager updated regularly. | 팀장님께 정기적으로 진행 상황을 공유하려고 해요.
+
+## I'd be a good fit because ~ | ~라서 제가 잘 맞을 거예요 | 적합성 어필
+I'd be a good fit because I share your values. | 귀사의 가치관을 공유하고 있어서 제가 잘 맞을 거예요.
+I'd be a good fit because I have the exact experience you need. | 필요로 하시는 경험을 제가 정확히 갖고 있어서 잘 맞을 거예요.
+I can hit the ground running. | 바로 실무에 투입될 수 있어요.
+I already know your market well. | 귀사의 시장을 이미 잘 알고 있어요.
+I think my skills would complement your team. | 제 역량이 팀에 보탬이 될 거라고 생각해요.
+I'm confident I can contribute from day one. | 첫날부터 기여할 자신이 있어요.
+I'm genuinely excited about this opportunity. | 이번 기회에 정말 설레요.
+I'm very motivated to succeed in this role. | 이 직무에서 성과를 내고 싶은 의욕이 커요.
+
+## I left my last job because ~ | ~ 때문에 전 직장을 그만뒀어요 | 퇴사 사유
+I left my last job because the company closed. | 회사가 문을 닫아서 전 직장을 그만뒀어요.
+I left my last job to go back to school. | 다시 공부하려고 전 직장을 그만뒀어요.
+I took some time off to care for my family. | 가족을 돌보느라 잠시 쉬었어요.
+My contract ended in March. | 3월에 계약이 끝났어요.
+I wanted to change careers. | 직종을 바꾸고 싶었어요.
+I was looking for better work-life balance. | 일과 삶의 균형을 더 원했어요.
+The position was eliminated. | 그 직책이 없어졌어요.
+I left on good terms with my manager. | 팀장님과 좋게 마무리하고 나왔어요.
+
+## I'm available to start ~ | ~부터 근무 가능해요 | 입사 가능 시기
+I'm available to start next month. | 다음 달부터 근무 가능해요.
+I'm available to start immediately. | 바로 근무 가능해요.
+I need to give two weeks' notice. | 2주 전에 퇴사 통보를 해야 해요.
+I can start on the first of June. | 6월 1일부터 시작할 수 있어요.
+My notice period is one month. | 제 퇴사 통보 기간은 한 달이에요.
+I'm flexible on the start date. | 입사일은 조율 가능해요.
+I'd need a few weeks to wrap things up. | 정리하는 데 몇 주 필요해요.
+Is there a preferred start date? | 원하시는 입사일이 있나요?
+
+# 면접관에게 질문하기
+## Could you tell me more about ~? | ~에 대해 좀 더 말씀해 주시겠어요? | 직무 질문
+Could you tell me more about the team? | 팀에 대해 좀 더 말씀해 주시겠어요?
+Could you tell me more about the day-to-day responsibilities? | 일상 업무에 대해 좀 더 말씀해 주시겠어요?
+Could you tell me more about the company culture? | 회사 문화에 대해 좀 더 말씀해 주시겠어요?
+Can you describe a typical day in this role? | 이 직무의 일반적인 하루를 설명해 주시겠어요?
+Who would I be reporting to? | 제가 누구에게 보고하게 되나요?
+How big is the team? | 팀 규모가 어떻게 되나요?
+Is this a new position? | 새로 생긴 자리인가요?
+What tools does the team use? | 팀에서 어떤 툴을 쓰나요?
+
+## What does success look like ~? | ~ 성공의 기준은 뭔가요? | 기대치 질문
+What does success look like in this role? | 이 직무에서 성공의 기준은 뭔가요?
+What would you expect me to achieve in the first three months? | 첫 3개월 동안 어떤 성과를 기대하세요?
+How is performance measured here? | 여기서는 성과를 어떻게 평가하나요?
+What are the biggest challenges for this position? | 이 자리의 가장 큰 과제는 뭔가요?
+What qualities do your top performers share? | 고성과자들의 공통점은 뭔가요?
+What are the team's goals for this year? | 올해 팀 목표는 뭔가요?
+What projects would I be working on first? | 처음엔 어떤 프로젝트를 맡게 되나요?
+How do you support new employees? | 신입 직원은 어떻게 지원하시나요?
+
+## Are there opportunities for ~? | ~ 기회가 있나요? | 성장 기회 질문
+Are there opportunities for professional development? | 직무 역량을 키울 기회가 있나요?
+Are there opportunities for promotion? | 승진 기회가 있나요?
+Do you offer training programs? | 교육 프로그램이 있나요?
+Is there a mentorship program? | 멘토링 프로그램이 있나요?
+Can I work on projects in other teams? | 다른 팀 프로젝트에도 참여할 수 있나요?
+Do employees get to work abroad? | 직원들이 해외 근무를 할 기회가 있나요?
+Is there a budget for conferences? | 컨퍼런스 참석 예산이 있나요?
+How have people grown in this role before? | 이전에 이 자리에 있던 분들은 어떻게 성장했나요?
+
+## What's the next step ~? | 다음 단계는 뭔가요? | 채용 절차 질문
+What's the next step in the process? | 채용 절차의 다음 단계는 뭔가요?
+When can I expect to hear back? | 언제쯤 연락을 받을 수 있을까요?
+How many rounds of interviews are there? | 면접이 몇 차까지 있나요?
+Is there a test or assignment? | 시험이나 과제가 있나요?
+Who will I meet in the next round? | 다음 면접에서는 누구를 만나게 되나요?
+Should I prepare anything for the next interview? | 다음 면접에 준비할 게 있을까요?
+Is there anything else you need from me? | 제가 더 드려야 할 게 있을까요?
+Do you have any concerns about my background? | 제 경력에 대해 우려되는 점이 있으신가요?
+
+## How would you describe ~? | ~를 어떻게 설명하시겠어요? | 회사·리더 질문
+How would you describe the work culture here? | 이곳의 업무 문화를 어떻게 설명하시겠어요?
+How would you describe your management style? | 본인의 관리 스타일을 어떻게 설명하시겠어요?
+What do you enjoy most about working here? | 여기서 일하면서 가장 좋은 점은 뭔가요?
+How does the team usually communicate? | 팀은 주로 어떻게 소통하나요?
+How do you handle disagreements on the team? | 팀 내 의견 차이는 어떻게 해결하세요?
+What's the work-life balance like? | 일과 삶의 균형은 어떤가요?
+How often does the team meet? | 팀 회의는 얼마나 자주 하나요?
+What makes this company different from competitors? | 경쟁사와 비교해 이 회사만의 차별점은 뭔가요?
+
+## Is it possible to ~? | ~하는 게 가능한가요? | 근무 조건 질문
+Is it possible to work from home? | 재택근무가 가능한가요?
+Is it possible to have flexible hours? | 유연 근무가 가능한가요?
+Is there a hybrid option? | 하이브리드 근무 옵션이 있나요?
+How many days a week are in the office? | 일주일에 며칠 출근하나요?
+Is overtime common? | 야근이 잦은 편인가요?
+How much travel does this role involve? | 이 직무는 출장이 얼마나 있나요?
+Where is the office located? | 사무실은 어디에 있나요?
+Do you sponsor work visas? | 취업 비자를 지원해 주시나요?
+
+## Thank you for ~ | ~ 감사합니다 | 면접 마무리
+Thank you for your time today. | 오늘 시간 내 주셔서 감사합니다.
+Thank you for the opportunity to interview. | 면접 기회를 주셔서 감사합니다.
+I really enjoyed our conversation. | 오늘 대화 정말 즐거웠습니다.
+I'm even more excited about the role now. | 이 직무가 더욱 기대됩니다.
+I look forward to hearing from you. | 연락 기다리겠습니다.
+Please let me know if you need anything else. | 더 필요한 게 있으면 말씀해 주세요.
+It was a pleasure meeting the team. | 팀원분들을 만나서 반가웠습니다.
+Have a great rest of your day. | 남은 하루 잘 보내세요.
+
+# 연봉·조건 협상
+## I'm looking for a salary of ~ | 희망 연봉은 ~예요 | 희망 연봉 말하기
+I'm looking for a salary of around sixty thousand dollars. | 희망 연봉은 6만 달러 정도예요.
+I'm looking for a salary in the range of fifty to sixty million won. | 희망 연봉은 5천에서 6천만 원 사이예요.
+My expected salary is negotiable. | 희망 연봉은 협의 가능해요.
+I'm currently making fifty million won. | 지금 연봉은 5천만 원이에요.
+I'd like to know the salary range for this role. | 이 직무의 연봉 범위를 알고 싶어요.
+Based on my research, the market rate is higher. | 제가 알아본 바로는 시장 수준이 더 높아요.
+I'm open to discussing the numbers. | 금액에 대해서는 논의할 수 있어요.
+I'd prefer to hear your offer first. | 먼저 제안을 들어 보고 싶어요.
+
+## Would it be possible to ~? | ~하는 게 가능할까요? | 조건 조정 요청
+Would it be possible to increase the base salary? | 기본급을 올리는 게 가능할까요?
+Would it be possible to get a signing bonus? | 입사 보너스를 받는 게 가능할까요?
+Could we revisit the salary in six months? | 6개월 후에 연봉을 다시 논의할 수 있을까요?
+Is there any flexibility on the offer? | 제안에 조정 여지가 있을까요?
+Would you consider more vacation days instead? | 대신 휴가를 더 주실 수 있을까요?
+Could the start date be pushed back a week? | 입사일을 일주일 미룰 수 있을까요?
+Is the salary package negotiable? | 연봉 패키지는 협상 가능한가요?
+Can we meet somewhere in the middle? | 중간 선에서 맞출 수 있을까요?
+
+## What benefits ~? | 어떤 복리후생이 ~? | 복리후생 질문
+What benefits does the company offer? | 회사에서 어떤 복리후생을 제공하나요?
+Does the package include health insurance? | 패키지에 건강보험이 포함되나요?
+How many vacation days do I get? | 연차는 며칠인가요?
+Is there a retirement plan? | 퇴직연금 제도가 있나요?
+Do you offer stock options? | 스톡옵션을 주나요?
+Is there a performance bonus? | 성과급이 있나요?
+Do you cover relocation costs? | 이사 비용을 지원해 주나요?
+Is lunch provided? | 점심이 제공되나요?
+
+## I appreciate the offer, but ~ | 제안은 감사하지만 ~ | 정중한 협상
+I appreciate the offer, but I was hoping for a bit more. | 제안은 감사하지만 조금 더 기대했어요.
+I appreciate the offer, but I need some time to think. | 제안은 감사하지만 생각할 시간이 좀 필요해요.
+Thank you for the offer. I'm very excited about it. | 제안 감사합니다. 정말 기대돼요.
+I have another offer that's a little higher. | 조금 더 높은 다른 제안을 받았어요.
+I'd love to make this work. | 꼭 성사되면 좋겠어요.
+Is this your best offer? | 이게 최선의 제안인가요?
+I'm sure we can find a number that works for both of us. | 서로 만족할 금액을 찾을 수 있을 거라고 생각해요.
+Could I get the offer in writing? | 제안 내용을 서면으로 받을 수 있을까요?
+
+## Can I have until ~ to decide? | ~까지 결정해도 될까요? | 결정 시간 요청
+Can I have until Friday to decide? | 금요일까지 결정해도 될까요?
+Can I have a few days to think it over? | 며칠 생각해 볼 시간을 주실 수 있을까요?
+When do you need my answer by? | 언제까지 답변드려야 하나요?
+I'd like to discuss it with my family first. | 먼저 가족과 상의해 보고 싶어요.
+I'll get back to you by Monday. | 월요일까지 연락드릴게요.
+I need to review the contract carefully. | 계약서를 꼼꼼히 검토해야 해요.
+Can I ask a few more questions before I decide? | 결정하기 전에 몇 가지 더 여쭤봐도 될까요?
+I'm happy to accept the offer. | 기꺼이 제안을 수락할게요.
+
+## Is ~ included? | ~가 포함돼 있나요? | 계약 조건 확인
+Is the bonus included in that number? | 그 금액에 보너스가 포함돼 있나요?
+Is that before or after tax? | 그건 세전인가요, 세후인가요?
+Is there a probation period? | 수습 기간이 있나요?
+How long is the probation period? | 수습 기간은 얼마나 되나요?
+Is this a permanent or contract position? | 정규직인가요, 계약직인가요?
+How often are salaries reviewed? | 연봉 재협상은 얼마나 자주 하나요?
+Is overtime paid? | 초과근무 수당이 나오나요?
+When is payday? | 급여일이 언제예요?
+
+## I'd like to discuss ~ | ~에 대해 이야기하고 싶어요 | 연봉 인상 요청
+I'd like to discuss my salary. | 제 연봉에 대해 이야기하고 싶어요.
+I'd like to discuss a possible promotion. | 승진 가능성에 대해 이야기하고 싶어요.
+Do you have a few minutes to talk about my role? | 제 역할에 대해 잠깐 이야기할 시간 있으세요?
+I've taken on a lot more responsibility this year. | 올해 책임이 훨씬 많아졌어요.
+I believe my performance justifies a raise. | 제 성과라면 연봉 인상이 타당하다고 생각해요.
+I brought in three new major clients. | 주요 신규 고객을 세 곳 유치했어요.
+What would I need to do to get promoted? | 승진하려면 뭘 해야 할까요?
+Can we set clear goals for my next review? | 다음 평가를 위한 명확한 목표를 정할 수 있을까요?
+
+## I'm happy to ~ | 기꺼이 ~할게요 | 협상 양보·수락
+I'm happy to start on a lower salary if there's a review in six months. | 6개월 뒤 재검토가 있다면 낮은 연봉으로 시작해도 괜찮아요.
+I'm happy to come in three days a week. | 주 3일 출근은 괜찮아요.
+I'm willing to be flexible on the start date. | 입사일은 유연하게 맞출 수 있어요.
+That sounds fair to me. | 그 정도면 공정한 것 같아요.
+I think that works for me. | 저는 그거 괜찮아요.
+Let's go with that. | 그렇게 하죠.
+I can accept that. | 그건 받아들일 수 있어요.
+Thank you for working with me on this. | 조율해 주셔서 감사합니다.
+
+# 직장 생활·커리어
+## I just started at ~ | ~에 막 입사했어요 | 입사 소식
+I just started at a startup. | 스타트업에 막 입사했어요.
+I just started at a new company last week. | 지난주에 새 회사에 막 입사했어요.
+I got the job! | 저 합격했어요!
+I got an offer from Samsung. | 삼성에서 합격 통보를 받았어요.
+I'm starting my new job on Monday. | 월요일부터 새 직장에 출근해요.
+Today's my first day. | 오늘 첫 출근이에요.
+I'm still getting used to everything. | 아직 모든 게 적응 중이에요.
+Everyone here has been really welcoming. | 여기 다들 정말 따뜻하게 맞아 줬어요.
+
+## I'm thinking about ~ | ~를 생각 중이에요 | 커리어 고민
+I'm thinking about changing jobs. | 이직을 생각 중이에요.
+I'm thinking about going back to school. | 다시 공부할까 생각 중이에요.
+I'm thinking about switching to a different industry. | 다른 업계로 옮길까 생각 중이에요.
+I'm considering starting my own business. | 창업을 고려하고 있어요.
+I'm not sure if I should take the offer. | 그 제안을 받아들여야 할지 모르겠어요.
+I've been job hunting for a few months. | 몇 달째 구직 중이에요.
+I'm weighing my options. | 여러 선택지를 따져 보고 있어요.
+I need a change of pace. | 변화가 필요해요.
+
+## I got promoted to ~ | ~로 승진했어요 | 승진·인사 이동
+I got promoted to senior manager. | 수석 매니저로 승진했어요.
+I got promoted to team lead last month. | 지난달에 팀장으로 승진했어요.
+I'm being transferred to the London office. | 런던 지사로 발령 났어요.
+I moved to the marketing department. | 마케팅 부서로 옮겼어요.
+I'm taking over my boss's role. | 상사의 역할을 이어받게 됐어요.
+I've been put in charge of a new project. | 새 프로젝트를 맡게 됐어요.
+I'm now managing my own team. | 이제 제 팀을 관리해요.
+Congratulations on your promotion! | 승진 축하해요!
+
+## I'm going to resign ~ | ~ 퇴사하려고 해요 | 퇴사 의사 전달
+I'm going to resign at the end of the month. | 이달 말에 퇴사하려고 해요.
+I've decided to leave the company. | 회사를 떠나기로 결정했어요.
+I wanted to tell you in person. | 직접 말씀드리고 싶었어요.
+I've accepted an offer from another company. | 다른 회사의 제안을 수락했어요.
+This is my official two weeks' notice. | 정식으로 2주 전 퇴사 통보를 드립니다.
+My last day will be the fifteenth. | 제 마지막 근무일은 15일이에요.
+I'll make sure the handover goes smoothly. | 인수인계가 원활하게 되도록 할게요.
+I've learned so much working here. | 여기서 일하면서 정말 많이 배웠어요.
+
+## Could you write me ~? | ~를 써 주실 수 있나요? | 추천서·서류 요청
+Could you write me a letter of recommendation? | 추천서를 써 주실 수 있나요?
+Could you be a reference for me? | 제 추천인이 되어 주실 수 있나요?
+Would you mind if I listed you as a reference? | 추천인으로 적어도 괜찮을까요?
+Could I get a certificate of employment? | 재직증명서를 받을 수 있을까요?
+I need a copy of my contract. | 계약서 사본이 필요해요.
+Could you look over my resume? | 제 이력서를 한번 봐 주시겠어요?
+Can you give me feedback on my cover letter? | 자기소개서에 대해 피드백 주실 수 있나요?
+Could you endorse me on LinkedIn? | 링크드인에서 저를 추천해 주실 수 있나요?
+
+## I'd like to get feedback on ~ | ~에 대한 피드백을 받고 싶어요 | 피드백 요청
+I'd like to get feedback on my presentation. | 제 발표에 대한 피드백을 받고 싶어요.
+I'd like to get feedback on my performance this quarter. | 이번 분기 제 성과에 대한 피드백을 받고 싶어요.
+What could I do better? | 제가 뭘 더 잘할 수 있을까요?
+Is there anything I should focus on? | 제가 집중해야 할 부분이 있을까요?
+How am I doing so far? | 지금까지 제가 잘하고 있나요?
+I'd appreciate your honest opinion. | 솔직한 의견 주시면 감사하겠어요.
+Thanks for the feedback. That's really helpful. | 피드백 감사해요. 정말 도움이 돼요.
+I'll work on that. | 그 부분 개선할게요.
+
+## I'm working on ~ | ~를 키우고 있어요 | 자기계발
+I'm working on my leadership skills. | 리더십을 키우고 있어요.
+I'm working on improving my English. | 영어 실력을 키우고 있어요.
+I'm taking an online course in data science. | 데이터 사이언스 온라인 강의를 듣고 있어요.
+I'm preparing for a certification exam. | 자격증 시험을 준비하고 있어요.
+I try to read one business book a month. | 한 달에 비즈니스 책 한 권은 읽으려고 해요.
+I go to industry meetups to network. | 인맥을 쌓으려고 업계 모임에 나가요.
+I'm updating my portfolio. | 포트폴리오를 업데이트하고 있어요.
+I set aside time every week for learning. | 매주 공부할 시간을 따로 떼어 둬요.
+
+## What do you do ~? | ~ 무슨 일 하세요? | 네트워킹 대화
+What do you do for a living? | 무슨 일 하세요?
+What do you do at your company? | 회사에서 무슨 일 하세요?
+How did you get into this field? | 이 분야엔 어떻게 들어오셨어요?
+How long have you been in the industry? | 업계에 계신 지 얼마나 되셨어요?
+What do you like most about your job? | 하시는 일에서 뭐가 제일 좋으세요?
+Is your company hiring right now? | 지금 회사에서 채용하나요?
+Do you have any advice for someone starting out? | 이제 시작하는 사람에게 조언해 주실 게 있나요?
+Can I connect with you on LinkedIn? | 링크드인으로 연결해도 될까요?
+
+## I'm on ~ leave | ~ 휴가 중이에요 | 휴직·휴가
+I'm on maternity leave. | 출산 휴가 중이에요.
+I'm on paternity leave until March. | 3월까지 육아 휴직 중이에요.
+I'm taking a sabbatical. | 안식 휴가를 갖고 있어요.
+I'm taking some time off between jobs. | 이직 사이에 잠시 쉬고 있어요.
+I'm using my remaining vacation days. | 남은 연차를 쓰고 있어요.
+I'm on sick leave this week. | 이번 주에 병가 중이에요.
+I'll be back at work next month. | 다음 달에 복귀해요.
+Who's covering for you while you're away? | 자리 비운 동안 누가 대신 맡아요?
+
+## I'm switching to ~ | ~로 전향하고 있어요 | 직무 전환
+I'm switching to UX design. | UX 디자인으로 전향하고 있어요.
+I'm switching from teaching to tech. | 교직에서 IT로 전향하고 있어요.
+I'm making a career change. | 커리어를 바꾸는 중이에요.
+My skills from sales transfer well to marketing. | 영업에서 쌓은 역량이 마케팅에 잘 이어져요.
+I'm starting over in a new field. | 새로운 분야에서 다시 시작하고 있어요.
+It was a big risk, but I don't regret it. | 큰 모험이었지만 후회하지 않아요.
+I'm taking an entry-level job to get my foot in the door. | 발을 들이려고 신입 자리부터 시작해요.
+Many of my skills carry over. | 제 역량 상당 부분이 그대로 활용돼요.
+
+## I'm hoping to ~ | ~하고 싶어요 | 커리어 목표 공유
+I'm hoping to get promoted this year. | 올해 승진하고 싶어요.
+I'm hoping to work overseas someday. | 언젠가 해외에서 일하고 싶어요.
+I'd like to take on more leadership. | 리더 역할을 더 맡고 싶어요.
+I want to be more involved in decision-making. | 의사결정에 더 참여하고 싶어요.
+My goal is to become a specialist. | 제 목표는 전문가가 되는 거예요.
+I'd love to give a talk at a conference. | 컨퍼런스에서 발표해 보고 싶어요.
+I'm aiming for a director role in five years. | 5년 안에 이사직을 목표로 하고 있어요.
+I want to build a career I'm proud of. | 자랑스러운 커리어를 쌓고 싶어요.
+
+# 커리어 문제 상황 (구어체)
+## I didn't get ~ | ~ 안 됐어요 | 불합격·실패
+I didn't get the job. | 그 회사 떨어졌어요.
+I didn't get the promotion. | 승진 못 했어요.
+I didn't make it past the first round. | 1차에서 떨어졌어요.
+They went with someone else. | 다른 사람을 뽑았대요.
+I never heard back from them. | 거기서 연락이 아예 없었어요.
+I got ghosted after the final interview. | 최종 면접 후에 연락이 끊겼어요.
+Could you tell me why I wasn't selected? | 제가 왜 떨어졌는지 알려 주실 수 있나요?
+I'll keep trying. | 계속 도전할 거예요.
+
+## I'm so burned out ~ | ~ 완전 번아웃이에요 | 업무 스트레스
+I'm so burned out these days. | 요즘 완전 번아웃이에요.
+I'm so burned out from all the overtime. | 야근 때문에 완전 번아웃이에요.
+I'm swamped with work. | 일이 너무 많아요.
+I can't keep up with everything. | 다 따라가질 못하겠어요.
+My workload is way too heavy. | 업무량이 너무 많아요.
+I haven't taken a day off in months. | 몇 달째 하루도 못 쉬었어요.
+I need a break. | 좀 쉬어야겠어요.
+I'm thinking about talking to HR. | 인사팀에 얘기해 볼까 생각 중이에요.
+
+## My boss keeps ~ | 상사가 자꾸 ~해요 | 상사 문제
+My boss keeps changing the deadline. | 상사가 자꾸 마감을 바꿔요.
+My boss keeps taking credit for my work. | 상사가 자꾸 제 성과를 가로채요.
+My manager micromanages everything. | 팀장님이 사사건건 간섭해요.
+My boss never gives clear instructions. | 상사가 지시를 명확하게 안 해 줘요.
+My manager doesn't listen to my ideas. | 팀장님이 제 아이디어를 안 들어 줘요.
+I don't get along with my boss. | 상사랑 사이가 안 좋아요.
+I feel like I'm not appreciated. | 인정받지 못하는 느낌이에요.
+How should I bring this up with him? | 그분께 이걸 어떻게 꺼내야 할까요?
+
+## I got laid off ~ | ~ 해고됐어요 | 해고·구조조정
+I got laid off last week. | 지난주에 해고됐어요.
+I got laid off along with half my team. | 팀원 절반이랑 같이 해고됐어요.
+The company is cutting jobs. | 회사가 인원을 감축하고 있어요.
+There are rumors of layoffs. | 정리해고 소문이 돌아요.
+I'm worried about my job security. | 고용 안정이 걱정돼요.
+Will I get severance pay? | 퇴직금 받을 수 있나요?
+I'm applying for unemployment benefits. | 실업급여를 신청하고 있어요.
+It's tough, but I'll bounce back. | 힘들지만 다시 일어설 거예요.
+
+## I'm not getting paid ~ | ~ 돈을 못 받고 있어요 | 급여·처우 문제
+I'm not getting paid for overtime. | 야근 수당을 못 받고 있어요.
+I'm not getting paid enough for what I do. | 하는 일에 비해 돈을 너무 적게 받아요.
+My paycheck is late again. | 월급이 또 늦게 들어왔어요.
+There's a mistake on my pay slip. | 급여 명세서에 오류가 있어요.
+I was promised a raise, but it never happened. | 연봉 인상을 약속받았는데 안 해 줬어요.
+They didn't pay my bonus. | 보너스를 안 줬어요.
+I haven't been paid for last month. | 지난달 월급을 못 받았어요.
+I need to check my contract. | 제 계약서를 확인해 봐야겠어요.
+
+## I messed up ~ | ~ 망쳤어요 | 면접·업무 실수
+I messed up the interview. | 면접 망쳤어요.
+I totally blanked on that question. | 그 질문에서 머리가 하얘졌어요.
+I was so nervous I couldn't think straight. | 너무 긴장해서 제대로 생각을 못 했어요.
+I showed up late to the interview. | 면접에 늦게 도착했어요.
+I sent the email to the wrong person. | 메일을 엉뚱한 사람한테 보냈어요.
+I missed an important deadline. | 중요한 마감을 놓쳤어요.
+I owe the team an apology. | 팀에 사과해야 해요.
+I'll make sure it doesn't happen again. | 다시는 이런 일 없게 할게요.

@@ -1,0 +1,62 @@
+# 바꿔 말하기 데이터: 패턴번호 | 영어 틀 | 한국어 틀 | 라벨: 영어=한국어 / ... ;; 라벨: ...
+# 패턴번호는 career.txt의 ## 순서(1부터). 모든 조합이 문법적으로 맞도록 작성.
+1 | I'm a {1}. | 저는 {1}입니다. | 직업: software engineer=소프트웨어 엔지니어 / marketing specialist=마케팅 전문가 / graphic designer=그래픽 디자이너 / sales manager=영업 매니저 / financial analyst=재무 분석가
+2 | I've been working as a {1} for {2}. | {1}로 {2}째 일하고 있어요. | 직업: nurse=간호사 / developer=개발자 / teacher=교사 / consultant=컨설턴트 ;; 기간: three years=3년 / five years=5년 / ten years=10년 / two years=2년
+3 | I majored in {1}. | {1}을 전공했어요. | 전공: economics=경제학 / computer science=컴퓨터공학 / business administration=경영학 / psychology=심리학 / mechanical engineering=기계공학
+4 | I'm currently responsible for {1}. | 현재 {1} 담당하고 있어요. | 업무: our social media=저희 SNS를 / customer support=고객 지원을 / the annual budget=연간 예산을 / new hire training=신입 교육을 / product planning=상품 기획을
+5 | I'm interested in {1}. | {1}에 관심이 있어요. | 분야: marketing=마케팅 / data science=데이터 과학 / the game industry=게임 산업 / sustainability=지속가능성 / international trade=국제 무역
+6 | In my free time, I {1}. | 여가 시간에는 {1}. | 취미: play tennis=테니스를 쳐요 / read novels=소설을 읽어요 / go hiking=등산을 가요 / play the guitar=기타를 쳐요 / bake bread=빵을 구워요
+7 | I'm originally from {1}. | 원래 {1} 출신이에요. | 지역: Seoul=서울 / Busan=부산 / Gwangju=광주 / Jeju Island=제주도 / Incheon=인천
+8 | I'd describe myself as {1}. | 저는 {1} 사람이라고 생각해요. | 성격: detail-oriented=꼼꼼한 / outgoing=외향적인 / hardworking=성실한 / creative=창의적인 / patient=인내심 있는
+9 | I'm good at {1}. | {1} 잘해요. | 강점: solving problems=문제를 해결하는 걸 / meeting deadlines=마감을 지키는 걸 / working with numbers=숫자를 다루는 걸 / negotiating=협상을 / writing reports=보고서 쓰는 걸
+10 | One of my strengths is {1}. | 제 강점 중 하나는 {1}이에요. | 강점: my communication skills=소통 능력 / my adaptability=적응력 / my attention to detail=꼼꼼함 / my work ethic=성실함 / my problem-solving ability=문제 해결 능력
+11 | I have experience in {1}. | {1} 경험이 있어요. | 분야: B2B sales=B2B 영업 / project management=프로젝트 관리 / content marketing=콘텐츠 마케팅 / web development=웹 개발 / customer service=고객 서비스
+12 | I was able to {1}. | {1} 수 있었어요. | 성과: cut costs by twenty percent=비용을 20% 줄일 / double our sales=매출을 두 배로 늘릴 / finish the project early=프로젝트를 일찍 끝낼 / win three new clients=신규 고객 세 곳을 확보할 / reduce errors by half=오류를 절반으로 줄일
+13 | I led {1}. | {1} 이끌었어요. | 대상: a team of five=다섯 명으로 된 팀을 / the website redesign=웹사이트 리뉴얼을 / our expansion into Japan=일본 진출을 / the new product launch=신제품 출시를 / a company-wide survey=전사 설문조사를
+14 | I learned how to {1}. | {1} 법을 배웠어요. | 배운 점: manage my time=시간을 관리하는 / work in a team=팀으로 일하는 / handle stress=스트레스를 다루는 / give feedback=피드백을 주는 / speak in public=사람들 앞에서 말하는
+15 | I'm certified in {1}. | {1} 자격증이 있어요. | 자격: project management=프로젝트 관리 / data analysis=데이터 분석 / digital marketing=디지털 마케팅 / cloud computing=클라우드 컴퓨팅 / accounting=회계
+16 | I've worked on {1}. | {1} 작업을 해 봤어요. | 프로젝트: a mobile app=모바일 앱 / an online store=온라인 쇼핑몰 / a rebranding project=리브랜딩 프로젝트 / a marketing campaign=마케팅 캠페인 / a data dashboard=데이터 대시보드
+17 | I'm used to {1}. | {1} 익숙해요. | 환경: working under pressure=압박 속에서 일하는 데 / working night shifts=야간 근무에 / tight deadlines=빠듯한 마감에 / working with global teams=해외 팀과 일하는 데 / traveling for work=출장 다니는 데
+18 | My weakness is {1}, but I'm working on it. | 제 약점은 {1} 개선하고 있어요. | 약점: public speaking=발표지만 / delegating tasks=업무 위임이지만 / saying no=거절을 잘 못하는 거지만 / time management=시간 관리지만 / perfectionism=완벽주의지만
+19 | The reason I applied is {1}. | 지원한 이유는 {1} 때문이에요. | 이유: your company culture=귀사의 회사 문화 / your global presence=귀사의 글로벌 입지 / the growth opportunities=성장 기회 / your innovative products=귀사의 혁신적인 제품 / the team's reputation=팀의 평판
+20 | I'm looking for {1}. | {1} 찾고 있어요. | 원하는 것: new challenges=새로운 도전을 / a better work-life balance=더 나은 워라밸을 / more responsibility=더 큰 책임을 / a long-term career=장기적인 커리어를 / a more creative role=더 창의적인 역할을
+21 | In five years, I see myself {1}. | 5년 후에는 {1} 있을 거예요. | 목표: leading a team=팀을 이끌고 / managing a department=부서를 관리하고 / working overseas=해외에서 일하고 / running my own projects=제 프로젝트를 운영하고 / mentoring new employees=신입을 멘토링하고
+22 | There was a time when {1}. | {1} 적이 있어요. | 상황: a client cancelled at the last minute=고객이 막판에 취소한 / our server went down=서버가 다운된 / we lost a big client=큰 고객을 잃은 / my team missed a deadline=팀이 마감을 놓친 / two coworkers had a conflict=동료 두 명이 갈등을 겪은
+23 | I handled it by {1}. | {1} 해결했어요. | 방법: talking to the client directly=고객과 직접 이야기해서 / setting up a new process=새 프로세스를 만들어서 / asking for help=도움을 요청해서 / working overtime=초과 근무를 해서 / breaking it into smaller tasks=작은 업무로 나눠서
+24 | That's a {1} question. | {1} 질문이네요. | 반응: great=좋은 / tough=어려운 / interesting=흥미로운 / fair=타당한 / good=좋은
+25 | I work best when {1}. | 저는 {1} 때 일이 가장 잘돼요. | 조건: I have clear goals=목표가 명확할 / I work with a team=팀과 함께할 / I have some independence=어느 정도 자율성이 있을 / I get regular feedback=피드백을 정기적으로 받을 / the priorities are clear=우선순위가 분명할
+26 | I'd be a good fit because {1}. | {1} 제가 잘 맞을 거예요. | 근거: I share your values=가치관을 공유하고 있어서 / I know this industry well=이 업계를 잘 알아서 / I have the right experience=맞는 경험이 있어서 / I speak three languages=3개 국어를 해서 / I love your products=귀사 제품을 정말 좋아해서
+27 | I left my last job {1}. | {1} 전 직장을 그만뒀어요. | 이유: because the company closed=회사가 문을 닫아서 / to go back to school=다시 공부하려고 / to care for my family=가족을 돌보려고 / to change careers=직종을 바꾸려고 / to move abroad=해외로 이주하려고
+28 | I'm available to start {1}. | {1} 근무 가능해요. | 시기: next month=다음 달부터 / immediately=바로 / in two weeks=2주 후부터 / on Monday=월요일부터 / at the beginning of May=5월 초부터
+29 | Could you tell me more about {1}? | {1}에 대해 좀 더 말씀해 주시겠어요? | 대상: the team=팀 / the role=직무 / the company culture=회사 문화 / the training process=교육 과정 / the main projects=주요 프로젝트
+30 | What does success look like {1}? | {1} 성공의 기준은 뭔가요? | 범위: in this role=이 직무에서 / in the first year=첫해에 / for this team=이 팀에서 / in the first ninety days=첫 90일 동안 / for this project=이 프로젝트에서
+31 | Are there opportunities for {1}? | {1} 기회가 있나요? | 기회: promotion=승진 / training=교육 / overseas work=해외 근무 / career growth=성장 / internal transfers=사내 이동
+32 | What's the next step {1}? | {1} 다음 단계는 뭔가요? | 범위: in the process=채용 절차의 / after this interview=이 면접 후 / for the assignment=과제의 / in the hiring timeline=채용 일정상
+33 | How would you describe {1}? | {1} 어떻게 설명하시겠어요? | 대상: the work culture=업무 문화를 / your management style=본인의 관리 스타일을 / the team dynamic=팀 분위기를 / the ideal candidate=이상적인 지원자를 / the company's vision=회사의 비전을
+34 | Is it possible to {1}? | {1} 가능한가요? | 조건: work from home=재택근무가 / have flexible hours=유연 근무가 / work part-time=시간제 근무가 / take unpaid leave=무급 휴가가 / work a four-day week=주 4일 근무가
+35 | Thank you for {1}. | {1} 감사합니다. | 이유: your time=시간 내 주셔서 / the opportunity=기회를 주셔서 / meeting with me=만나 주셔서 / the detailed answers=자세히 답해 주셔서 / considering my application=제 지원서를 검토해 주셔서
+36 | I'm looking for a salary of around {1}. | 희망 연봉은 {1} 정도예요. | 금액: fifty million won=5천만 원 / sixty million won=6천만 원 / seventy thousand dollars=7만 달러 / eighty thousand dollars=8만 달러
+37 | Would it be possible to {1}? | {1} 가능할까요? | 요청: increase the base salary=기본급을 올리는 게 / get a signing bonus=입사 보너스를 받는 게 / start a week later=일주일 늦게 시작하는 게 / work remotely on Fridays=금요일에 재택하는 게 / add five vacation days=휴가를 5일 늘리는 게
+38 | Does the package include {1}? | 패키지에 {1} 포함되나요? | 복지: health insurance=건강보험이 / a performance bonus=성과급이 / stock options=스톡옵션이 / a meal allowance=식대가 / a gym membership=헬스장 이용권이
+39 | I appreciate the offer, but {1}. | 제안은 감사하지만 {1}. | 이유: I was hoping for a bit more=조금 더 기대했어요 / I need some time to think=생각할 시간이 필요해요 / I have another offer=다른 제안이 있어요 / the commute is too long=출퇴근이 너무 멀어요
+40 | Can I have until {1} to decide? | {1}까지 결정해도 될까요? | 기한: Friday=금요일 / next Monday=다음 주 월요일 / the end of the week=이번 주말 / tomorrow=내일 / the fifteenth=15일
+41 | Is {1} included? | {1} 포함돼 있나요? | 항목: the bonus=보너스가 / health insurance=건강보험이 / overtime pay=초과근무 수당이 / the meal allowance=식대가 / the housing allowance=주거 수당이
+42 | I'd like to discuss {1}. | {1}에 대해 이야기하고 싶어요. | 주제: my salary=제 연봉 / a possible promotion=승진 가능성 / my career path=제 커리어 방향 / my workload=제 업무량 / my performance review=제 성과 평가
+43 | I'm happy to {1}. | 기꺼이 {1}. | 양보: come in three days a week=주 3일 출근할게요 / start next month=다음 달부터 시작할게요 / take on extra projects=추가 프로젝트를 맡을게요 / relocate for the job=일 때문에 이사할게요 / travel when needed=필요하면 출장 갈게요
+44 | I just started at {1}. | {1}에 막 입사했어요. | 회사: a startup=스타트업 / a bank=은행 / a law firm=로펌 / an ad agency=광고 대행사 / a game company=게임 회사
+45 | I'm thinking about {1}. | {1} 생각 중이에요. | 고민: changing jobs=이직을 / going back to school=다시 공부할까 / starting my own business=창업할까 / moving abroad=해외로 갈까 / asking for a raise=연봉 인상을 요청할까
+46 | I got promoted to {1}. | {1} 승진했어요. | 직급: team lead=팀장으로 / senior manager=수석 매니저로 / assistant manager=대리로 / director=이사로 / vice president=부사장으로
+47 | I'm going to resign {1}. | {1} 퇴사하려고 해요. | 시기: at the end of the month=이달 말에 / next week=다음 주에 / after this project=이 프로젝트 끝나고 / in the spring=봄에 / before the end of the year=연말 전에
+48 | Could you write me {1}? | {1} 써 주실 수 있나요? | 서류: a letter of recommendation=추천서를 / a reference letter=추천 편지를 / a short introduction=짧은 소개 글을 / a LinkedIn recommendation=링크드인 추천 글을
+49 | I'd like to get feedback on {1}. | {1}에 대한 피드백을 받고 싶어요. | 대상: my presentation=제 발표 / my report=제 보고서 / my performance=제 성과 / my resume=제 이력서 / the proposal=제안서
+50 | I'm working on {1}. | {1} 키우고 있어요. | 역량: my leadership skills=리더십을 / my English=영어 실력을 / my coding skills=코딩 실력을 / my presentation skills=발표 실력을 / my network=인맥을
+51 | What do you do {1}? | {1} 무슨 일 하세요? | 맥락: for a living=직업으로 / at your company=회사에서 / on your team=팀에서 / in your current role=지금 직무에서
+52 | I'm on {1} leave. | {1} 중이에요. | 휴가: maternity=출산 휴가 / paternity=육아 휴직 / sick=병가 / unpaid=무급 휴가 / annual=연차 휴가
+53 | I'm switching to {1}. | {1} 전향하고 있어요. | 분야: UX design=UX 디자인으로 / data analysis=데이터 분석으로 / marketing=마케팅으로 / software development=소프트웨어 개발로 / teaching=교육 분야로
+54 | I'm hoping to {1}. | {1} 싶어요. | 목표: get promoted this year=올해 승진하고 / work overseas=해외에서 일하고 / lead a project=프로젝트를 이끌어 보고 / change teams=팀을 옮기고 / speak at a conference=컨퍼런스에서 발표해 보고
+55 | I didn't get {1}. | {1} 못 받았어요. | 결과: the job offer=합격 통보를 / the promotion=승진 기회를 / the raise=연봉 인상을 / the bonus=보너스를 / a second interview=2차 면접 기회를
+56 | I'm so burned out from {1}. | {1} 때문에 완전 번아웃이에요. | 원인: all the overtime=야근 / the long commute=긴 출퇴근 / back-to-back meetings=연달아 잡힌 회의 / this project=이 프로젝트 / the constant pressure=계속되는 압박
+57 | My boss keeps {1}. | 상사가 자꾸 {1}. | 행동: changing the deadline=마감을 바꿔요 / taking credit for my work=제 성과를 가로채요 / calling me after hours=퇴근 후에 전화해요 / giving me extra work=일을 더 줘요 / ignoring my emails=제 메일을 무시해요
+58 | I got laid off {1}. | {1} 해고됐어요. | 시기: last week=지난주에 / yesterday=어제 / last month=지난달에 / right before the holidays=연휴 직전에 / after ten years=10년 만에
+59 | I'm not getting paid {1}. | {1} 못 받고 있어요. | 항목: for overtime=야근 수당을 / on time=급여를 제때 / for weekend work=주말 근무 수당을 / my full salary=급여를 전부 / the promised bonus=약속된 보너스를
+60 | I messed up {1}. | {1} 망쳤어요. | 대상: the interview=면접을 / the presentation=발표를 / the client meeting=고객 미팅을 / my report=보고서를 / the negotiation=협상을
