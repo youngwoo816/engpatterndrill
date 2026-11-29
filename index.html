@@ -450,36 +450,27 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ring-i{background:var(--accent-soft)}}
 :root[data-theme="dark"] .ring-i{background:var(--accent-soft)}
 .ring-b .mono{font-size:12px;color:var(--muted)}
-.wstack{position:relative;touch-action:pan-x;user-select:none;-webkit-user-select:none}
-.wcard{position:absolute;left:0;right:0;height:212px;border-radius:24px;color:#fff;overflow:hidden;display:flex;flex-direction:column;
-  box-shadow:0 -8px 22px -12px rgba(15,22,50,.35),0 18px 34px -18px rgba(28,43,79,.75),inset 0 1px 0 rgba(255,255,255,.18);
-  transition:top .42s cubic-bezier(.2,.8,.2,1),transform .42s cubic-bezier(.2,.8,.2,1),filter .3s}
-.wcard.cat{gap:0}
-.wcard{background:var(--cg)}
-/* 선택 안 된 카드: 밝은 유리 카드 + 남색 글씨 → 앞의 진한 남색 카드와 확실히 구분 */
-.wcard:not(.front){background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.2)),var(--tint);color:var(--accent);
-  box-shadow:0 -6px 18px -12px rgba(15,22,50,.25),inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.7)}
-.wcard:not(.front) .wmark{opacity:0}
-.wcard:not(.front) .whead,.wcard:not(.front) .wday{color:var(--accent);opacity:1}
-.wcard:not(.front) .wday{opacity:.7}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wcard:not(.front){background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03)),#1A1D27;box-shadow:0 -6px 18px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.06)}}
-:root[data-theme="dark"] .wcard:not(.front){background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03)),#1A1D27;box-shadow:0 -6px 18px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.06)}
-.wcard:not(.front) .wbody{visibility:hidden}
-.wmark{position:absolute;right:-30px;top:18px;transform:scale(.85);transform-origin:top right;transition:opacity .3s;opacity:.12;pointer-events:none}
-.whead{display:flex;align-items:center;justify-content:space-between;gap:10px;height:50px;padding:0 18px;flex-shrink:0;color:#fff;text-align:left;flex:none}
-.wname{display:flex;align-items:center;gap:10px;min-width:0}
-.wname b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wday{font-size:12px;font-weight:700;opacity:.85;white-space:nowrap;font-family:var(--f-mono)}
-.wcard.front .whead{cursor:default}
-.wbody{display:flex;flex-direction:column;gap:6px;padding:0 18px 16px;flex:1;position:relative}
-.wlab{font-size:12px;font-weight:700;opacity:.75}
-.wpat{font-size:22px;line-height:1.2;letter-spacing:-.02em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wko{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wbar{height:6px;margin-top:auto;background:rgba(255,255,255,.2);box-shadow:none}
-.wbar i{background:#fff!important}
-.wfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
-.wfoot span{opacity:.9}
-.wgo{background:#fff!important;color:#1C2B4F!important;box-shadow:none!important;font-weight:700}
+/* 카테고리 카드 캐러셀: 가로로 밀어서 넘기는 사진 느낌 카드 */
+.pkrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px calc((100% + 32px) / 2 - 120px) 18px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pkrail::-webkit-scrollbar{display:none}
+.pkc{flex:0 0 240px;height:356px;border-radius:24px;position:relative;overflow:hidden;color:#fff;padding:20px 18px;scroll-snap-align:center;
+  background:linear-gradient(165deg,var(--p1) 0%,var(--p2) 100%);box-shadow:0 16px 30px -16px rgba(20,26,46,.55),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.pkc:not(.cat){transform:scale(.94);opacity:.82}
+.pkc.lite{color:#16323A}
+.pkc::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 70% 72%,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
+.pkc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.16));pointer-events:none}
+.pkc .pkt{position:relative;display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkc .pks{position:relative;font-size:13.5px;line-height:1.45;margin-top:6px;opacity:.92}
+.pkc .pkd{position:relative;display:block;width:max-content;font:700 10.5px/1 var(--f-mono);background:rgba(0,0,0,.22);padding:5px 8px;border-radius:99px;white-space:nowrap}
+.pkc.lite .pkd{background:rgba(22,50,58,.12)}
+.pkc .pkp{position:relative;margin-top:10px;font-size:12px;line-height:1.35;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkc .pkp b{font-weight:700}
+.pkobj{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 12px rgba(0,0,0,.28)) drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.pksh{position:absolute;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);pointer-events:none}
+.pkc .pkgo{position:absolute;left:14px;right:14px;bottom:14px;height:44px;border-radius:13px;background:#0E1222;color:#fff;font-weight:700;font-size:15px;z-index:3;display:flex;align-items:center;justify-content:center}
+.pkc .pkgo:active{transform:scale(.98)}
+.pkfoot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:-6px 4px 0}
 .wdots{display:flex;justify-content:center;gap:6px;margin-top:-2px}
 .wdots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s,background .3s}
 .wdots i.on{width:18px;background:var(--accent)}
@@ -996,6 +987,16 @@ const CAT_UI = {
   medical:  { ic:'<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>', g:"linear-gradient(150deg,#2E9488 0%,#1F6B66 55%,#164A49 100%)", tint:"#DFF3EF" },
   career:   { ic:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9h3M15 12.5h3"/>', g:"linear-gradient(150deg,#6B55C2 0%,#4A3790 55%,#30245F 100%)", tint:"#EEEAFB" },
 };
+// 카드 사진 느낌 오브젝트 (Microsoft Fluent Emoji 3D, MIT) : [파일, 크기, left, bottom, 회전]
+const CAT_PK = {
+  daily:    { p1:"#E8A33D", p2:"#C97B1C", sub:"매일 쓰는 말이<br>입에 붙는 기본 회화", o:[["1f4ac",80,22,96,-8],["2615",118,96,70,0],["1f950",70,168,62,10]] },
+  travel:   { p1:"#3B8FE0", p2:"#1E5FB0", sub:"공항부터 호텔까지<br>여행 필수 표현", o:[["1f5fa-fe0f",78,14,70,-10],["1f9f3",112,70,66,0],["2708-fe0f",76,150,122,-12]] },
+  business: { p1:"#2B3A67", p2:"#18213F", sub:"회의·이메일·업무를<br>자신 있게", o:[["1f4ca",72,18,74,-8],["1f4bb",120,72,66,0],["1f4bc",76,156,66,8]] },
+  phone:    { p1:"#1FA6A0", p2:"#127570", sub:"끊김 없이 통화하고<br>화상회의 리드하기", o:[["1f4de",76,14,70,-10],["1f4f1",112,80,70,6],["1f3a7",80,156,90,8]] },
+  smalltalk:{ p1:"#EC6F8E", p2:"#C94568", sub:"어색함 없이<br>대화 이어가기", o:[["1f942",80,16,70,-8],["1f604",110,74,78,0],["1f44b",80,156,110,12]] },
+  medical:  { p1:"#E9F2F4", p2:"#C7DCE2", lite:1, sub:"아플 때 정확하게<br>증상 말하기", o:[["1f48a",70,18,70,-14],["1fa7a",116,76,66,0],["1f3e5",72,158,72,6]] },
+  career:   { p1:"#6B55C2", p2:"#45338F", sub:"자기소개부터<br>연봉 협상까지", o:[["1f4c4",74,16,72,-10],["1f454",112,78,68,0],["1f91d",80,156,74,8]] },
+};
 const catIcon = (k, sz=22, col="currentColor", sw=1.7) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(CAT_UI[k]||CAT_UI.daily).ic}</svg>`;
 // 카드 순서: 마지막이 맨 앞 카드. 기본 앞 카드 = 최근에 학습한 카테고리
 function wOrder(){
@@ -1009,8 +1010,6 @@ function wOrder(){
   const rot = keys.slice(i + 1).concat(keys.slice(0, i));   // 앞 카드 다음 순서가 바로 뒤에 보이게
   return rot.reverse().concat(front);
 }
-const W_H = 212;
-let W_PEEK = 50;
 function viewLearn(){
   const n = S.settings.daily;
   const due = dueList().length;
@@ -1024,59 +1023,50 @@ function viewLearn(){
         <span class="ring-i" style="--tint:${CAT_UI[c.key].tint}">${dn ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>` : catIcon(c.key, 24, "var(--accent)")}</span></span>
       <b>${c.ko}</b><span class="mono">${dn ? '완료' : `${tn}/${n}`}</span></button>`; }).join("")}</div>`;
   h += `<div class="stack">${syncCardHTML()}`;
-  // 카드 지갑: 위아래로 밀거나 위에 살짝 보이는 카드를 누르면 앞으로
-  const order = wOrder(), N = order.length;
-  W_PEEK = N > 4 ? 44 : 50;
-  h += `<div class="wstack" style="height:${(N - 1) * W_PEEK + W_H}px" aria-label="카테고리 카드. 위아래로 밀어서 넘겨요">${order.map((k, pos) => {
-    const c = CATS.find(x => x.key === k), D = DATA[k], L = learnedIn(k), M = masteredIn(k), pct = Math.round(L / D.list.length * 100);
-    const dn = doneToday(k), day = dayNo(k), tn = todayNew(k), allDone = L >= D.list.length;
+  // 카테고리 카드: 가로로 밀어서 넘기기 (가운데 카드 = 선택)
+  const front = wOrder().slice(-1)[0];
+  h += `<div class="pkrail" aria-label="카테고리 카드. 옆으로 밀어서 넘겨요">${CATS.map(c => {
+    const k = c.key, D = DATA[k], L = learnedIn(k), M = masteredIn(k), pct = Math.round(L / D.list.length * 100);
+    const dn = doneToday(k), day = dayNo(k), tn = todayNew(k), allDone = L >= D.list.length, P = CAT_PK[k] || CAT_PK.daily;
     const nextS = D.list[firstUnlearned(k)];
     const label = allDone ? "처음부터 다시 보기" : dn ? "계속 학습하기" : tn > 0 ? `Day ${day} 이어서 하기` : `Day ${day} 시작`;
-    const front = pos === N - 1;
-    return `<article class="wcard ${front ? 'front cat' : ''}" data-wk="${k}" style="top:${pos * W_PEEK}px;z-index:${pos + 1};--cg:${CAT_UI[k].g};--tint:${CAT_UI[k].tint}">
-      <span class="wmark">${catIcon(k, 150, "#fff", 1.3)}</span>
-      <button class="whead" data-front="${k}" ${front ? 'tabindex="-1"' : ''}><span class="wname">${catIcon(k, 22, "currentColor", 1.8)}<b>${c.ko}</b></span><span class="wday">${dn ? `Day ${day} 완료 ✓` : `Day ${day} · ${pct}%`}</span></button>
-      <div class="wbody">
-        ${allDone ? `<b class="wpat">모든 문장을 학습했어요</b><span class="wko">처음부터 다시 보며 복습해 보세요</span>`
-          : `<span class="wlab">오늘의 패턴</span><b class="wpat en">${esc(nextS.pat.p)}</b><span class="wko">${esc(nextS.pat.k)}</span>`}
-        <div class="wbar bar goal"><i style="width:${Math.min(100, (dn ? n : tn) / n * 100)}%"></i></div>
-        <div class="wfoot"><span>오늘 ${Math.min(tn, n)}/${n}문장 · 익힘 ${M}</span><button class="btn sm wgo" data-start="${k}">${label}</button></div>
-      </div></article>`; }).join("")}</div>
-    <div class="wdots" aria-hidden="true">${CATS.map(c => `<i class="${c.key === order[N - 1] ? 'on' : ''}"></i>`).join("")}</div>`;
+    const objs = P.o.map(([f, sz, l, b, r]) => { sz = Math.round(sz * .84); l = Math.round(l * .84 + 19); b = Math.round(62 + (b - 62) * .84); return `<span class="pksh" style="left:${l + sz * .12}px;bottom:${b - 6}px;width:${sz * .76}px"></span><img class="pkobj" src="img/3d/${f}.webp" alt="" width="${sz}" height="${sz}" style="left:${l}px;bottom:${b}px;transform:rotate(${r}deg)" loading="lazy" decoding="async">`; }).join("");
+    return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2}" aria-label="${c.ko}">
+      <span class="pkd">${dn ? `Day ${day} 완료 ✓` : `Day ${day} · ${pct}%`}</span><b class="pkt">${c.ko}</b>
+      <p class="pks">${P.sub}</p>
+      <p class="pkp">${allDone ? '모든 문장 학습 완료' : `오늘 ${Math.min(tn, n)}/${n} · <b class="en">${esc(nextS.pat.p)}</b>`}</p>
+      ${objs}<button class="pkgo" data-start="${k}">${label}</button></article>`; }).join("")}</div>
+    <div class="wdots" aria-hidden="true">${CATS.map(c => `<i class="${c.key === front ? 'on' : ''}"></i>`).join("")}</div>`;
   if (due) { const now = Math.min(due, S.settings.reviewMax);
     h += `<div class="card review-card"><div class="stack" style="gap:2px"><b>복습할 문장</b><span class="muted" style="font-size:13px">${due > now ? `밀린 ${due}개 중 ${now}개` : '오늘 다시 볼 문장'}</span></div>
     <div class="row"><span class="n">${now}</span><button class="btn" data-review>복습</button></div></div>`; }
   h += `${noticesHTML()}</div>`;
   return h;
 }
-// 앞 카드 바꾸기: 다시 그리지 않고 위치만 옮겨 부드럽게 전환
-function wSetFront(k, dir){
-  const st = $(".wstack"); if (!st) return;
-  const keys = CATS.map(c => c.key);
-  if (!k) { const cur = wOrder()[keys.length - 1], i = keys.indexOf(cur); k = keys[(i + (dir > 0 ? 1 : keys.length - 1)) % keys.length]; }
+// 가운데 카드 바꾸기: 해당 카드로 가로 스크롤
+function wMark(k){
   S.homeFront = k; save();
-  const order = wOrder();
-  order.forEach((key, pos) => {
-    const el = st.querySelector(`[data-wk="${key}"]`); if (!el) return;
-    const front = pos === order.length - 1;
-    el.style.top = pos * W_PEEK + "px"; el.style.zIndex = pos + 1;
-    el.classList.toggle("front", front); el.classList.toggle("cat", front);
-    const hd = el.querySelector(".whead"); if (front) hd.setAttribute("tabindex", "-1"); else hd.removeAttribute("tabindex");
-  });
+  document.querySelectorAll(".pkc").forEach(el => el.classList.toggle("cat", el.dataset.wk === k));
+  const keys = CATS.map(c => c.key);
   document.querySelectorAll(".wdots i").forEach((d, i) => d.classList.toggle("on", keys[i] === k));
 }
+function wSetFront(k, smooth = true){
+  const rail = $(".pkrail"), el = rail && rail.querySelector(`[data-wk="${k}"]`); if (!el) return;
+  rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+  wMark(k);
+}
 function bindWallet(){
-  const st = $(".wstack"); if (!st) return;
-  let y0 = null, x0 = 0, moved = false;
-  st.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; moved = false; }, { passive:true });
-  st.addEventListener("touchmove", e => {
-    if (y0 == null) return;
-    const dy = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
-    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { e.preventDefault(); if (!moved && Math.abs(dy) > 36) { moved = true; wSetFront(null, dy < 0 ? 1 : -1); } }
-  }, { passive:false });
-  st.addEventListener("touchend", () => { y0 = null; });
-  let wl = 0;
-  st.addEventListener("wheel", e => { if (Math.abs(e.deltaY) < 12) return; e.preventDefault(); const t = Date.now(); if (t - wl < 450) return; wl = t; wSetFront(null, e.deltaY > 0 ? 1 : -1); }, { passive:false });
+  const rail = $(".pkrail"); if (!rail) return;
+  wSetFront(wOrder().slice(-1)[0], false);
+  let t = 0;
+  rail.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
+    const mid = rail.scrollLeft + rail.clientWidth / 2;
+    let best = null, bd = 1e9;
+    rail.querySelectorAll(".pkc").forEach(el => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = el; } });
+    if (best && best.dataset.wk !== S.homeFront) wMark(best.dataset.wk);
+  }, 90); }, { passive:true });
+  // 옆 카드를 누르면 가운데로
+  rail.addEventListener("click", e => { const pk = e.target.closest(".pkc"); if (pk && !pk.classList.contains("cat") && !e.target.closest("[data-start]")) wSetFront(pk.dataset.wk); });
 }
 
 function viewProgress(){
@@ -1273,7 +1263,7 @@ function showOnboarding(i=0){
 const TOURS = {
   home: [
     { sel:".rings", t:"오늘 진행도", b:"카테고리별 오늘 목표예요. 원을 누르면 그 카드가 앞으로 와요." },
-    { sel:".wstack", t:"카테고리 카드", b:"카드를 위아래로 밀거나 위쪽에 보이는 카드를 누르면 넘겨져요." },
+    { sel:".pkrail", t:"카테고리 카드", b:"카드를 옆으로 밀거나 옆 카드를 누르면 넘겨져요." },
     { sel:".cat [data-start]", t:"학습 시작", b:"여기를 눌러 오늘 분량을 시작해요." },
     { sel:".streak", t:"연속 학습일", b:"매일 하면 숫자가 올라가요." },
     { sel:'.tabbar a[href="#examples"]', t:"예문", b:"패턴마다 예문 10개를 듣고 읽어요." },
@@ -1380,7 +1370,7 @@ function bind(r){
     if (!b) { const row = e.target.closest("[data-exi]"); if (row) row.classList.toggle("show"); return; }
     const d = b.dataset;
     if ("themeToggle" in d) { S.settings.theme = isDark() ? "light" : "dark"; save(); applyTheme(); render(); }
-    else if (d.front) { wSetFront(d.front); if (b.classList.contains("ring-b")) $(".wstack")?.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
+    else if (d.front) { wSetFront(d.front); if (b.classList.contains("ring-b")) $(".pkrail")?.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
     else if (d.start) startLearn(d.start, DATA[d.start].list.length <= learnedIn(d.start) ? 0 : firstUnlearned(d.start));
     else if ("review" in d) startReview();
     else if (d.say) speak(BYID[d.say].en);

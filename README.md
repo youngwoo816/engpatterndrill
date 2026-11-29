@@ -94,3 +94,6 @@ English sentence. | 한국어 해석
 - 서버가 연결돼 있으면 학습 기록이 자동 저장됩니다 (최대 10분에 한 번, Day 완료 시 즉시).
 - 설정 → 백업의 **복구 코드**로 다른 기기나 iPhone 홈 화면 앱에서 기록을 불러옵니다.
 - 서버 없이 쓰는 **수동 백업 코드**도 그대로 있습니다.
+
+## 이미지 출처
+- 카테고리 카드의 3D 오브젝트: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT License), `img/3d/`
