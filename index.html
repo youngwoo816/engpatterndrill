@@ -470,6 +470,29 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .pksh{position:absolute;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);pointer-events:none}
 .pkc .pkgo{position:absolute;left:14px;right:14px;bottom:14px;height:44px;border-radius:13px;background:#0E1222;color:#fff;font-weight:700;font-size:15px;z-index:3;display:flex;align-items:center;justify-content:center}
 .pkc .pkgo:active{transform:scale(.98)}
+.sumA{display:flex;flex-direction:column;gap:14px;padding:16px;margin-bottom:18px}
+.sa-top{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center}
+.sa-ring{position:relative;width:62px;height:62px}.sa-ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 13px/1 var(--f-mono)}
+.sa-t,.sa-rev{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sa-l{font-size:12px;color:var(--muted);font-weight:600}
+.sa-n{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.sa-n small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.sa-s{font-size:12px;color:var(--muted)}
+.sa-rev{align-items:flex-end;padding-left:14px;border-left:1px solid var(--line)}.sa-rev .btn{margin-top:4px;padding:6px 14px;min-height:0;font-size:13px}
+.sa-week{display:grid;grid-template-columns:repeat(7,1fr) auto;gap:4px;align-items:start;padding-top:12px;border-top:1px solid var(--line)}
+.sa-week>div:not(.sa-streak){display:flex;flex-direction:column;align-items:center;gap:5px}
+.sa-week i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--sunken);box-sizing:border-box}
+.sa-week .part i{background:color-mix(in srgb,var(--accent) 28%,var(--sunken))}
+.sa-week .done i{background:var(--navy-2)}
+.sa-week .today:not(.done) i{background:transparent;box-shadow:inset 0 0 0 2px var(--accent)}
+.sa-week .today.part i{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.sa-week .fut i{opacity:.55}
+.sa-week span{font-size:11px;color:var(--muted)}.sa-week .today span{color:var(--accent);font-weight:700}
+.sa-streak{display:flex;flex-direction:column;align-items:center;padding-left:10px;margin-left:4px;border-left:1px solid var(--line)}.sa-streak b{font-size:17px;font-weight:800;color:#E8743B;line-height:24px}.sa-streak b.off{color:var(--muted)}.sa-streak span{font-size:11px;color:var(--muted)}
+.sa-resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:var(--sunken);color:var(--ink)}
+.sa-resume:active{transform:scale(.99)}
+.sa-ri{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(165deg,var(--p1),var(--p2));flex:none}
+.sa-ri img{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.sa-rt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}.sa-rt b{font-size:14px}.sa-rt span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pkfoot{display:flex;justify-content:center;margin-top:-4px}
 .ordbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:99px}
 .ordbtn:active{background:var(--sunken)}
@@ -940,11 +963,11 @@ function shell(inner){
   return `<div class="wrap">${inner}</div>
   <div class="tabbar"><nav>${TABS.map(([k,l,ic]) => `<a href="#${k}" ${k===r?'aria-current="page"':''}>${ic}<span>${l}</span></a>`).join("")}</nav></div>`;
 }
-function topBar(sub){
+function topBar(sub, noStreak){
   const st = streak(), dark = isDark();
   return `<div class="top"><div class="stack" style="gap:6px"><span class="eyebrow">${sub}</span><div class="brand">Rep<b>.</b>English</div></div>
   <div class="top-r"><button class="iconbtn" data-theme-toggle aria-label="${dark?'라이트 모드로 바꾸기':'다크 모드로 바꾸기'}" title="${dark?'라이트 모드':'다크 모드'}">${dark?ICON.sun:ICON.moon}</button>
-  <div class="streak ${st?'':'off'}" title="연속 학습일">${ICON.flame}<span>${st}일</span></div></div></div>`;
+  ${noStreak ? '' : `<div class="streak ${st?'':'off'}" title="연속 학습일">${ICON.flame}<span>${st}일</span></div>`}</div></div>`;
 }
 
 /* ---------- views ---------- */
@@ -1034,15 +1057,8 @@ function wOrder(){
 function viewLearn(){
   const n = S.settings.daily;
   const due = dueList().length;
-  let h = topBar(new Date().toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"}));
-  // 오늘 진행도: 카테고리별 원형 (누르면 그 카드가 앞으로)
-  h += `<div class="card rings ${CATS.length > 3 ? 'many' : ''}" role="group" aria-label="오늘 진행도">${CATS.map(c => {
-    const tn = Math.min(todayNew(c.key), n), dn = doneToday(c.key), r = 34, C = 2 * Math.PI * r, f = dn ? 1 : tn / n;
-    return `<button class="ring-b" data-front="${c.key}" aria-label="${c.ko} 오늘 ${tn}/${n}">
-      <span class="ring-w"><svg width="68" height="68" viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--sunken)" stroke-width="4"/>
-        <circle cx="38" cy="38" r="${r}" fill="none" stroke="${dn ? 'var(--good)' : 'var(--accent)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C * Math.max(f, f ? .04 : 0)} ${C}" transform="rotate(-90 38 38)"/></svg>
-        <span class="ring-i" style="--tint:${CAT_UI[c.key].tint}">${dn ? `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--good)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>` : catIcon(c.key, 24, "var(--accent)")}</span></span>
-      <b>${c.ko}</b><span class="mono">${dn ? '완료' : `${tn}/${n}`}</span></button>`; }).join("")}</div>`;
+  let h = topBar(new Date().toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"}), true);
+  h += summaryHTML(due);
   h += `<div class="stack">${syncCardHTML()}`;
   // 카테고리 카드: 가로로 밀어서 넘기기 (가운데 카드 = 선택)
   const front = wOrder().slice(-1)[0];
@@ -1059,11 +1075,36 @@ function viewLearn(){
       ${objs}<button class="pkgo" data-start="${k}">${label}</button></article>`; }).join("")}</div>
     <div class="wdots" aria-hidden="true">${CATS.map(c => `<i class="${c.key === front ? 'on' : ''}"></i>`).join("")}</div>
     <div class="pkfoot"><button class="ordbtn" data-catorder><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>카드 순서 변경</button></div>`;
-  if (due) { const now = Math.min(due, S.settings.reviewMax);
-    h += `<div class="card review-card"><div class="stack" style="gap:2px"><b>복습할 문장</b><span class="muted" style="font-size:13px">${due > now ? `밀린 ${due}개 중 ${now}개` : '오늘 다시 볼 문장'}</span></div>
-    <div class="row"><span class="n">${now}</span><button class="btn" data-review>복습</button></div></div>`; }
   h += `${noticesHTML()}</div>`;
   return h;
+}
+// 오늘 요약: 오늘 학습량 · 복습 대기 · 이번 주 기록 · 이어서 하기
+function summaryHTML(due){
+  const n = S.settings.daily, t = today();
+  const newT = Object.values(S.newBy[t] || {}).reduce((a, b) => a + b, 0);
+  const revT = Math.max(0, (S.activity[t] || 0) - newT);
+  const f = Math.min(1, newT / n), r = 26, C = 2 * Math.PI * r;
+  const cleared = new Set([...S.sessions.map(x => x.date), ...Object.keys(S.revDone)]);
+  const dow = (new Date().getDay() + 6) % 7, mon = addDays(t, -dow);   // 월요일 시작
+  const week = ["월","화","수","목","금","토","일"].map((w, i) => {
+    const d = addDays(mon, i), cls = cleared.has(d) ? "done" : (S.activity[d] || 0) > 0 ? "part" : d > t ? "fut" : "";
+    return `<div class="${cls} ${d === t ? 'today' : ''}" aria-label="${w}요일 ${cls === 'done' ? '목표 달성' : cls === 'part' ? '학습함' : ''}"><i>${cls === 'done' ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>' : ''}</i><span>${w}</span></div>`; }).join("");
+  const st = streak(), now = Math.min(due, S.settings.reviewMax);
+  const keys = CATS.map(c => c.key), rc = keys.includes(S.lastCat) ? S.lastCat : wOrder().slice(-1)[0];
+  const rcat = CATS.find(c => c.key === rc), D = DATA[rc], P = CAT_PK[rc] || CAT_PK.daily;
+  const allDone = learnedIn(rc) >= D.list.length, started = keys.includes(S.lastCat);
+  const rsub = allDone ? `${rcat.ko} · 모든 문장 완료` : `${rcat.ko} · Day ${dayNo(rc)} · ${Math.min(todayNew(rc), n)}/${n}문장`;
+  return `<div class="card sumA" aria-label="오늘 요약">
+    <div class="sa-top">
+      <div class="sa-ring"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--sunken)" stroke-width="6"/>
+        ${f ? `<circle cx="31" cy="31" r="${r}" fill="none" stroke="${f >= 1 ? 'var(--good)' : 'var(--accent)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C * Math.max(f, .04)} ${C}" transform="rotate(-90 31 31)"/>` : ''}</svg><b>${Math.round(f * 100)}%</b></div>
+      <div class="sa-t"><span class="sa-l">오늘 학습</span><b class="sa-n">${newT}<small> / ${n}문장</small></b><span class="sa-s">새 문장 ${newT} · 복습 ${revT}</span></div>
+      <div class="sa-rev"><span class="sa-l">복습 대기</span><b class="sa-n">${due}</b>${due ? `<button class="btn sm" data-review aria-label="복습 ${now}문장 시작">복습</button>` : `<span class="sa-s">없음</span>`}</div>
+    </div>
+    <div class="sa-week">${week}<div class="sa-streak" title="연속 학습일"><b class="${st ? '' : 'off'}">${st}일</b><span>연속</span></div></div>
+    <button class="sa-resume" data-start="${rc}"><span class="sa-ri" style="--p1:${P.p1};--p2:${P.p2}"><img src="img/3d/${P.o[1][0]}.webp" alt="" width="28" height="28"></span>
+      <span class="sa-rt"><b>${started ? '이어서 하기' : '바로 시작하기'}</b><span>${rsub}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>`;
 }
 // 가운데 카드 바꾸기: 해당 카드로 가로 스크롤
 function wMark(k){
@@ -1328,10 +1369,10 @@ function showOnboarding(i=0){
 /* ---------- 처음 사용 안내: 소개 페이지 → 말풍선 안내 ---------- */
 const TOURS = {
   home: [
-    { sel:".rings", t:"오늘 진행도", b:"카테고리별 오늘 목표예요. 원을 누르면 그 카드가 앞으로 와요." },
+    { sel:".sumA", t:"오늘 요약", b:"오늘 학습량, 복습할 문장, 이번 주 기록을 한눈에 봐요. 아래 '이어서 하기'로 하던 학습을 바로 이어가요." },
     { sel:".pkrail", t:"카테고리 카드", b:"카드를 옆으로 밀거나 옆 카드를 누르면 넘겨져요." },
     { sel:".cat [data-start]", t:"학습 시작", b:"여기를 눌러 오늘 분량을 시작해요." },
-    { sel:".streak", t:"연속 학습일", b:"매일 하면 숫자가 올라가요." },
+    { sel:".sa-streak", t:"연속 학습일", b:"하루 목표를 채우거나 복습을 마치면 숫자가 올라가요." },
     { sel:'.tabbar a[href="#examples"]', t:"예문", b:"패턴마다 예문 10개를 듣고 읽어요." },
     { sel:'.tabbar a[href="#patterns"]', t:"문장 목록", b:"원하는 패턴부터 골라 학습해요." },
     { sel:'.tabbar a[href="#more"]', t:"설정", b:"하루 분량, 발음, 백업은 여기서 바꿔요." }
@@ -1575,6 +1616,7 @@ function stepsFor(s){
 }
 function startLearn(cat, pos, from){
   X = { mode:"learn", cat, pos, subSeen:new Set(), from: from || null };
+  S.lastCat = cat; save();
   openDrill(); goTo(pos);
   if (!S.tour.drill || needMuteTip()) setTimeout(() => {
     if (!(X && X.mode === "learn" && X.steps[X.step] === "listen")) return;
