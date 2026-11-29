@@ -455,15 +455,16 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .pkrail::-webkit-scrollbar{display:none}
 .pkc{flex:0 0 240px;height:356px;border-radius:24px;position:relative;overflow:hidden;color:#fff;padding:20px 18px;scroll-snap-align:center;
   background:linear-gradient(165deg,var(--p1) 0%,var(--p2) 100%);box-shadow:0 16px 30px -16px rgba(20,26,46,.55),inset 0 1px 0 rgba(255,255,255,.2);
-  transform-origin:50% 50%;will-change:transform,opacity}
+  will-change:opacity}
+.pkc,.pkc.cat{display:flex;flex-direction:column;gap:10px}   /* 선택 여부와 관계없이 같은 배치 → 넘길 때 글자 위치 고정 */
 .pkc.lite{color:#16323A}
 .pkc::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 70% 72%,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
 .pkc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.16));pointer-events:none}
-.pkc .pkt{position:relative;display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pkc .pks{position:relative;font-size:13.5px;line-height:1.45;margin-top:6px;opacity:.92}
+.pkc .pkt{position:relative;display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkc .pks{position:relative;font-size:13.5px;line-height:1.45;margin-top:-4px;opacity:.92}
 .pkc .pkd{position:relative;display:block;width:max-content;font:700 10.5px/1 var(--f-mono);background:rgba(0,0,0,.22);padding:5px 8px;border-radius:99px;white-space:nowrap}
 .pkc.lite .pkd{background:rgba(22,50,58,.12)}
-.pkc .pkp{position:relative;margin-top:10px;font-size:12px;line-height:1.35;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkc .pkp{position:relative;margin-top:0;font-size:12px;line-height:1.35;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pkc .pkp b{font-weight:700}
 .pkobj{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 12px rgba(0,0,0,.28)) drop-shadow(0 3px 3px rgba(0,0,0,.18))}
 .pksh{position:absolute;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);pointer-events:none}
@@ -1067,7 +1068,7 @@ function viewLearn(){
     const nextS = D.list[firstUnlearned(k)];
     const label = allDone ? "처음부터 다시 보기" : dn ? "계속 학습하기" : tn > 0 ? `Day ${day} 이어서 하기` : `Day ${day} 시작`;
     const objs = P.o.map(([f, sz, l, b, r]) => { sz = Math.round(sz * .84); l = Math.round(l * .84 + 19); b = Math.round(62 + (b - 62) * .84); return `<span class="pksh" style="left:${l + sz * .12}px;bottom:${b - 6}px;width:${sz * .76}px"></span><img class="pkobj" src="img/3d/${f}.webp" alt="" width="${sz}" height="${sz}" style="left:${l}px;bottom:${b}px;transform:rotate(${r}deg)" loading="lazy" decoding="async">`; }).join("");
-    return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2};${k === front ? '' : 'transform:scale(.94);opacity:.82'}" aria-label="${c.ko}">
+    return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2};${k === front ? '' : 'opacity:.6'}" aria-label="${c.ko}">
       <span class="pkd">${dn ? `Day ${day} 완료 ✓` : `Day ${day} · ${pct}%`}</span><b class="pkt">${c.ko}</b>
       <p class="pks">${P.sub}</p>
       <p class="pkp">${allDone ? '모든 문장 학습 완료' : `오늘 ${Math.min(tn, n)}/${n} · <b class="en">${esc(nextS.pat.p)}</b>`}</p>
@@ -1121,8 +1122,7 @@ function wPaint(){
   rail.querySelectorAll(".pkc").forEach(el => {
     const c = el.offsetLeft + el.offsetWidth / 2, dist = Math.abs(c - mid);
     const f = Math.min(1, dist / (el.offsetWidth + 12));
-    el.style.transform = `scale(${(1 - .06 * f).toFixed(4)})`;
-    el.style.opacity = (1 - .18 * f).toFixed(3);
+    el.style.opacity = (1 - .4 * f).toFixed(3);   // 크기는 그대로 두고 밝기만 바꿔 글자 위치가 흔들리지 않게
     if (dist < bd) { bd = dist; best = el; }
   });
   if (best && !best.classList.contains("cat")) wMark(best.dataset.wk, false);
