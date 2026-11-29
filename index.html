@@ -455,8 +455,7 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .pkrail::-webkit-scrollbar{display:none}
 .pkc{flex:0 0 240px;height:356px;border-radius:24px;position:relative;overflow:hidden;color:#fff;padding:20px 18px;scroll-snap-align:center;
   background:linear-gradient(165deg,var(--p1) 0%,var(--p2) 100%);box-shadow:0 16px 30px -16px rgba(20,26,46,.55),inset 0 1px 0 rgba(255,255,255,.2);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
-.pkc:not(.cat){transform:scale(.94);opacity:.82}
+  transform-origin:50% 50%;will-change:transform,opacity}
 .pkc.lite{color:#16323A}
 .pkc::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 70% 72%,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
 .pkc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.16));pointer-events:none}
@@ -1068,7 +1067,7 @@ function viewLearn(){
     const nextS = D.list[firstUnlearned(k)];
     const label = allDone ? "처음부터 다시 보기" : dn ? "계속 학습하기" : tn > 0 ? `Day ${day} 이어서 하기` : `Day ${day} 시작`;
     const objs = P.o.map(([f, sz, l, b, r]) => { sz = Math.round(sz * .84); l = Math.round(l * .84 + 19); b = Math.round(62 + (b - 62) * .84); return `<span class="pksh" style="left:${l + sz * .12}px;bottom:${b - 6}px;width:${sz * .76}px"></span><img class="pkobj" src="img/3d/${f}.webp" alt="" width="${sz}" height="${sz}" style="left:${l}px;bottom:${b}px;transform:rotate(${r}deg)" loading="lazy" decoding="async">`; }).join("");
-    return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2}" aria-label="${c.ko}">
+    return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2};${k === front ? '' : 'transform:scale(.94);opacity:.82'}" aria-label="${c.ko}">
       <span class="pkd">${dn ? `Day ${day} 완료 ✓` : `Day ${day} · ${pct}%`}</span><b class="pkt">${c.ko}</b>
       <p class="pks">${P.sub}</p>
       <p class="pkp">${allDone ? '모든 문장 학습 완료' : `오늘 ${Math.min(tn, n)}/${n} · <b class="en">${esc(nextS.pat.p)}</b>`}</p>
@@ -1107,11 +1106,27 @@ function summaryHTML(due){
   </div>`;
 }
 // 가운데 카드 바꾸기: 해당 카드로 가로 스크롤
-function wMark(k){
-  S.homeFront = k; save();
+// 선택 표시: 화면 표시는 즉시, 저장은 스크롤이 멈춘 뒤 한 번만
+function wMark(k, persist = true){
   document.querySelectorAll(".pkc").forEach(el => el.classList.toggle("cat", el.dataset.wk === k));
   const keys = CATS.map(c => c.key);
   document.querySelectorAll(".wdots i").forEach((d, i) => d.classList.toggle("on", keys[i] === k));
+  if (persist && S.homeFront !== k) { S.homeFront = k; save(); }
+}
+// 가운데와의 거리에 비례해 크기·투명도를 매 프레임 계산 → 손가락을 따라 바로 강조
+function wPaint(){
+  const rail = $(".pkrail"); if (!rail) return null;
+  const mid = rail.scrollLeft + rail.clientWidth / 2;
+  let best = null, bd = 1e9;
+  rail.querySelectorAll(".pkc").forEach(el => {
+    const c = el.offsetLeft + el.offsetWidth / 2, dist = Math.abs(c - mid);
+    const f = Math.min(1, dist / (el.offsetWidth + 12));
+    el.style.transform = `scale(${(1 - .06 * f).toFixed(4)})`;
+    el.style.opacity = (1 - .18 * f).toFixed(3);
+    if (dist < bd) { bd = dist; best = el; }
+  });
+  if (best && !best.classList.contains("cat")) wMark(best.dataset.wk, false);
+  return best;
 }
 function wSetFront(k, smooth = true){
   const rail = $(".pkrail"), el = rail && rail.querySelector(`[data-wk="${k}"]`); if (!el) return;
@@ -1164,14 +1179,12 @@ function openCatOrder(){
 }
 function bindWallet(){
   const rail = $(".pkrail"); if (!rail) return;
-  wSetFront(wOrder().slice(-1)[0], false);
-  let t = 0;
-  rail.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
-    const mid = rail.scrollLeft + rail.clientWidth / 2;
-    let best = null, bd = 1e9;
-    rail.querySelectorAll(".pkc").forEach(el => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = el; } });
-    if (best && best.dataset.wk !== S.homeFront) wMark(best.dataset.wk);
-  }, 90); }, { passive:true });
+  wSetFront(wOrder().slice(-1)[0], false); wPaint();
+  let raf = 0, t = 0;
+  rail.addEventListener("scroll", () => {
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; wPaint(); });
+    clearTimeout(t); t = setTimeout(() => { const b = wPaint(); if (b) wMark(b.dataset.wk); }, 150);
+  }, { passive:true });
   // 옆 카드를 누르면 가운데로
   rail.addEventListener("click", e => { const pk = e.target.closest(".pkc"); if (pk && !pk.classList.contains("cat") && !e.target.closest("[data-start]")) wSetFront(pk.dataset.wk); });
 }
