@@ -270,7 +270,12 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
 .grade button{border-radius:12px;padding:12px 4px;font-weight:700;font-size:14px;min-height:56px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
 .grade button small{font-weight:500;font-size:11px;opacity:.8}
-.grade button.sug{box-shadow:inset 0 0 0 2px currentColor}
+.grade button.sug{box-shadow:inset 0 0 0 2px currentColor;position:relative}
+.grade button.sug::after{content:"추천";position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;line-height:1;padding:3px 7px;border-radius:99px;background:currentColor;box-shadow:none}
+.grade button.sug::before{content:"추천";position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;line-height:1;padding:3px 7px;z-index:1;color:#fff}
+.grade button.warned{animation:gshake .35s}
+@keyframes gshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.vtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#E8743B 16%,transparent);color:#C85A22;vertical-align:1px}
 .g-again{background:var(--bad-soft);color:var(--bad)}.g-ok{background:var(--warn-soft);color:var(--warn)}.g-good{background:var(--good-soft);color:var(--good)}
 
 /* swap (바꿔 말하기) */
@@ -488,6 +493,9 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .sa-week .fut i{opacity:.55}
 .sa-week span{font-size:11px;color:var(--muted)}.sa-week .today span{color:var(--accent);font-weight:700}
 .sa-streak{display:flex;flex-direction:column;align-items:center;padding-left:10px;margin-left:4px;border-left:1px solid var(--line)}.sa-streak b{font-size:17px;font-weight:800;color:#E8743B;line-height:24px}.sa-streak b.off{color:var(--muted)}.sa-streak span{font-size:11px;color:var(--muted)}
+.sa-cut{font-size:12.5px;line-height:1.5;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,#E8743B 14%,transparent);color:var(--ink)}
+.sa-cut b{color:#C85A22}
+.sa-rev .btn.hot{box-shadow:0 0 0 3px color-mix(in srgb,#E8743B 40%,transparent)}
 .sa-resume{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:var(--sunken);color:var(--ink)}
 .sa-resume:active{transform:scale(.99)}
 .sa-ri{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(165deg,var(--p1),var(--p2));flex:none}
@@ -911,8 +919,23 @@ const isMastered = r => !!r && r.box >= 2;   // 익힘: 복습에서 한 번 이
 function masteredIn(cat){ return DATA[cat].list.filter(s => isMastered(S.learned[s.id])).length; }
 function firstUnlearned(cat){ const i = DATA[cat].list.findIndex(s => !S.learned[s.id]); return i < 0 ? 0 : i; }
 function todayNew(cat){ return (S.newBy[today()] || {})[cat] || 0; }
-function doneToday(cat){ return S.sessions.some(x => x.cat===cat && x.date===today()); }
-function dayNo(cat){ const n = S.sessions.filter(x => x.cat===cat).length; return doneToday(cat) ? n : n + 1; }
+// 하루 목표는 카테고리 합계 하나로 통일. 목표를 채운 날 = Day 완료(연속 학습일)
+function todayTotal(){ return Object.values(S.newBy[today()] || {}).reduce((a, b) => a + b, 0); }
+function dayDone(){ return S.sessions.some(x => x.date === today()); }
+function dayCount(){ return new Set(S.sessions.map(x => x.date)).size; }
+function dayNo(){ return dayCount() + (dayDone() ? 0 : 1); }
+// 복습이 많이 밀리면 새 문장 목표를 줄여 복습부터 소화 (그날 처음 계산한 값으로 고정해 목표가 흔들리지 않게)
+const GOAL_CUT = [[40, .5], [20, .7]];
+function dailyGoal(){
+  const t = today(), base = S.settings.daily;
+  if (!S.goalDay || S.goalDay.date !== t || S.goalDay.base !== base) {
+    const due = dueList().length, cut = (GOAL_CUT.find(([m]) => due >= m) || [0, 1])[1];
+    const n = cut < 1 ? Math.min(base, Math.max(3, Math.round(base * cut))) : base;
+    S.goalDay = { date:t, base, n, due }; save();
+  }
+  return S.goalDay.n;
+}
+const goalCut = () => { dailyGoal(); return S.goalDay.n < S.goalDay.base; };
 function dueList(){
   const t = today();
   return Object.keys(S.learned).filter(id => BYID[id] && S.learned[id].due <= t)
@@ -928,8 +951,8 @@ function streak(){
 function logActivity(n=1){ const t = today(); S.activity[t] = (S.activity[t]||0) + n; }
 function addNew(cat){ const t = today(); S.newBy[t] = S.newBy[t] || {}; S.newBy[t][cat] = (S.newBy[t][cat]||0) + 1; }
 function checkClear(cat){
-  if (doneToday(cat) || todayNew(cat) < S.settings.daily) return false;
-  S.sessions.push({ date:today(), cat, day:S.sessions.filter(x=>x.cat===cat).length+1, n:todayNew(cat) });
+  if (dayDone() || todayTotal() < dailyGoal()) return false;
+  S.sessions.push({ date:today(), cat, day:dayCount() + 1, n:todayTotal(), g:1 });
   if (typeof remindDone === "function") remindDone();
   if (typeof sendSync === "function") setTimeout(() => sendSync(false), 300);
   return true;
@@ -1055,7 +1078,6 @@ function wOrder(){
   return rot.reverse().concat(front);
 }
 function viewLearn(){
-  const n = S.settings.daily;
   const due = dueList().length;
   let h = topBar(new Date().toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"}), true);
   h += summaryHTML(due);
@@ -1064,14 +1086,14 @@ function viewLearn(){
   const front = wOrder().slice(-1)[0];
   h += `<div class="pkrail" aria-label="카테고리 카드. 옆으로 밀어서 넘겨요">${CATS.map(c => {
     const k = c.key, D = DATA[k], L = learnedIn(k), M = masteredIn(k), pct = Math.round(L / D.list.length * 100);
-    const dn = doneToday(k), day = dayNo(k), tn = todayNew(k), allDone = L >= D.list.length, P = CAT_PK[k] || CAT_PK.daily;
+    const tn = todayNew(k), allDone = L >= D.list.length, P = CAT_PK[k] || CAT_PK.daily;
     const nextS = D.list[firstUnlearned(k)];
-    const label = allDone ? "처음부터 다시 보기" : dn ? "계속 학습하기" : tn > 0 ? `Day ${day} 이어서 하기` : `Day ${day} 시작`;
+    const label = allDone ? "처음부터 다시 보기" : L > 0 ? "이어서 학습하기" : "학습 시작";
     const objs = P.o.map(([f, sz, l, b, r]) => { sz = Math.round(sz * .84); l = Math.round(l * .84 + 19); b = Math.round(62 + (b - 62) * .84); return `<span class="pksh" style="left:${l + sz * .12}px;bottom:${b - 6}px;width:${sz * .76}px"></span><img class="pkobj" src="img/3d/${f}.webp" alt="" width="${sz}" height="${sz}" style="left:${l}px;bottom:${b}px;transform:rotate(${r}deg)" loading="lazy" decoding="async">`; }).join("");
     return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2};${k === front ? '' : 'opacity:.6'}" aria-label="${c.ko}">
-      <span class="pkd">${dn ? `Day ${day} 완료 ✓` : `Day ${day} · ${pct}%`}</span><b class="pkt">${c.ko}</b>
+      <span class="pkd">${allDone ? '완주 ✓' : `${pct}% · ${L}/${D.list.length}`}</span><b class="pkt">${c.ko}</b>
       <p class="pks">${P.sub}</p>
-      <p class="pkp">${allDone ? '모든 문장 학습 완료' : `오늘 ${Math.min(tn, n)}/${n} · <b class="en">${esc(nextS.pat.p)}</b>`}</p>
+      <p class="pkp">${allDone ? '모든 문장 학습 완료' : `${tn ? `오늘 ${tn}문장 · ` : '다음 · '}<b class="en">${esc(nextS.pat.p)}</b>`}</p>
       ${objs}<button class="pkgo" data-start="${k}">${label}</button></article>`; }).join("")}</div>
     <div class="wdots" aria-hidden="true">${CATS.map(c => `<i class="${c.key === front ? 'on' : ''}"></i>`).join("")}</div>
     <div class="pkfoot"><button class="ordbtn" data-catorder><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>카드 순서 변경</button></div>`;
@@ -1080,8 +1102,8 @@ function viewLearn(){
 }
 // 오늘 요약: 오늘 학습량 · 복습 대기 · 이번 주 기록 · 이어서 하기
 function summaryHTML(due){
-  const n = S.settings.daily, t = today();
-  const newT = Object.values(S.newBy[t] || {}).reduce((a, b) => a + b, 0);
+  const n = dailyGoal(), t = today(), cut = goalCut();
+  const newT = todayTotal();
   const revT = Math.max(0, (S.activity[t] || 0) - newT);
   const f = Math.min(1, newT / n), r = 26, C = 2 * Math.PI * r;
   const cleared = new Set([...S.sessions.map(x => x.date), ...Object.keys(S.revDone)]);
@@ -1093,14 +1115,15 @@ function summaryHTML(due){
   const keys = CATS.map(c => c.key), rc = keys.includes(S.lastCat) ? S.lastCat : wOrder().slice(-1)[0];
   const rcat = CATS.find(c => c.key === rc), D = DATA[rc], P = CAT_PK[rc] || CAT_PK.daily;
   const allDone = learnedIn(rc) >= D.list.length, started = keys.includes(S.lastCat);
-  const rsub = allDone ? `${rcat.ko} · 모든 문장 완료` : `${rcat.ko} · Day ${dayNo(rc)} · ${Math.min(todayNew(rc), n)}/${n}문장`;
+  const rsub = allDone ? `${rcat.ko} · 모든 문장 완료` : `${rcat.ko} · ${learnedIn(rc)}/${D.list.length}문장${todayNew(rc) ? ` · 오늘 ${todayNew(rc)}` : ''}`;
   return `<div class="card sumA" aria-label="오늘 요약">
     <div class="sa-top">
       <div class="sa-ring"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="${r}" fill="none" stroke="var(--sunken)" stroke-width="6"/>
         ${f ? `<circle cx="31" cy="31" r="${r}" fill="none" stroke="${f >= 1 ? 'var(--good)' : 'var(--accent)'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C * Math.max(f, .04)} ${C}" transform="rotate(-90 31 31)"/>` : ''}</svg><b>${Math.round(f * 100)}%</b></div>
-      <div class="sa-t"><span class="sa-l">오늘 학습</span><b class="sa-n">${newT}<small> / ${n}문장</small></b><span class="sa-s">새 문장 ${newT} · 복습 ${revT}</span></div>
-      <div class="sa-rev"><span class="sa-l">복습 대기</span><b class="sa-n">${due}</b>${due ? `<button class="btn sm" data-review aria-label="복습 ${now}문장 시작">복습</button>` : `<span class="sa-s">없음</span>`}</div>
+      <div class="sa-t"><span class="sa-l">${dayDone() ? `Day ${dayCount()} 완료 ✓` : `오늘 목표 · Day ${dayNo()}`}</span><b class="sa-n">${newT}<small> / ${n}문장</small></b><span class="sa-s">새 문장 ${newT} · 복습 ${revT}</span></div>
+      <div class="sa-rev"><span class="sa-l">복습 대기</span><b class="sa-n">${due}</b>${due ? `<button class="btn sm ${cut ? 'hot' : ''}" data-review aria-label="복습 ${now}문장 시작">복습</button>` : `<span class="sa-s">없음</span>`}</div>
     </div>
+    ${cut && !dayDone() ? `<div class="sa-cut">복습이 ${S.goalDay.due}문장 밀려 있어 오늘 새 문장 목표를 <b>${S.goalDay.base} → ${n}문장</b>으로 줄였어요. <b>복습부터</b> 해 주세요.</div>` : ''}
     <div class="sa-week">${week}<div class="sa-streak" title="연속 학습일"><b class="${st ? '' : 'off'}">${st}일</b><span>연속</span></div></div>
     <button class="sa-resume" data-start="${rc}"><span class="sa-ri" style="--p1:${P.p1};--p2:${P.p2}"><img src="img/3d/${P.o[1][0]}.webp" alt="" width="28" height="28"></span>
       <span class="sa-rt"><b>${started ? '이어서 하기' : '바로 시작하기'}</b><span>${rsub}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -1192,13 +1215,13 @@ function bindWallet(){
 function viewProgress(){
   const total = CATS.reduce((a,c)=>a+DATA[c.key].list.length,0);
   const learned = Object.keys(S.learned).length;
-  const studyDays = new Set(S.sessions.map(x=>x.date)).size;
+  const studyDays = dayCount();
   const mastered = Object.values(S.learned).filter(isMastered).length;
   let h = topBar("진척도");
   h += `<div class="stack"><div class="stats">
     <div class="stat"><div class="n">${learned}<small> / ${total}</small></div><div class="l">학습한 문장 (한 번 이상 학습)</div></div>
     <div class="stat"><div class="n">${streak()}<small>일</small></div><div class="l">연속 학습 (Day 또는 복습 완료)</div></div>
-    <div class="stat"><div class="n">${studyDays}<small>일</small></div><div class="l">Day를 완료한 날</div></div>
+    <div class="stat"><div class="n">${studyDays}<small>일</small></div><div class="l">하루 목표를 채운 날</div></div>
     <div class="stat"><div class="n">${mastered}</div><div class="l">익힌 문장 (복습에서 '완벽' 1회 이상)</div></div></div>`;
   const weeks = 16, end = new Date(); const start = new Date(end); start.setDate(end.getDate() - end.getDay() - (weeks-1)*7);
   let cells = ""; const t = today();
@@ -1208,28 +1231,27 @@ function viewProgress(){
   h += `<div class="card stack"><div class="row between"><b>학습 기록</b><span class="muted" style="font-size:12px">최근 16주</span></div>
     <div class="heat-wrap"><div class="heat">${cells}</div></div>
     <div class="legend">적음 <span style="background:var(--heat0)"></span><span style="background:var(--heat1)"></span><span style="background:var(--heat2)"></span><span style="background:var(--heat3)"></span><span style="background:var(--heat4)"></span> 많음</div></div>`;
-  const c = CATS.find(x=>x.key===progCat), D = DATA[c.key], n = S.settings.daily;
-  // 실제 완료 기록 기준: 완료한 Day → 진행 중 Day → 남은 문장으로 계산한 예상 Day
-  const doneDays = S.sessions.filter(x => x.cat === c.key);
-  let grid = doneDays.map((x,i) => `<span class="done" title="Day ${i+1} · ${x.date} · 새 문장 ${x.n}개">${i+1}</span>`).join("");
-  let k = doneDays.length;
-  const tnow = todayNew(c.key), left = D.list.length - learnedIn(c.key);
-  if (!doneToday(c.key) && tnow > 0) { k++; grid += `<span class="part cur" title="Day ${k} 진행 중 · ${tnow}/${n}">${k}</span>`; }
-  const future = Math.ceil(Math.max(0, left - (!doneToday(c.key) && tnow > 0 ? Math.max(0, n - tnow) : 0)) / n);
-  const SHOW = 20;   // 남은 예상 Day가 많으면 앞 20칸만 보여 주고 나머지는 숫자로
-  for (let i=0;i<Math.min(future, SHOW);i++){ k++; grid += `<span title="Day ${k} (예상)">${k}</span>`; }
-  if (future > SHOW) grid += `<span class="more" title="남은 예상 Day ${future - SHOW}개 더">+${future - SHOW}</span>`;
+  const c = CATS.find(x=>x.key===progCat), D = DATA[c.key], n = S.settings.daily;   // 진도 지도 한 칸 = 기본 하루 목표
+  // 진도 지도: 하루 목표(n문장)를 한 칸으로 보고, 학습한 문장 수로 채움
+  const Lc = learnedIn(c.key), tnow = todayNew(c.key), full = Math.floor(Lc / n), part = Lc % n;
+  let grid = "", k = 0;
+  for (let i = 0; i < full; i++) { k++; grid += `<span class="done" title="${k}번째 칸 · ${n}문장 완료">${k}</span>`; }
+  if (part) { k++; grid += `<span class="part cur" title="${k}번째 칸 진행 중 · ${part}/${n}">${k}</span>`; }
+  const future = Math.ceil(Math.max(0, D.list.length - Lc - (part ? n - part : 0)) / n);
+  const SHOW = 20;   // 남은 칸이 많으면 앞 20칸만 보여 주고 나머지는 숫자로
+  for (let i=0;i<Math.min(future, SHOW);i++){ k++; grid += `<span title="${k}번째 칸 (남음)">${k}</span>`; }
+  if (future > SHOW) grid += `<span class="more" title="남은 칸 ${future - SHOW}개 더">+${future - SHOW}</span>`;
   h += `<div class="stickbar">${catTabs("pc", progCat)}</div>
-    <div class="card stack"><div class="row between"><b>Day 지도</b><span class="muted mono" style="font-size:12px">${learnedIn(c.key)} / ${D.list.length}</span></div>
+    <div class="card stack"><div class="row between"><b>진도 지도</b><span class="muted mono" style="font-size:12px">${learnedIn(c.key)} / ${D.list.length}</span></div>
     <div class="daygrid">${grid}</div>
     <div class="row between" style="font-size:13px"><span>예문 10개를 읽은 패턴</span><span class="muted mono">${exReadIn(c.key)} / ${D.patterns.length}</span></div>
-    <div class="legend"><span style="background:var(--accent)"></span> 완료 <span style="background:var(--accent-soft);margin-left:8px"></span> 진행 중 <span style="background:var(--sunken);margin-left:8px"></span> 남은 예상 Day · 하루 ${n}문장 기준</div>
+    <div class="legend"><span style="background:var(--accent)"></span> 완료 <span style="background:var(--accent-soft);margin-left:8px"></span> 진행 중 <span style="background:var(--sunken);margin-left:8px"></span> 남은 칸 · 한 칸 = ${n}문장${tnow ? ` · 오늘 ${tnow}문장` : ''}</div>
     <div class="stack" style="gap:6px;margin-top:4px">${D.sections.map(sec => {
       const its = sec.patterns.flatMap(p=>p.items), k = its.filter(s=>S.learned[s.id]).length, p = Math.round(k/its.length*100);
       return `<div class="stack" style="gap:4px"><div class="row between" style="font-size:13px"><span>${esc(sec.name)}</span><span class="muted mono">${k}/${its.length}</span></div><div class="bar" style="height:6px"><i style="width:${p}%"></i></div></div>`; }).join("")}</div></div>`;
   const log = S.sessions.slice().reverse().slice(0,30);
   h += `<div class="card stack"><b>완료한 Day</b>${log.length ? `<div class="log">${log.map(x => {
-    const cc = CATS.find(c=>c.key===x.cat); return `<div><span class="check">${ICON.check}</span><span><b>${cc?cc.ko:x.cat} Day ${x.day}</b> <span class="muted" style="font-size:12px">· 새 문장 ${x.n}개</span></span><span class="muted mono" style="font-size:12px">${x.date.slice(5).replace("-","/")}</span></div>`; }).join("")}</div>`
+    const cc = CATS.find(c=>c.key===x.cat); return `<div><span class="check">${ICON.check}</span><span><b>${x.g ? `Day ${x.day} · 오늘 목표 완료` : `${cc?cc.ko:x.cat} Day ${x.day}`}</b> <span class="muted" style="font-size:12px">· 새 문장 ${x.n}개</span></span><span class="muted mono" style="font-size:12px">${x.date.slice(5).replace("-","/")}</span></div>`; }).join("")}</div>`
     : `<div class="empty">아직 완료한 Day가 없어요. 학습 탭에서 Day 1을 시작해 보세요.</div>`}</div></div>`;
   return h;
 }
@@ -1302,7 +1324,7 @@ function viewMore(){
   let h = topBar("설정");
   h += `<div class="stack">
   <div class="set-sec">학습</div><div class="card">
-    <div class="set-row"><div><div class="t">하루 분량</div><div class="d">1~50문장</div></div>
+    <div class="set-row"><div><div class="t">하루 분량</div><div class="d">1~50문장 · 모든 카테고리 합계. 복습이 20개 이상 밀리면 70%, 40개 이상이면 50%로 자동 조절돼요</div></div>
       <div class="stepper"><button data-dec aria-label="하나 줄이기">−</button><input id="s-daily" type="number" inputmode="numeric" min="1" max="50" step="1" value="${st.daily}" aria-label="하루 분량"><button data-inc aria-label="하나 늘리기">+</button></div></div>
     <div class="set-row"><div><div class="t">학습 모드</div><div class="d">빠른 모드: 듣기·따라 말하기·회상만</div></div>
       <div class="seg" role="group">${[["full","기본"],["quick","빠른 모드"]].map(([v,l])=>`<button data-md="${v}" aria-pressed="${st.mode===v}">${l}</button>`).join("")}</div></div>
@@ -1360,7 +1382,7 @@ function stopSpeech(){ ++speakSeq; if (TTS.ok) try { speechSynthesis.cancel(); }
 function exMark(i){ exCur = i; document.querySelectorAll("#exlist .ex, #sheet .ex").forEach((el,k) => el.classList.toggle("cur", k === i)); }
 window.addEventListener("hashchange", stopSpeech);
 const ONB = [
-  { t:"하루 분량씩, 패턴으로 익혀요", b:`<ul><li>일상·여행·비즈니스 중 하나를 골라 <b>Day</b>를 시작하세요.</li><li>하루 분량(기본 10문장)만큼 새 문장을 마치면 Day가 완료로 기록돼요.</li><li>하루 분량은 설정에서 1~50개로 바꿀 수 있어요.</li></ul>` },
+  { t:"하루 분량씩, 패턴으로 익혀요", b:`<ul><li>원하는 카테고리 카드를 골라 학습을 시작하세요. 여러 카테고리를 섞어도 돼요.</li><li>모든 카테고리를 합쳐 하루 분량(기본 10문장)을 채우면 그날 <b>Day</b>가 완료로 기록돼요.</li><li>하루 분량은 설정에서 1~50개로 바꿀 수 있어요.</li></ul>` },
   { t:"한 문장을 5단계로 반복해요", b:`<ol><li><b>듣기</b>: 패턴과 뜻 확인</li><li><b>따라 말하기</b>: 소리 내어 2번, 발음 체크로 점수 확인</li><li><b>조립</b>: 섞인 단어 순서 맞추기</li><li><b>바꿔 말하기</b>: 단어를 바꿔 새 문장 만들기</li><li><b>회상</b>: 한국어만 보고 영어로 말하기</li></ol><div class="hintbox">바쁠 땐 설정의 빠른 모드(듣기·따라 말하기·회상만)를 쓰세요.</div>` },
   { t:"진도는 이 기기에 저장돼요", b:`<ul><li>로그인 없이 이 브라우저에 저장돼요. 다른 사람과 섞이지 않아요.</li><li><b>홈 화면에 추가</b>하면 앱처럼 열리고 기록이 더 안전해요.</li><li>기기를 바꿀 땐 설정 → <b>백업 코드</b>로 옮기세요.</li></ul>` }
 ];
@@ -1650,8 +1672,22 @@ function nextPatternIndex(){
   const i = list.findIndex((s,k) => k > X.pos && s.pat !== cur);
   return i;
 }
+// 복습 응용: 한 번 이상 복습한 문장은 같은 패턴의 다른 문장(예문·바꿔 말하기)으로 출제 → 암기가 아니라 패턴 활용을 확인
+// 채점 결과는 원래 문장의 복습 일정에 반영 (문장 객체를 상속해서 id·패턴은 그대로)
+function reviewVariant(s){
+  const L = S.learned[s.id];
+  if (!L || L.box < 1 || Math.random() < .4) return s;    // 첫 복습은 원래 문장으로 다지기, 이후 60%는 응용
+  const pool = (s.pat.ex || []).filter(e => e.en !== s.en).map(e => ({ en:e.en, ko:e.ko }));
+  if (s.pat.sw) for (let k = 0; k < 4; k++) {
+    const c = swapCompose(s.pat.sw, s.pat.sw.slots.map(sl => Math.floor(Math.random() * sl.opts.length)));
+    if (c.plainEn !== s.en) pool.push({ en:c.plainEn, ko:c.plainKo });
+  }
+  if (!pool.length) return s;
+  const v = pool[Math.floor(Math.random() * pool.length)];
+  return Object.assign(Object.create(s), { en:v.en, ko:v.ko, variant:true });
+}
 function startReview(){
-  const due = shuffle(dueList().slice(0, S.settings.reviewMax)); if (!due.length) return;
+  const due = shuffle(dueList().slice(0, S.settings.reviewMax)).map(reviewVariant); if (!due.length) return;
   const rt = TTS.ok ? S.settings.reviewType : "recall";
   const types = due.map((_,i) => rt === "dict" ? "dict" : rt === "recall" ? "recall" : (i % 2 ? "dict" : "recall"));
   X = { mode:"review", items:due, i:0, types };
@@ -1994,9 +2030,9 @@ function topRow(title, sub, right){
 }
 function headerHTML(){
   if (X.mode === "learn"){
-    const c = CATS.find(c=>c.key===X.cat), n = S.settings.daily, tn = todayNew(X.cat), s = DATA[X.cat].list[X.pos];
+    const c = CATS.find(c=>c.key===X.cat), n = dailyGoal(), tn = todayTotal(), s = DATA[X.cat].list[X.pos];
     const last = DATA[X.cat].list.length - 1;
-    return topRow(esc(s.pat.p), `${c.ko} · 오늘 ${Math.min(tn,n)}/${n}`, `<button class="movebtn" data-sheet aria-label="다음 패턴·전체 목록">${ICON.list}<span>목록</span></button>`) +
+    return topRow(esc(s.pat.p), `${c.ko} · 오늘 ${dayDone() ? `${tn}문장 ✓` : `${Math.min(tn,n)}/${n}`}`, `<button class="movebtn" data-sheet aria-label="다음 패턴·전체 목록">${ICON.list}<span>목록</span></button>`) +
       `<div class="pagerrow"><button class="pbtn" data-prev ${X.pos<=0?'disabled':''}>${ICON.prev}<span>이전 문장</span></button><span class="pnum mono">${X.pos+1}<small> / ${last+1}</small></span><button class="pbtn" data-skip ${X.pos>=last?'disabled':''}><span>다음 문장</span>${ICON.next}</button></div>` +
       `<div class="steps" aria-label="단계 ${X.step+1}/${X.steps.length}">${X.steps.map((k,i)=>`<i class="${i===X.step?'on':i<X.step?'past':''}"></i>`).join("")}</div>`;
   }
@@ -2057,7 +2093,7 @@ function drawStep(){
   } else if (key === "recall"){
     const first = s.en.split(" ").map(w => w[0] + w.slice(1).replace(/[A-Za-z]/g,"·")).join(" ");
     frame(`${stepTag()}<div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
-      <textarea id="rin" class="input" rows="2" placeholder="영어로 말하거나 입력해 보세요 (입력은 선택)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+      <textarea id="rin" class="input" rows="2" placeholder="영어로 입력하면 자동 채점돼요 (키보드 🎤 받아쓰기로 말해도 돼요)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
       <div class="row"><button class="pill" data-hint>힌트 보기</button></div><div class="hintbox en" id="hint" hidden style="font-size:17px;color:var(--muted)">${esc(first)}</div>`,
       `<button class="btn block" data-reveal>정답 확인</button>`);
   }
@@ -2065,14 +2101,15 @@ function drawStep(){
 
 /* 바꿔 말하기 */
 function swapCompose(sw, sel){
-  let en = esc(sw.en), ko = esc(sw.ko), plainEn = sw.en;
+  let en = esc(sw.en), ko = esc(sw.ko), plainEn = sw.en, plainKo = sw.ko;
   sw.slots.forEach((sl, i) => {
     const o = sl.opts[sel[i]];
     en = en.split(`{${i+1}}`).join(`<span class="slotw sc${i%3}">${esc(o.en)}</span>`);
     ko = ko.split(`{${i+1}}`).join(`<span class="slotw sc${i%3}">${esc(o.ko)}</span>`);
     plainEn = plainEn.split(`{${i+1}}`).join(o.en);
+    plainKo = plainKo.split(`{${i+1}}`).join(o.ko);
   });
-  return { en, ko, plainEn };
+  return { en, ko, plainEn, plainKo };
 }
 function drawSwap(pat, sid){
   if (!X.sw || X.sw.pat !== pat) X.sw = { pat, sid, sel: pat.sw.slots.map(()=>0), made: new Map() };
@@ -2124,15 +2161,17 @@ function compare(user, ans){
 }
 function revealRecall(){
   const s = curS(); const val = ($("#rin")||{}).value || "";
+  X.sug = null;
   let res, sug = null;
   if (val.trim()){
     const c = compare(val, s.en); const p = Math.round(c.score*100);
     sug = p>=100 ? 2 : p>=70 ? 1 : 0;
+    X.sug = { g:sug, p, warned:false };
     res = `<div class="result stack" style="gap:6px"><span class="score ${p>=100?'g':p>=70?'m':'b'}">일치도 ${p}%</span><div class="w">${c.html}</div>
       <div class="hintbox">내 답: <span class="en">${esc(val)}</span></div></div>`;
   } else res = `<div class="result"><div class="w">${esc(s.en)}</div></div>`;
   frame(`${stepTag()}<div class="ko-line">${esc(s.ko)}</div>${res}${audioRow()}${recHTML()}
-    <div class="hintbox">얼마나 바로 떠올랐나요?</div>`,
+    <div class="hintbox">${X.sug ? `일치도 ${X.sug.p}%라 <b>${["'다시'를","'애매'를","'완벽'을"][X.sug.g]}</b> 추천해요. 바로 떠오르지 않았다면 낮게 골라 주세요.` : '얼마나 바로 떠올랐나요? <span class="muted">답을 입력하면 자동으로 추천해 드려요</span>'}</div>`,
     `<div class="grade"><button class="g-again ${sug===0?'sug':''}" data-g="0">다시<small>내일 또</small></button>
       <button class="g-ok ${sug===1?'sug':''}" data-g="1">애매<small>조금 막힘</small></button>
       <button class="g-good ${sug===2?'sug':''}" data-g="2">완벽<small>바로 나옴</small></button></div>`);
@@ -2141,7 +2180,7 @@ function revealRecall(){
 function drawReview(){
   const s = curS(); recReset();
   if (X.types && X.types[X.i] === "dict"){
-    frame(`<div class="steptag">받아쓰기</div>
+    frame(`<div class="steptag">받아쓰기${s.variant ? '<span class="vtag">응용 문장</span>' : ''}</div>
       <div class="big" style="font-family:var(--f-ko);font-weight:700">들리는 문장을 써 보세요</div>
       <div class="audio-row"><button class="pill on" data-play>${ICON.play} 듣기</button><button class="pill" data-slow>${ICON.slow} 천천히</button>${accPill()}</div>
       <textarea id="rin" class="input" rows="2" placeholder="들은 문장 입력" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
@@ -2150,13 +2189,13 @@ function drawReview(){
     speak(s.en);
     return;
   }
-  frame(`<div class="steptag">한국어 → 영어<span class="en">${esc(s.pat.p)}</span></div><div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
-    <textarea id="rin" class="input" rows="2" placeholder="영어로 말하거나 입력해 보세요 (입력은 선택)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>`,
+  frame(`<div class="steptag">한국어 → 영어${s.variant ? '<span class="vtag">응용 문장</span>' : ''}<span class="en">${esc(s.pat.p)}</span></div><div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
+    <textarea id="rin" class="input" rows="2" placeholder="영어로 입력하면 자동 채점돼요 (키보드 🎤 받아쓰기로 말해도 돼요)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>`,
     `<button class="btn block" data-reveal>정답 확인</button>`);
 }
 
 function startWrap(){
-  const items = shuffle(DATA[X.cat].list.filter(s => S.learned[s.id] && S.learned[s.id].t === today()));
+  const items = shuffle(Object.keys(S.learned).filter(id => BYID[id] && S.learned[id].t === today()).map(id => BYID[id])).slice(0, 10);
   if (items.length < 2) return drawClear();
   X.wrap = { items, i:0, phase:"q", ok:0 }; X.mode = "wrap";
   drawWrap();
@@ -2176,12 +2215,12 @@ function drawWrap(){
 function endWrap(){ X.mode = "learn"; X.wrap = null; drawClear(); }
 
 function drawClear(){
-  const c = CATS.find(c=>c.key===X.cat), day = S.sessions.filter(x=>x.cat===X.cat).length, st = streak();
+  const day = dayCount(), st = streak();
   X.clear = true;
   dr().innerHTML = `<div class="dr-body" style="padding-top:calc(16px + env(safe-area-inset-top,0px))"><div class="in"><div class="done-hero">
     <div class="stamp"><span>DAY</span><b>${day}</b><span>CLEAR</span></div>
-    <h2 style="font-size:22px;margin-top:10px">${c.ko} Day ${day} 완료</h2>
-    <div class="muted">오늘 새 문장 ${todayNew(X.cat)}개 · 연속 ${st}일${X.wrapScore ? ` · 마무리 ${X.wrapScore}` : ''}</div>
+    <h2 style="font-size:22px;margin-top:10px">오늘 목표 완료 · Day ${day}</h2>
+    <div class="muted">오늘 새 문장 ${todayTotal()}개 · 연속 ${st}일${X.wrapScore ? ` · 마무리 ${X.wrapScore}` : ''}</div>
     <div class="hintbox">헷갈린 문장은 내일 복습에 나와요</div></div></div></div>
     <div class="dr-foot"><div class="in"><button class="btn ghost" data-close>${X.from === "examples" ? '예문으로' : X.from ? '목록으로' : '홈으로'}</button><button class="btn" data-continue>이어서 학습</button></div></div>`;
 }
@@ -2271,6 +2310,12 @@ dr().addEventListener("click", e => {
   if ("swslow" in d) return speak(swapCompose(X.sw.pat.sw, X.sw.sel).plainEn, .7);
   if (d.g != null) {
     const g = +d.g;
+    // 추천보다 높게 고르면 한 번 더 확인 (자기 평가가 후해서 복습 간격이 너무 빨리 늘어나는 것 방지)
+    if (X.sug && g > X.sug.g && !X.sug.warned) {
+      X.sug.warned = true; b.classList.add("warned"); setTimeout(() => b.classList.remove("warned"), 400);
+      return toast(`일치도 ${X.sug.p}%예요. 그래도 이대로 고르려면 한 번 더 눌러 주세요`, 3000);
+    }
+    X.sug = null;
     if (X.mode === "learn") {
       const wasNew = !S.learned[s.id];
       grade(s.id, g); logActivity(1); toast(gradeMsg(s.id, g));
