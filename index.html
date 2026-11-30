@@ -290,6 +290,17 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .mstats>div{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:var(--sunken)}
 .mstats b{font-size:20px;letter-spacing:-.02em}.mstats span{font-size:12px;line-height:1.35}.mstats small{color:var(--muted);font-size:10.5px}
 .weak{display:flex;flex-direction:column;gap:6px}.weak>div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.mpentry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;color:var(--ink)}
+.mpic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--accent-soft);flex:none}
+.mpsets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mpset{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line);color:var(--ink);position:relative}
+.mpset b{font-size:16px}.mpset span{font-size:12px;color:var(--muted)}.mpset em{position:absolute;top:12px;right:12px;font-style:normal;font-size:12px;color:var(--accent)}
+.mpset.all{grid-column:1/-1;background:var(--accent-soft)}
+.mpopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.mpopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.mpopt b{font-size:24px}.mpopt span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.mpopt.right{box-shadow:0 0 0 2px var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.mpopt.wrong{box-shadow:0 0 0 2px #D9534F;background:color-mix(in srgb,#D9534F 10%,var(--surface))}
 .vtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#E8743B 16%,transparent);color:#C85A22;vertical-align:1px}
 .g-again{background:var(--bad-soft);color:var(--bad)}.g-ok{background:var(--warn-soft);color:var(--warn)}.g-good{background:var(--good-soft);color:var(--good)}
 
@@ -826,6 +837,20 @@ function parseForms(text, D){
     cur.ex.push({ tag:parts[0].trim(), en:parts[1].trim(), ko:parts[2].trim() });
   }
 }
+// 발음 구별 쌍 (data/minpairs.txt): [{ t, d, pairs:[[a,b],...] }]
+let MP = [];
+async function loadMinPairs(){
+  if (MP.length) return MP;
+  const r = await fetch("data/minpairs.txt"); if (!r.ok) throw 0;
+  for (const raw of (await r.text()).split(/\r?\n/)) {
+    const line = raw.trim(); if (!line) continue;
+    if (line.startsWith("# ")) { if (!line.includes(" | ")) continue; const [t, d] = line.slice(2).split(" | "); MP.push({ t:t.trim(), d:d.trim(), pairs:[] }); continue; }
+    if (line.startsWith("#") || !MP.length) continue;
+    const [a, b] = line.split(" | "); if (a && b) MP[MP.length - 1].pairs.push([a.trim(), b.trim()]);
+  }
+  MP = MP.filter(m => m.pairs.length);
+  return MP;
+}
 async function loadData(){
   await Promise.all(CATS.map(async c => {
     const r = await fetch(c.file); if (!r.ok) throw new Error(c.file);
@@ -1116,7 +1141,8 @@ function viewLearn(){
       <p class="pkp">${allDone ? '모든 문장 학습 완료' : `${tn ? `오늘 ${tn}문장 · ` : '다음 · '}<b class="en">${esc(nextS.pat.p)}</b>`}</p>
       ${objs}<button class="pkgo" data-start="${k}">${label}</button></article>`; }).join("")}</div>
     <div class="wdots" aria-hidden="true">${CATS.map(c => `<i class="${c.key === front ? 'on' : ''}"></i>`).join("")}</div>
-    <div class="pkfoot"><button class="ordbtn" data-catorder><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>카드 순서 변경</button></div>`;
+    <div class="pkfoot"><button class="ordbtn" data-catorder><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg>카드 순서 변경</button></div>
+    <button class="card mpentry" data-mpopen><span class="mpic">🎧</span><span class="stack" style="gap:2px;flex:1"><b>발음 구별 연습</b><span class="muted" style="font-size:12.5px">r/l · f/p · b/v · th처럼 헷갈리는 소리를 귀로 구별해요</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
   h += `${noticesHTML()}</div>`;
   return h;
 }
@@ -1175,6 +1201,43 @@ function wSetFront(k, smooth = true){
   const rail = $(".pkrail"), el = rail && rail.querySelector(`[data-wk="${k}"]`); if (!el) return;
   rail.scrollTo({ left: el.offsetLeft - (rail.clientWidth - el.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
   wMark(k);
+}
+// 발음 구별 연습: 두 단어 중 들린 단어 고르기 (10문제)
+async function openMinPairs(){
+  try { await loadMinPairs(); } catch(e){ return toast("발음 연습 데이터를 불러오지 못했어요"); }
+  X = { mode:"mp" }; openDrill(); drawMpHome();
+}
+function drawMpHome(){
+  X.mp = null;
+  const best = S.mp || {};
+  frame(`<div class="hintbox" style="margin-top:0">한국어에 없는 소리라 헷갈리기 쉬운 단어 쌍이에요. <b>들린 단어를 고르며</b> 귀를 먼저 익히면 발음도 좋아져요.</div>
+    <div class="mpsets">${MP.map((m, i) => `<button class="mpset" data-mpset="${i}"><b>${esc(m.t)}</b><span>${esc(m.pairs[0].join(" · "))}</span><em class="mono">${best[i] != null ? best[i] + "/10" : "-"}</em></button>`).join("")}
+      <button class="mpset all" data-mpset="all"><b>전체 섞어서</b><span>8가지 소리를 골고루</span><em class="mono">${best.all != null ? best.all + "/10" : "-"}</em></button></div>`,
+    `<button class="btn block ghost" data-close>닫기</button>`);
+}
+function startMp(k){
+  const sets = k === "all" ? MP.map((m, i) => i) : [+k];
+  const pool = sets.flatMap(i => MP[i].pairs.map(p => ({ set:i, p })));
+  const items = shuffle(pool).slice(0, 10).map(x => ({ ...x, w: Math.random() < .5 ? 0 : 1 }));
+  X.mp = { k, items, i:0, ok:0, picked:null }; drawMp();
+}
+function drawMp(){
+  const M = X.mp, it = M.items[M.i], set = MP[it.set], word = it.p[it.w];
+  const picked = M.picked != null;
+  frame(`<div class="steptag">${esc(set.t)}<span class="vtag">${M.i + 1}/${M.items.length}</span></div>
+    <div class="big" style="font-family:var(--f-ko);font-weight:700">${picked ? (M.picked === it.w ? "정답이에요!" : "다시 들어 보세요") : "들린 단어를 고르세요"}</div>
+    <div class="audio-row"><button class="pill on" data-mpplay>${ICON.play} ${picked ? "정답 다시 듣기" : "듣기"}</button><button class="pill" data-mpslow>${ICON.slow} 천천히</button>${accPill()}</div>
+    <div class="mpopts">${it.p.map((w, j) => `<button class="mpopt ${picked ? (j === it.w ? 'right' : j === M.picked ? 'wrong' : '') : ''}" ${picked ? `data-mpw="${j}"` : `data-mppick="${j}"`}><b class="en">${esc(w)}</b>${picked ? `<span>${ICON.play} 들어 보기</span>` : ''}</button>`).join("")}</div>
+    ${picked ? `<div class="hintbox">${esc(set.d)}</div>` : ''}`,
+    picked ? `<button class="btn block" data-mpnext>${M.i + 1 < M.items.length ? "다음" : "결과 보기"}</button>` : `<div class="muted" style="text-align:center;font-size:13px;width:100%">잘 안 들리면 '천천히'로 들어 보세요</div>`);
+  if (!picked) speak(word, .9);
+}
+function drawMpEnd(){
+  const M = X.mp; S.mp = S.mp || {}; if (!(S.mp[M.k] >= M.ok)) { S.mp[M.k] = M.ok; } save();
+  frame(`<div class="done-hero"><div class="stamp"><span>SCORE</span><b>${M.ok}</b><span>/ 10</span></div>
+    <h2 style="font-size:20px;margin-top:10px">${M.ok >= 9 ? "귀가 잘 구별하고 있어요" : M.ok >= 7 ? "거의 다 왔어요" : "한 번 더 해 볼까요?"}</h2>
+    <div class="muted">틀린 쌍은 두 단어를 번갈아 들으며 차이에 집중해 보세요</div></div>`,
+    `<button class="btn ghost" data-mphome>다른 소리</button><button class="btn" data-mpset="${M.k}">다시 하기</button>`);
 }
 // 카드 순서 변경: 손잡이를 끌어서 위아래로 옮기기
 function openCatOrder(){
@@ -1557,6 +1620,7 @@ function bind(r){
     if (!b) { const row = e.target.closest("[data-exi]"); if (row) row.classList.toggle("show"); return; }
     const d = b.dataset;
     if ("catorder" in d) { openCatOrder(); return; }
+    if ("mpopen" in d) { openMinPairs(); return; }
     if ("themeToggle" in d) { S.settings.theme = isDark() ? "light" : "dark"; save(); applyTheme(); render(); }
     else if (d.front) { wSetFront(d.front); if (b.classList.contains("ring-b")) $(".pkrail")?.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
     else if (d.start) startLearn(d.start, DATA[d.start].list.length <= learnedIn(d.start) ? 0 : firstUnlearned(d.start));
@@ -2129,6 +2193,8 @@ function headerHTML(){
     const W = X.wrap;
     return topRow("Day 마무리", `${W.i+1} / ${W.items.length}`) + `<div class="bar goal" style="height:5px"><i style="width:${W.i/W.items.length*100}%"></i></div>`;
   }
+  if (X.mode === "mp")
+    return topRow("발음 구별 연습", X.mp ? `${X.mp.i + 1} / ${X.mp.items.length} · 맞힌 ${X.mp.ok}` : "소리를 골라 시작하세요");
   if (X.mode === "skip")
     return topRow("빠른 확인", `${X.sk.i + 1} / ${X.sk.items.length} · 둘 다 맞히면 건너뛰어요`);
   if (X.mode === "re")
@@ -2423,6 +2489,18 @@ dr().addEventListener("click", e => {
   if (!b) { if (e.target.id === "sheet") closeSheet(); return; }
   const d = b.dataset, s = curS();
   if ("close" in d) { save(); return closeDrill(); }
+  if (X.mode === "mp") {
+    const M = X.mp, it = M && M.items[M.i];
+    if (d.mpset != null) return startMp(d.mpset);
+    if ("mphome" in d) return drawMpHome();
+    if ("mpplay" in d) return speak(it.p[it.w], .9);
+    if ("mpslow" in d) return speak(it.p[it.w], .6);
+    if (d.mpw != null) return speak(it.p[+d.mpw], .9);
+    if (d.mppick != null) { M.picked = +d.mppick; if (M.picked === it.w) M.ok++; return drawMp(); }
+    if ("mpnext" in d) { M.i++; M.picked = null; return M.i >= M.items.length ? drawMpEnd() : drawMp(); }
+    if ("accflip" in d) { S.settings.accent = S.settings.accent === "gb" ? "us" : "gb"; save(); b.innerHTML = accBtn(); return it && speak(it.p[it.w], .9); }
+    return;
+  }
   if ("sheetclose" in d) return closeSheet();
   if ("exsheet" in d) return openExSheet(s.pat);
   if (d.shexsay != null) { exMark(+d.shexsay); return speak(s.pat.ex[+d.shexsay].en); }

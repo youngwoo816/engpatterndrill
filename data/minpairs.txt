@@ -1,0 +1,89 @@
+# 발음 구별 쌍 데이터: 제목 줄(샵 + 제목 + 구분선 + 설명) 다음 줄부터 단어A 구분선 단어B
+# r / l | r은 혀끝을 어디에도 닿지 않게 말고, l은 혀끝을 윗니 뒤에 붙여요
+right | light
+rice | lice
+road | load
+rake | lake
+rock | lock
+grass | glass
+pray | play
+fry | fly
+correct | collect
+arrive | alive
+# f / p | f는 윗니를 아랫입술에 살짝 대고 바람을 내보내요. p는 두 입술을 붙였다 떼요
+fan | pan
+fine | pine
+fork | pork
+fast | past
+coffee | copy
+full | pull
+fair | pair
+feel | peel
+face | pace
+wife | wipe
+# b / v | v는 윗니를 아랫입술에 대고 떨리게 소리 내요. b는 두 입술을 붙였다 떼요
+berry | very
+ban | van
+best | vest
+boat | vote
+bet | vet
+base | vase
+curb | curve
+bend | vend
+bolt | volt
+marble | marvel
+# th / s | th는 혀끝을 윗니와 아랫니 사이에 살짝 내밀고 바람을 내보내요
+think | sink
+thick | sick
+thank | sank
+path | pass
+thumb | sum
+mouth | mouse
+faith | face
+theme | seem
+thought | sought
+worth | worse
+# th / d | 울리는 th는 혀끝을 이 사이에 두고 목을 울려요. d는 혀끝을 윗잇몸에 붙여요
+they | day
+then | den
+there | dare
+those | doze
+though | dough
+breathe | breed
+other | udder
+lather | ladder
+worthy | wordy
+thy | dye
+# 짧은 i / 긴 ee | 짧은 i는 힘을 빼고 짧게, ee는 입꼬리를 옆으로 당기고 길게
+ship | sheep
+lip | leap
+sit | seat
+fit | feet
+hit | heat
+chip | cheap
+slip | sleep
+bit | beat
+fill | feel
+still | steal
+# s / sh | sh는 입술을 둥글게 내밀고, s는 입꼬리를 옆으로 당겨요
+see | she
+sip | ship
+sort | short
+seat | sheet
+sell | shell
+sign | shine
+sock | shock
+save | shave
+mass | mash
+lease | leash
+# a(æ) / e | æ는 입을 크게 벌리고 턱을 내려요. e는 입을 덜 벌려요
+bad | bed
+man | men
+sat | set
+had | head
+pan | pen
+bag | beg
+dad | dead
+land | lend
+sad | said
+tan | ten
