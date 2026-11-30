@@ -313,6 +313,30 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .errnote b{font-size:12px;color:#C85A22}.errnote>div{display:flex;flex-direction:column;gap:2px}
 .errnote .bad{color:#C0392B;text-decoration:line-through;text-decoration-thickness:1px}.errnote .good{color:var(--good);font-weight:600}
 .sitchip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--sunken);color:var(--muted);margin-bottom:8px}
+.ptabs{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:5}
+.ptabs button{flex:1;padding:9px 0;font-size:13.5px;font-weight:700}
+.cmp{display:flex;flex-direction:column;gap:2px}
+.cmp-r{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:6px;align-items:center;font-size:13.5px;padding:7px 0;border-top:1px solid var(--line)}
+.cmp-r.head{border-top:0;font-size:11.5px;color:var(--muted);padding:0}.cmp-r b{font-size:15px}
+.cmp-r .up{color:var(--good);font-weight:700;font-size:12.5px}.cmp-r .down{color:#C0392B;font-weight:700;font-size:12.5px}
+.wkchart{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:150px}
+.wkc{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.wkbar{flex:1;width:100%;max-width:26px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:6px;overflow:hidden;background:var(--sunken)}
+.wkbar i{display:block;width:100%}.wkbar .nw{background:var(--accent)}.wkbar .rv{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.wkn{font-size:10.5px;color:var(--muted);min-height:13px}.wkl{font-size:10px;color:var(--muted);white-space:nowrap}.wkl.cur{color:var(--accent);font-weight:800}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bdg{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px 10px;border-radius:14px;background:var(--sunken);text-align:center;filter:grayscale(1);opacity:.55}
+.bdg.on{filter:none;opacity:1;background:var(--accent-soft)}
+.bdg .bi{font-size:24px;line-height:1}.bdg b{font-size:12px;line-height:1.25}.bdg small{font-size:10.5px;color:var(--muted)}
+.bdg>i{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
+.heat span{cursor:pointer}.heat span.sel{box-shadow:0 0 0 2px var(--accent)}
+.llist{display:flex;flex-direction:column;gap:6px}
+.lrow{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0}.lrow .en{font-size:14.5px;line-height:1.35}
+.gchip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.gchip.g0{background:color-mix(in srgb,#D9534F 14%,transparent);color:#C0392B}.gchip.g1{background:color-mix(in srgb,#E8A33D 18%,transparent);color:#B5711A}.gchip.g2{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.mplist{display:flex;flex-direction:column;gap:8px}.mplist>div{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;font-size:13px}
+details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}
 .vtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#E8743B 16%,transparent);color:#C85A22;vertical-align:1px}
 .g-again{background:var(--bad-soft);color:var(--bad)}.g-ok{background:var(--warn-soft);color:var(--warn)}.g-good{background:var(--good-soft);color:var(--good)}
 
@@ -1047,7 +1071,7 @@ function gradeMsg(id, g){
 }
 function grade(id, g){ // g: 0 다시, 1 애매, 2 완벽
   const cur = S.learned[id];
-  if (g === 0 && BYID[id]) { S.miss = S.miss || {}; const k = patKey(BYID[id]); S.miss[k] = (S.miss[k] || 0) + 1; }
+  if (g === 0 && BYID[id]) { S.miss = S.miss || {}; const k = patKey(BYID[id]); S.miss[k] = (S.miss[k] || 0) + 1; S.missS = S.missS || {}; S.missS[id] = (S.missS[id] || 0) + 1; }
   let box;
   if (!cur) box = g===2 ? 1 : 0;
   else box = g===0 ? 0 : g===1 ? cur.box : Math.min(cur.box+1, SRS.length-1);
@@ -1344,25 +1368,33 @@ function bindWallet(){
   rail.addEventListener("click", e => { const pk = e.target.closest(".pkc"); if (pk && !pk.classList.contains("cat") && !e.target.closest("[data-start]")) wSetFront(pk.dataset.wk); });
 }
 
+let progTab = "sum", progDay = "";
+const PTABS = [["sum","요약"],["prog","진도"],["log","기록"],["weak","약점"],["pron","발음"]];
 function viewProgress(){
   const total = CATS.reduce((a,c)=>a+DATA[c.key].list.length,0);
   const learned = Object.keys(S.learned).length;
   const studyDays = dayCount();
   const mastered = Object.values(S.learned).filter(isMastered).length;
   let h = topBar("진척도");
-  h += `<div class="stack"><div class="stats">
+  h += `<div class="stack"><div class="seg ptabs" role="tablist">${PTABS.map(([k, l]) => `<button role="tab" data-ptab="${k}" aria-pressed="${progTab === k}">${l}</button>`).join("")}</div>`;
+  if (progTab === "sum") {
+  h += `<div class="stats">
     <div class="stat"><div class="n">${learned}<small> / ${total}</small></div><div class="l">학습한 문장 (한 번 이상 학습)</div></div>
     <div class="stat"><div class="n">${streak()}<small>일</small></div><div class="l">연속 학습 (Day 또는 복습 완료)</div></div>
     <div class="stat"><div class="n">${studyDays}<small>일</small></div><div class="l">하루 목표를 채운 날</div></div>
     <div class="stat"><div class="n">${mastered}</div><div class="l">익힌 문장 (복습에서 '완벽' 1회 이상)</div></div></div>`;
-  const weeks = 16, end = new Date(); const start = new Date(end); start.setDate(end.getDate() - end.getDay() - (weeks-1)*7);
-  let cells = ""; const t = today();
-  for (let i=0;i<weeks*7;i++){ const d = new Date(start); d.setDate(start.getDate()+i); const s = dstr(d); if (s > t) { cells += `<span style="visibility:hidden"></span>`; continue; }
-    const v = S.activity[s]||0, l = v===0?0:v<6?1:v<11?2:v<21?3:4;
-    cells += `<span data-l="${l}" class="${s===t?'today':''}" title="${s} · ${v}문장"></span>`; }
-  h += `<div class="card stack"><div class="row between"><b>학습 기록</b><span class="muted" style="font-size:12px">최근 16주</span></div>
-    <div class="heat-wrap"><div class="heat">${cells}</div></div>
-    <div class="legend">적음 <span style="background:var(--heat0)"></span><span style="background:var(--heat1)"></span><span style="background:var(--heat2)"></span><span style="background:var(--heat3)"></span><span style="background:var(--heat4)"></span> 많음</div></div>`;
+    h += progSummaryHTML();
+  // 기억 상태: 최근 30일 복습 결과, 응답 시간, 졸업, 약점 패턴
+  let rs = [0,0,0]; for (let i = 0; i < 30; i++) { const r = (S.rstat || {})[addDays(today(), -i)]; if (r) r.forEach((v, j) => rs[j] += v); }
+  const rTot = rs[0] + rs[1] + rs[2], keep = rTot ? Math.round(rs[2] / rTot * 100) : null;
+  const rtl = (S.rt || []).slice(-50).slice().sort((a, b) => a - b), med = rtl.length ? rtl[Math.floor(rtl.length / 2)] : null;
+  const grads = Object.values(S.learned).filter(r => (r.gr || 0) >= 2).length;
+  h += `<div class="card stack"><b>기억 상태</b>
+    <div class="mstats"><div><b>${keep == null ? '-' : keep + '%'}</b><span>기억 유지율<br><small>최근 30일 복습 중 '완벽'</small></span></div>
+      <div><b>${med == null ? '-' : med + '초'}</b><span>떠올리는 시간<br><small>최근 50문제 중간값</small></span></div>
+      <div><b>${grads}</b><span>졸업한 문장<br><small>180일마다 확인</small></span></div></div>
+  </div>`;
+  } else if (progTab === "prog") {
   const c = CATS.find(x=>x.key===progCat), D = DATA[c.key], n = S.settings.daily;   // 진도 지도 한 칸 = 기본 하루 목표
   // 진도 지도: 하루 목표(n문장)를 한 칸으로 보고, 학습한 문장 수로 채움
   const Lc = learnedIn(c.key), tnow = todayNew(c.key), full = Math.floor(Lc / n), part = Lc % n;
@@ -1394,25 +1426,114 @@ function viewProgress(){
     ${goalD ? `<div class="plan-need ${need > S.settings.daily ? 'over' : ''}"><div>목표일까지 <b>하루 ${need}문장</b> 필요 · 지금 하루 목표 ${S.settings.daily}문장</div>
       ${need !== S.settings.daily ? `<button class="btn sm" data-setdaily="${Math.min(50, need)}">하루 목표를 ${Math.min(50, need)}문장으로</button>` : ''}${need > 50 ? '<div class="muted" style="font-size:12px">하루 최대 50문장이라 목표일을 늦추는 걸 권해요</div>' : ''}</div>` : ''}`
     : '<div class="muted">이 카테고리를 모두 학습했어요 🎉</div>'}</div>`;
-  // 기억 상태: 최근 30일 복습 결과, 응답 시간, 졸업, 약점 패턴
-  let rs = [0,0,0]; for (let i = 0; i < 30; i++) { const r = (S.rstat || {})[addDays(today(), -i)]; if (r) r.forEach((v, j) => rs[j] += v); }
-  const rTot = rs[0] + rs[1] + rs[2], keep = rTot ? Math.round(rs[2] / rTot * 100) : null;
-  const rtl = (S.rt || []).slice(-50).slice().sort((a, b) => a - b), med = rtl.length ? rtl[Math.floor(rtl.length / 2)] : null;
-  const grads = Object.values(S.learned).filter(r => (r.gr || 0) >= 2).length;
-  const weak = weakPatterns();
-  h += `<div class="card stack"><b>기억 상태</b>
-    <div class="mstats"><div><b>${keep == null ? '-' : keep + '%'}</b><span>기억 유지율<br><small>최근 30일 복습 중 '완벽'</small></span></div>
-      <div><b>${med == null ? '-' : med + '초'}</b><span>떠올리는 시간<br><small>최근 50문제 중간값</small></span></div>
-      <div><b>${grads}</b><span>졸업한 문장<br><small>180일마다 확인</small></span></div></div>
-    ${weak.length ? `<div class="sec-title" style="margin:4px 0 0">자주 틀리는 패턴</div><div class="weak">${weak.map(w => `<div><span class="en">${esc(w.pat.p)}</span><span class="muted" style="font-size:12px">${esc(CATS.find(x => x.key === w.cat).ko)} · ${w.c}회</span></div>`).join("")}</div>
-      <button class="btn soft" data-weak>약점 패턴만 복습하기</button>` : '<div class="muted" style="font-size:13px">복습에서 "다시"를 누른 패턴이 여기에 모여요</div>'}</div>`;
+  } else if (progTab === "log") {
+  const weeks = 16, end = new Date(); const start = new Date(end); start.setDate(end.getDate() - end.getDay() - (weeks-1)*7);
+  let cells = ""; const t = today();
+  for (let i=0;i<weeks*7;i++){ const d = new Date(start); d.setDate(start.getDate()+i); const s = dstr(d); if (s > t) { cells += `<span style="visibility:hidden"></span>`; continue; }
+    const v = S.activity[s]||0, l = v===0?0:v<6?1:v<11?2:v<21?3:4;
+    cells += `<span data-l="${l}" data-hday="${s}" class="${s===t?'today':''} ${s===progDay?'sel':''}" title="${s} · ${v}문장"></span>`; }
+  h += `<div class="card stack"><div class="row between"><b>학습 기록</b><span class="muted" style="font-size:12px">칸을 누르면 그날 기록</span></div>
+    <div class="heat-wrap"><div class="heat">${cells}</div></div>
+    <div class="legend">적음 <span style="background:var(--heat0)"></span><span style="background:var(--heat1)"></span><span style="background:var(--heat2)"></span><span style="background:var(--heat3)"></span><span style="background:var(--heat4)"></span> 많음</div></div>`;
+    h += progDayHTML();
   const log = S.sessions.slice().reverse().slice(0,30);
   h += `<div class="card stack"><b>완료한 Day</b>${log.length ? `<div class="log">${log.map(x => {
     const cc = CATS.find(c=>c.key===x.cat); return `<div><span class="check">${ICON.check}</span><span><b>${x.g ? `Day ${x.day} · 오늘 목표 완료` : `${cc?cc.ko:x.cat} Day ${x.day}`}</b> <span class="muted" style="font-size:12px">· 새 문장 ${x.n}개</span></span><span class="muted mono" style="font-size:12px">${x.date.slice(5).replace("-","/")}</span></div>`; }).join("")}</div>`
-    : `<div class="empty">아직 하루 목표를 채운 날이 없어요. 학습 탭에서 카드를 골라 시작해 보세요.</div>`}</div></div>`;
+    : `<div class="empty">아직 하루 목표를 채운 날이 없어요. 학습 탭에서 카드를 골라 시작해 보세요.</div>`}</div>`;
+  } else if (progTab === "weak") h += progWeakHTML();
+  else h += progPronHTML();
+  h += `</div>`;
   return h;
 }
 
+// ---- 진척도 탭 ----
+const newOf = d => Object.values(S.newBy[d] || {}).reduce((a, b) => a + b, 0);
+const revOf = d => { const r = (S.rstat || {})[d]; return r ? r[0] + r[1] + r[2] : Math.max(0, (S.activity[d] || 0) - newOf(d)); };
+function rangeStat(from, n){   // from일 전부터 n일
+  let nw = 0, rv = 0, r = [0,0,0], rt = [0,0];
+  for (let i = from; i < from + n; i++) { const d = addDays(today(), -i); nw += newOf(d); rv += revOf(d);
+    const x = (S.rstat || {})[d]; if (x) x.forEach((v, j) => r[j] += v); const y = (S.rtd || {})[d]; if (y) { rt[0] += y[0]; rt[1] += y[1]; } }
+  const rt3 = r[0] + r[1] + r[2];
+  return { nw, rv, keep: rt3 ? Math.round(r[2] / rt3 * 100) : null, rt: rt[1] ? Math.round(rt[0] / rt[1] * 10) / 10 : null };
+}
+function longestStreak(){
+  const days = [...new Set([...S.sessions.map(x => x.date), ...Object.keys(S.revDone)])].sort();
+  let best = 0, cur = 0, prev = null;
+  for (const d of days) { cur = prev && addDays(prev, 1) === d ? cur + 1 : 1; best = Math.max(best, cur); prev = d; }
+  return best;
+}
+function progSummaryHTML(){
+  const a = rangeStat(0, 7), b = rangeStat(7, 7);
+  const delta = (x, y, unit = "", lowerBetter = false) => {
+    if (x == null || y == null) return '<span class="muted">-</span>';
+    const dv = Math.round((x - y) * 10) / 10; if (!dv) return '<span class="muted">변화 없음</span>';
+    const good = lowerBetter ? dv < 0 : dv > 0;
+    return `<span class="${good ? 'up' : 'down'}">${dv > 0 ? '▲' : '▼'} ${Math.abs(dv)}${unit}</span>`; };
+  const row = (l, x, y, unit, lb) => `<div class="cmp-r"><span>${l}</span><b>${x == null ? '-' : x + unit}</b><span class="muted">${y == null ? '-' : y + unit}</span>${delta(x, y, unit, lb)}</div>`;
+  let h = `<div class="card stack"><div class="row between"><b>최근 7일 vs 그 전 7일</b></div>
+    <div class="cmp"><div class="cmp-r head"><span></span><span>최근 7일</span><span>그 전</span><span>변화</span></div>
+    ${row("새 문장", a.nw, b.nw, "")}${row("복습", a.rv, b.rv, "")}${row("기억 유지율", a.keep, b.keep, "%")}${row("떠올리는 시간", a.rt, b.rt, "초", true)}</div></div>`;
+  // 주간 막대 (8주, 월요일 시작): 새 문장 + 복습
+  const mon = addDays(today(), -((new Date().getDay() + 6) % 7));
+  const wk = Array.from({ length:8 }, (_, i) => { const st = addDays(mon, -7 * (7 - i)); let nw = 0, rv = 0;
+    for (let k = 0; k < 7; k++) { const d = addDays(st, k); if (d > today()) break; nw += newOf(d); rv += revOf(d); } return { st, nw, rv }; });
+  const mx = Math.max(10, ...wk.map(w => w.nw + w.rv));
+  h += `<div class="card stack"><div class="row between"><b>주간 학습량</b><span class="legend" style="margin:0"><span style="background:var(--accent)"></span>새 문장 <span style="background:color-mix(in srgb,var(--accent) 35%,transparent);margin-left:6px"></span>복습</span></div>
+    <div class="wkchart">${wk.map((w, i) => `<div class="wkc" title="${w.st} 주 · 새 ${w.nw} · 복습 ${w.rv}"><span class="wkn mono">${w.nw + w.rv || ''}</span><div class="wkbar"><i class="rv" style="height:${w.rv / mx * 100}%"></i><i class="nw" style="height:${w.nw / mx * 100}%"></i></div><span class="wkl ${i === 7 ? 'cur' : ''}">${i === 7 ? '이번 주' : w.st.slice(5).replace('-', '/')}</span></div>`).join("")}</div></div>`;
+  // 배지
+  const learned = Object.keys(S.learned).length, rvAll = Object.values(S.rstat || {}).reduce((t, r) => t + r[0] + r[1] + r[2], 0);
+  const ls = longestStreak(), grads = Object.values(S.learned).filter(r => (r.gr || 0) >= 2).length;
+  const done = CATS.filter(c => learnedIn(c.key) >= DATA[c.key].list.length).length, p90 = Object.values(S.pron || {}).filter(v => v >= 90).length;
+  const B = [["🌱","첫 문장",learned,1],["📗","100문장",learned,100],["📘","500문장",learned,500],["📚","1,000문장",learned,1000],
+    ["🔥","3일 연속",ls,3],["⚡","7일 연속",ls,7],["🏆","30일 연속",ls,30],["🔁","복습 100회",rvAll,100],
+    ["🎓","졸업 10문장",grads,10],["🗺️","카테고리 완주",done,1],["🎤","발음 90점 10문장",p90,10]];
+  const got = B.filter(x => x[2] >= x[3]).length;
+  h += `<div class="card stack"><div class="row between"><b>배지</b><span class="muted mono" style="font-size:12px">${got} / ${B.length}</span></div>
+    <div class="badges">${B.map(([ic, t, v, g]) => { const ok = v >= g; return `<div class="bdg ${ok ? 'on' : ''}" title="${t} · ${Math.min(v, g)}/${g}"><span class="bi">${ic}</span><b>${t}</b>${ok ? '<small>달성</small>' : `<small class="mono">${Math.min(v, g)}/${g}</small><i style="width:${Math.min(100, v / g * 100)}%"></i>`}</div>`; }).join("")}</div></div>`;
+  return h;
+}
+const sayRow = (s, extra = "") => `<div class="lrow"><button class="tkplay" data-say="${s.id}" aria-label="듣기">${ICON.play}</button><div><div class="en">${esc(s.en)}</div><div class="tkko">${esc(s.ko)}</div></div>${extra}</div>`;
+function progDayHTML(){
+  if (!progDay) return `<div class="muted" style="font-size:13px;text-align:center">위 기록표에서 날짜 칸을 누르면 그날 배운 문장과 복습 결과를 볼 수 있어요</div>`;
+  const d = progDay, nw = Object.keys(S.learned).filter(id => BYID[id] && S.learned[id].t === d).map(id => BYID[id]);
+  const rv = ((S.revlog || {})[d] || []).filter(([id]) => BYID[id]);
+  const rt = (S.rtd || {})[d], G = ["다시","애매","완벽"];
+  const dt = new Date(d + "T00:00:00").toLocaleDateString("ko-KR", { month:"long", day:"numeric", weekday:"short" });
+  return `<div class="card stack progday"><div class="row between"><b>${dt}</b><button class="btn sm ghost" data-hday="">닫기</button></div>
+    <div class="muted" style="font-size:13px">학습 ${S.activity[d] || 0}회 · 새 문장 ${newOf(d)}개${rt ? ` · 평균 ${Math.round(rt[0] / rt[1] * 10) / 10}초` : ''}${S.sessions.some(x => x.date === d) ? ' · 하루 목표 달성 ✓' : ''}</div>
+    ${nw.length ? `<div class="sec-title" style="margin:4px 0 0">처음 배운 문장 ${nw.length}개</div><div class="llist">${nw.slice(0, 40).map(s => sayRow(s)).join("")}</div>` : ''}
+    ${rv.length ? `<div class="sec-title" style="margin:4px 0 0">복습 ${rv.length}회</div><div class="llist">${rv.slice(0, 40).map(([id, g]) => sayRow(BYID[id], `<span class="gchip g${g}">${G[g]}</span>`)).join("")}</div>` : ''}
+    ${!nw.length && !rv.length ? `<div class="muted" style="font-size:13px">${S.activity[d] ? '이날 문장별 기록은 이번 업데이트 이후부터 저장돼요' : '이날은 학습 기록이 없어요'}</div>` : ''}</div>`;
+}
+function progWeakHTML(){
+  const due = dueList().length, weak = weakPatterns();
+  const ws = Object.entries(S.missS || {}).filter(([id]) => BYID[id]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const grads = Object.keys(S.learned).filter(id => BYID[id] && (S.learned[id].gr || 0) >= 2);
+  let h = `<div class="card row between"><div class="stack" style="gap:2px"><b>복습 대기 ${due}문장</b><span class="muted" style="font-size:12.5px">${due ? '오늘 다시 볼 문장이 있어요' : '지금은 복습할 문장이 없어요'}</span></div>${due ? '<button class="btn" data-review>복습</button>' : ''}</div>`;
+  h += `<div class="card stack"><b>자주 틀리는 패턴</b>${weak.length ? `<div class="weak">${weak.map(w => `<div><span class="en">${esc(w.pat.p)}</span><span class="muted" style="font-size:12px">${esc(CATS.find(x => x.key === w.cat).ko)} · ${w.c}회</span></div>`).join("")}</div>
+    <button class="btn soft" data-weak>약점 패턴만 복습하기</button>` : '<div class="muted" style="font-size:13px">"다시"를 누른 패턴이 여기에 모여요</div>'}</div>`;
+  h += `<div class="card stack"><b>자주 틀리는 문장</b>${ws.length ? `<div class="llist">${ws.map(([id, c]) => sayRow(BYID[id], `<span class="gchip g0">${c}회</span>`)).join("")}</div>` : '<div class="muted" style="font-size:13px">아직 없어요</div>'}</div>`;
+  h += `<details class="card"><summary><b>졸업한 문장 ${grads.length}개</b> <span class="muted" style="font-size:12px">· 180일마다 확인</span></summary>${grads.length ? `<div class="llist" style="margin-top:10px">${grads.slice(0, 50).map(id => sayRow(BYID[id])).join("")}</div>` : '<div class="muted" style="font-size:13px;margin-top:8px">60일 간격 복습에서 \'완벽\'을 두 번 받으면 졸업해요</div>'}</details>`;
+  return h;
+}
+function progPronHTML(){
+  const P = { ...(S.pronW || {}), ...(S.pron || {}) };   // 정밀 평가 점수 우선, 없으면 간이 체크 점수
+  const ids = Object.keys(P).filter(id => BYID[id]), vals = ids.map(id => P[id]);
+  const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+  const band = [vals.filter(v => v >= 90).length, vals.filter(v => v >= 70 && v < 90).length, vals.filter(v => v < 70).length];
+  let h = `<div class="card stack"><b>발음 점수</b>${vals.length ? `<div class="mstats"><div><b>${avg}점</b><span>평균<br><small>${vals.length}문장</small></span></div><div><b>${band[0]}</b><span>90점 이상</span></div><div><b>${band[2]}</b><span>70점 미만<br><small>연습 필요</small></span></div></div>` : '<div class="muted" style="font-size:13px">학습 화면의 "발음 체크"를 하면 점수가 여기에 모여요</div>'}</div>`;
+  // 주간 평균 (정밀 평가)
+  const mon = addDays(today(), -((new Date().getDay() + 6) % 7));
+  const wk = Array.from({ length:8 }, (_, i) => { const st = addDays(mon, -7 * (7 - i)); let t = 0, c = 0; for (let k = 0; k < 7; k++) { const x = (S.pronLog || {})[addDays(st, k)]; if (x) { t += x[0]; c += x[1]; } } return { st, v: c ? Math.round(t / c) : null }; });
+  if (wk.some(w => w.v != null)) h += `<div class="card stack"><b>주간 평균 발음 점수</b><div class="wkchart">${wk.map((w, i) => `<div class="wkc"><span class="wkn mono">${w.v ?? ''}</span><div class="wkbar"><i class="nw" style="height:${(w.v || 0)}%"></i></div><span class="wkl ${i === 7 ? 'cur' : ''}">${i === 7 ? '이번 주' : w.st.slice(5).replace('-', '/')}</span></div>`).join("")}</div></div>`;
+  const low = ids.sort((a, b) => P[a] - P[b]).slice(0, 10).filter(id => P[id] < 90);
+  if (low.length) h += `<div class="card stack"><b>더 연습할 문장</b><div class="llist">${low.map(id => sayRow(BYID[id], `<button class="gchip ${P[id] < 70 ? 'g0' : 'g1'}" data-pracat="${id}">${P[id]}점 · 연습</button>`)).join("")}</div></div>`;
+  if (!MP.length) loadMinPairs().then(() => { if (route() === "progress" && progTab === "pron") render(); }).catch(() => {});
+  const mp = S.mp || {};
+  h += `<div class="card stack"><div class="row between"><b>발음 구별 연습</b><button class="btn sm soft" data-mpopen>연습하기</button></div>
+    ${MP.length ? `<div class="mplist">${MP.map((m, i) => `<div><span>${esc(m.t)}</span><div class="bar" style="height:6px"><i style="width:${(mp[i] || 0) * 10}%"></i></div><span class="mono muted">${mp[i] != null ? mp[i] + '/10' : '-'}</span></div>`).join("")}</div>` : ''}</div>`;
+  return h;
+}
 function viewPatterns(){
   const D = DATA[patCat];
   const q = query.trim().toLowerCase();
@@ -1665,6 +1786,8 @@ function setDaily(v){ S.settings.daily = clamp(parseInt(v,10)||1, 1, 50); save()
 function bind(r){
   const app = $("#app");
   app.onclick = e => {
+    const hc = e.target.closest("[data-hday]");
+    if (hc && hc.tagName === "SPAN") { progDay = hc.dataset.hday; render(); setTimeout(() => $(".progday")?.scrollIntoView({ block:"start", behavior:"smooth" }), 50); return; }
     const b = e.target.closest("button");
     if (!b) { const row = e.target.closest("[data-exi]"); if (row) row.classList.toggle("show"); return; }
     const d = b.dataset;
@@ -1679,6 +1802,9 @@ function bind(r){
     else if (d.setdaily) { setDaily(d.setdaily); toast(`하루 목표: ${S.settings.daily}문장`); render(); }
     else if (d.say) speak(BYID[d.say].en);
     else if (d.pc) { progCat = d.pc; render(); }
+    else if (d.ptab) { progTab = d.ptab; render(); window.scrollTo(0, 0); }
+    else if (d.hday != null) { progDay = d.hday; render(); }
+    else if (d.pracat) { const t = BYID[d.pracat]; if (t) startLearn(t.cat, t.idx, "progress"); }
     else if (d.pt) { patCat = d.pt; render(); }
     else if (d.learnat != null) { openPat = { cat:patCat, idx:DATA[patCat].list[+d.learnat].pat.idx }; startLearn(patCat, +d.learnat, "patterns"); }
     else if (d.swapat != null) { openPat = { cat:patCat, idx:+d.swapat }; startSwapOnly(patCat, +d.swapat, "patterns"); }
@@ -1862,6 +1988,12 @@ function startReview(list, label){
   const types = due.map((_,i) => rt === "mix" ? (TTS.ok ? MIX[i % 3] : "recall") : rt);
   X = { mode:"review", items:due, i:0, types, label };
   openDrill(); drawReview();
+}
+// 날짜별 응답 시간 [합계, 개수] · 90일 지난 날짜별 기록은 정리
+function logRt(sec){
+  S.rtd = S.rtd || {}; const r = S.rtd[today()] = S.rtd[today()] || [0,0]; r[0] += sec; r[1]++;
+  const cut = addDays(today(), -90);
+  for (const k of ["rtd","revlog","pronLog"]) if (S[k]) for (const d of Object.keys(S[k])) if (d < cut) delete S[k][d];
 }
 // 약점 패턴: '다시'를 많이 받은 패턴 (패턴별 누적)
 const patKey = s => s.cat + ":" + s.pat.idx;
@@ -2086,7 +2218,7 @@ function pronStart(s){
     if (PR.run !== my) return;
     capRelease(); micRelease(); clearInterval(PR.ct);
     PR.on = false; PR.phase = ""; PR.rec = null; PR.res = res;
-    if (res && !res.err && res.total != null) { S.pron = S.pron || {}; if (!(S.pron[s.id] >= res.total)) { S.pron[s.id] = res.total; save(); } }
+    if (res && !res.err && res.total != null) { S.pron = S.pron || {}; S.pronLog = S.pronLog || {}; const pl = S.pronLog[today()] = S.pronLog[today()] || [0,0]; pl[0] += res.total; pl[1]++; if (!(S.pron[s.id] >= res.total)) S.pron[s.id] = res.total; save(); }
     pronRefresh();
   }).catch(e => {
     if (PR.run !== my) return;
@@ -2401,7 +2533,7 @@ function revealRecall(){
   const s = curS(); const val = ($("#rin")||{}).value || "";
   X.sug = null;
   const sec = X.qT ? Math.round((performance.now() - X.qT) / 100) / 10 : null; X.qT = null;
-  if (sec != null) { S.rt = (S.rt || []).concat(sec).slice(-200); }
+  if (sec != null) { S.rt = (S.rt || []).concat(sec).slice(-200); logRt(sec); }
   let res, sug = null;
   if (val.trim()){
     const c = compare(val, s.en); const p = Math.round(c.score*100);
@@ -2439,7 +2571,7 @@ function pickListen(i){
   const s = curS(), L = X.lc; if (!L || L.picked != null) return;
   L.picked = i;
   const ok = L.opts[i] === L.ans, sec = Math.round((performance.now() - X.qT) / 100) / 10; X.qT = null;
-  const slow = ok && sec > SLOW_SEC;
+  const slow = ok && sec > SLOW_SEC; logRt(sec);
   X.sug = { g: ok ? (slow ? 1 : 2) : 0, p: ok ? 100 : 0, warned:false, why: ok ? (slow ? `맞혔지만 ${sec}초 걸렸어요` : "") : "뜻을 잘못 골랐어요" };
   frame(`<div class="steptag">듣고 뜻 고르기</div>
     <div class="lcopts">${L.opts.map((o, j) => `<button class="lcopt ${o === L.ans ? 'right' : j === i ? 'wrong' : ''}" disabled>${esc(o)}</button>`).join("")}</div>
@@ -2682,6 +2814,7 @@ dr().addEventListener("click", e => {
       else {
         grade(s.id, g); logActivity(1);
         S.rstat = S.rstat || {}; const rs = S.rstat[today()] = S.rstat[today()] || [0,0,0]; rs[g]++;
+        S.revlog = S.revlog || {}; (S.revlog[today()] = S.revlog[today()] || []).push([s.id, g]);
         save(); toast(gradeMsg(s.id, g));
         if (g === 0) {
           const at = Math.min(X.items.length, X.i + 4);
