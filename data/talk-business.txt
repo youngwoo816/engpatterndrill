@@ -1,0 +1,210 @@
+# 미니 대화·자주 하는 실수: @패턴번호(business.txt의 ## 순서) / A=상대, B=나(패턴 사용) / ! 틀린 문장 | 맞는 문장 | 설명
+@1
+A | Is everyone here? | 다 오셨나요?
+B | Looks like it. Okay, let's get started. | 그런 것 같네요. 자, 시작하죠.
+A | Great. First item is the budget. | 좋아요. 첫 안건은 예산이에요.
+@2
+A | So what's this meeting about? | 이번 회의는 뭐에 관한 거예요?
+B | We're here to go over the launch plan. | 출시 계획을 검토하려고 모였어요.
+@3
+A | Anything else before we finish? | 끝내기 전에 더 할 말 있나요?
+B | I just want to say thanks for all your hard work. | 그냥 다들 고생해 주셔서 감사하다고 말하고 싶어서요.
+@4
+A | So our main target is students, and— | 그래서 주 타깃은 학생이고—
+B | Sorry to interrupt, but what about office workers? | 말씀 중에 죄송한데, 직장인은요?
+A | Good question. | 좋은 질문이에요.
+@5
+A | I think we should cut the ad budget. | 광고 예산을 줄여야 할 것 같아요.
+B | Hmm. Jake, what's your take on that? | 음. 제이크, 어떻게 보세요?
+A | I'm not so sure it's a good idea. | 좋은 생각인지 잘 모르겠어요.
+@6
+A | Let's launch next month. | 다음 달에 출시하죠.
+B | I see your point, but we're not ready yet. | 무슨 말인지 알겠는데 아직 준비가 안 됐어요.
+@7
+A | We need more time for testing. | 테스트할 시간이 더 필요해요.
+B | I agree with Sarah. Quality comes first. | 사라 말에 동의해요. 품질이 먼저예요.
+! I'm agree with you. | I agree with you. | agree는 동사라 am을 붙이지 않아요
+@8
+A | We need to be more flexible. | 좀 더 유연해야 해요.
+B | What do you mean by flexible? | 유연하다는 게 무슨 뜻이에요?
+A | I mean letting people work from home. | 재택근무를 허용하자는 거예요.
+@9
+A | Okay, I'll send the draft by Friday. | 좋아요, 금요일까지 초안 보낼게요.
+B | So just to be clear, the final version is due next Monday? | 그러니까 확실히 하자면, 최종본은 다음 주 월요일까지죠?
+A | Exactly. | 맞아요.
+@10
+A | What about the hiring plan? | 채용 계획은요?
+B | Let's circle back to that next week. | 그건 다음 주에 다시 얘기해요.
+@11
+A | We need someone to contact the client. | 고객한테 연락할 사람이 필요해요.
+B | Who's going to handle that? | 그건 누가 맡을래요?
+A | I'll do it. | 제가 할게요.
+@12
+A | I think we've covered everything. | 다 다룬 것 같네요.
+B | So, to wrap up, we launch on May 1st. | 자, 정리하면 5월 1일에 출시하는 거예요.
+@13
+A | Are sales really going up? | 매출이 정말 오르고 있어요?
+B | Yes. According to the report, they're up ten percent. | 네. 보고서에 따르면 10% 올랐어요.
+! According to me, it's fine. | In my opinion, it's fine. | 내 의견엔 according to를 쓰지 않아요
+@14
+A | The client wants to meet tomorrow. | 고객이 내일 만나고 싶대요.
+B | Can we push it to Thursday? I'm swamped. | 목요일로 미룰 수 있을까요? 너무 바빠서요.
+@15
+A | Hey, what's up? | 무슨 일이에요?
+B | Just wanted to check if you got my email. | 제 메일 받으셨는지 확인하려고 연락했어요.
+A | Yes, I'll reply this afternoon. | 네, 오후에 답장할게요.
+@16
+A | Hi, can I help you? | 안녕하세요, 무슨 일이세요?
+B | I'm following up on the proposal I sent last week. | 지난주에 보낸 제안서 관련해서 다시 연락드려요.
+@17
+A | Did you send the slides? | 슬라이드 보냈어요?
+B | Yes, I've attached them to the email. | 네, 메일에 첨부했어요.
+! I attached the file in the email. | I attached the file to the email. | 메일에 첨부는 attach to
+@18
+A | Do you need anything from me? | 저한테 필요한 거 있어요?
+B | Could you review this when you get a chance? | 시간 될 때 이거 검토해 줄래요?
+A | Sure, I'll look at it today. | 그럼요, 오늘 볼게요.
+@19
+A | When do you need my feedback? | 피드백 언제까지 필요해요?
+B | It'd be great if you could send it by Wednesday. | 수요일까지 보내 주면 좋겠어요.
+@20
+A | Thanks for the update. | 업데이트 고마워요.
+B | No problem. Let me know if you need anything else. | 별말씀을요. 더 필요한 거 있으면 알려 줘요.
+@21
+A | Here's the data you asked for. | 요청하신 데이터예요.
+B | Thanks for sending this so quickly. | 이렇게 빨리 보내 줘서 고마워요.
+! Thanks for send this. | Thanks for sending this. | for 뒤에는 동사ing
+@22
+A | You didn't reply yesterday. | 어제 답이 없었어요.
+B | Sorry about that. I was out sick. | 미안해요. 아파서 쉬었어요.
+@23
+A | What's this file? | 이 파일 뭐예요?
+B | Like we talked about, it's the new price list. | 얘기한 대로 새 가격표예요.
+@24
+A | Anything I should know? | 제가 알아야 할 거 있어요?
+B | Just a reminder, the report is due tomorrow. | 다시 한번 말씀드리면, 보고서 내일까지예요.
+@25
+A | Can you join the call at four? | 4시 통화에 들어올 수 있어요?
+B | Unfortunately, I have another meeting then. | 아쉽게도 그때 다른 회의가 있어요.
+@26
+A | I might have more questions later. | 나중에 질문이 더 있을지도 몰라요.
+B | Feel free to call me anytime. | 언제든 편하게 전화 주세요.
+! Feel free to calling me. | Feel free to call me. | feel free to + 동사원형
+@27
+A | I'll send the contract tomorrow. | 내일 계약서 보낼게요.
+B | Great. Looking forward to working with you. | 좋아요. 함께 일하게 돼서 기대돼요.
+! Looking forward to work with you. | Looking forward to working with you. | 이 to는 전치사라 동사ing
+@28
+A | Can I come in on Monday? | 월요일에 출근해도 돼요?
+B | Sure, but keep in mind the office opens late that day. | 그럼요, 근데 그날 사무실이 늦게 여는 거 참고해 줘요.
+@29
+A | Does your manager know about this? | 매니저도 이 건 알아요?
+B | Not yet. I'm looping her in now. | 아직요. 지금 같이 넣을게요.
+@30
+A | I sent you the invoice. | 청구서 보냈어요.
+B | Thanks. Can you confirm the total amount? | 감사해요. 총액 확인해 줄래요?
+@31
+A | What are you doing right now? | 지금 뭐 하고 있어요?
+B | I'm working on the monthly report. | 월간 보고서 하고 있어요.
+@32
+A | Who should I talk to about ads? | 광고는 누구랑 얘기해야 해요?
+B | Me. I'm in charge of marketing. | 저요. 제가 마케팅 담당이에요.
+! I'm in charge for marketing. | I'm in charge of marketing. | in charge of
+@33
+A | Hey, do you have a minute to talk? | 잠깐 얘기할 시간 있어요?
+B | Sure, what's up? | 그럼요, 무슨 일이에요?
+@34
+A | I finished the draft. | 초안 다 썼어요.
+B | Can you take a look at my part, too? | 제 부분도 좀 봐 줄래요?
+A | Of course. | 물론이죠.
+@35
+A | What do you think of the offer? | 그 제안 어떻게 생각해요?
+B | Let me think about it. I'll get back to you tomorrow. | 생각해 볼게요. 내일 다시 연락할게요.
+@36
+A | Who's booking the meeting room? | 회의실 예약은 누가 해요?
+B | Don't worry, I'll take care of it. | 걱정 마세요, 제가 할게요.
+@37
+A | How's the project going? | 프로젝트 어떻게 돼 가요?
+B | It's on track. We'll finish by the end of the month. | 잘 가고 있어요. 월말까지 끝낼 거예요.
+@38
+A | Can we add another feature? | 기능 하나 더 넣을 수 있을까요?
+B | I don't think so. We're short on people. | 어려울 것 같아요. 사람이 부족해요.
+@39
+A | Hi, Tom. | 안녕하세요, 톰.
+B | Hi. What's the status of the new website? | 안녕하세요. 새 웹사이트 어떻게 돼 가요?
+A | It's almost done. | 거의 다 됐어요.
+@40
+A | Here's the final budget. | 최종 예산안이에요.
+B | Can I get your OK on this before Friday? | 금요일 전에 이거 승인해 주실 수 있을까요?
+@41
+A | This new system is a bit confusing. | 새 시스템이 좀 헷갈리네요.
+B | Could you walk me through it step by step? | 단계별로 하나씩 설명해 줄래요?
+@42
+A | Can you help with the event? | 행사 좀 도와줄 수 있어요?
+B | Sorry, I have a lot on my plate this week. | 미안해요, 이번 주에 할 일이 많아서요.
+@43
+A | We have five tasks due this week. | 이번 주 마감 업무가 다섯 개예요.
+B | Can we prioritize the client report? | 고객 보고서를 먼저 할 수 있을까요?
+@44
+A | Sales are slow this quarter. | 이번 분기 매출이 부진해요.
+B | I was thinking we could run a promotion. | 프로모션을 해 보면 어떨까 했어요.
+@45
+A | Should we hire someone now? | 지금 사람을 뽑을까요?
+B | It'd be better to wait until next quarter. | 다음 분기까지 기다리는 게 나을 것 같아요.
+@46
+A | Any news from the client? | 고객한테 소식 있어요?
+B | Yes, the client wants a few changes to the design. | 네, 고객이 디자인을 몇 군데 바꾸고 싶어 해요.
+@47
+A | Can we meet on Friday? | 금요일에 만날까요?
+B | I'm out on Friday. How about Monday? | 금요일엔 자리에 없어요. 월요일 어때요?
+@48
+A | We should talk about the budget. | 예산 얘기 좀 해야겠어요.
+B | Agreed. Let's set up a meeting for tomorrow. | 맞아요. 내일 회의 잡아요.
+@49
+A | ABC Company, how can I help you? | ABC 회사입니다, 무엇을 도와드릴까요?
+B | Hi, I'm calling about my order from last week. | 안녕하세요, 지난주 주문 건 때문에 전화했어요.
+@50
+A | The deadline is tomorrow. | 마감이 내일이에요.
+B | Can we get a few more days on this? | 이거 며칠만 더 받을 수 있을까요?
+@51
+A | How did the presentation go? | 발표 어땠어요?
+B | You did great. Great job on the charts. | 잘했어요. 차트 진짜 잘 만들었어요.
+@52
+A | Do you have the meeting notes? | 회의록 있어요?
+B | Yes, I'll send you a copy right after lunch. | 네, 점심 먹고 바로 한 부 보내 줄게요.
+@53
+A | Why is the site down? | 사이트가 왜 안 돼요?
+B | There seems to be a problem with the server. | 서버에 문제가 있는 것 같아요.
+@54
+A | We're changing the schedule. | 일정이 바뀌어요.
+B | Let's make sure the whole team knows. | 팀 전체가 꼭 알도록 해요.
+@55
+A | When should we meet? | 언제 만날까요?
+B | How about we meet at ten tomorrow? | 내일 10시에 만나는 건 어때요?
+! How about we meeting at ten? | How about we meet at ten? | How about we 뒤에는 평서문(동사원형)
+@56
+A | Will the shipment arrive on time? | 배송이 제때 도착할까요?
+B | I'm not sure, but I'll find out. | 잘 모르겠지만 알아볼게요.
+@57
+A | I'm moving to the Tokyo office. | 저 도쿄 지사로 가요.
+B | Wow, congrats on the new position! | 와, 새 자리 축하해요!
+! Congratulation on your promotion! | Congrats on your promotion! | 축하 인사는 Congratulations(s 붙여서) 또는 Congrats
+@58
+A | Hi! Ready for the meeting at two? | 안녕하세요! 2시 회의 준비됐어요?
+B | Heads up, it's been moved to three. | 미리 말해 두는데, 3시로 옮겨졌어요.
+@59
+A | Can you see my screen? | 제 화면 보여요?
+B | No, I'm having trouble with my connection. | 아니요, 제 연결이 잘 안 돼요.
+! I'm having trouble to log in. | I'm having trouble logging in. | have trouble + 동사ing
+@60
+A | Did you send the invoice to the client? | 고객한테 청구서 보냈어요?
+B | Sorry, I dropped the ball on that. I'll send it now. | 죄송해요, 그걸 놓쳤어요. 지금 보낼게요.
+@61
+A | I have some updates on the project. | 프로젝트 관련 업데이트가 좀 있어요.
+B | Great. Can we sync up after lunch? | 좋아요. 점심 먹고 잠깐 맞춰 볼까요?
+@62
+A | Can you join the client call at two? | 2시 고객 통화 들어올 수 있어요?
+B | Sorry, I'm double-booked at two. Can we do three? | 죄송한데 2시에 일정이 겹쳤어요. 3시 어때요?
+@63
+A | Can you finish this by tonight? | 오늘 밤까지 이거 끝낼 수 있어요?
+B | I'm not sure that'll work. How about tomorrow noon? | 그건 좀 어려울 것 같아요. 내일 정오는 어때요?

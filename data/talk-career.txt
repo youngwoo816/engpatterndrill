@@ -1,0 +1,200 @@
+# 미니 대화·자주 하는 실수: @패턴번호(career.txt의 ## 순서) / A=상대, B=나(패턴 사용) / ! 틀린 문장 | 맞는 문장 | 설명
+@1
+A | Thanks for coming in. Please introduce yourself. | 와 주셔서 감사해요. 자기소개 부탁드려요.
+B | My name is Minji, and I'm a marketing specialist. | 저는 민지이고 마케팅 전문가입니다.
+@2
+A | Tell me about your background. | 경력에 대해 말씀해 주세요.
+B | I've been working as a designer for five years. | 디자이너로 5년째 일하고 있어요.
+! I'm working as a designer for five years. | I've been working as a designer for five years. | 지금까지의 기간은 have been ~ing
+@3
+A | What did you study in college? | 대학에서 뭘 공부하셨어요?
+B | I majored in economics. | 경제학을 전공했어요.
+! I majored economics. | I majored in economics. | major in + 전공
+@4
+A | What do you do at your current job? | 지금 직장에서 무슨 일을 하세요?
+B | I'm currently responsible for our social media channels. | 현재 저희 SNS 채널을 담당하고 있어요.
+! I'm responsible of social media. | I'm responsible for social media. | responsible for
+@5
+A | Why did you choose this field? | 왜 이 분야를 선택하셨어요?
+B | I've always been interested in renewable energy. | 항상 신재생 에너지에 관심이 있었어요.
+! I'm interesting in energy. | I'm interested in energy. | 관심 있는 사람은 interested
+@6
+A | What do you do outside of work? | 일 외에는 뭘 하세요?
+B | In my free time, I run and volunteer at a shelter. | 여가 시간에는 달리기를 하고 보호소에서 봉사해요.
+@7
+A | Where are you from? | 어디 출신이세요?
+B | I'm originally from Busan, but I live in Seoul now. | 원래 부산 출신인데 지금은 서울에 살아요.
+@8
+A | How would you describe yourself? | 자신을 어떻게 설명하시겠어요?
+B | I'd describe myself as organized and reliable. | 저는 체계적이고 믿을 만한 사람이라고 생각해요.
+@9
+A | What are you good at? | 무엇을 잘하세요?
+B | I'm good at explaining complex ideas simply. | 복잡한 내용을 쉽게 설명하는 걸 잘해요.
+! I'm good at explain things. | I'm good at explaining things. | at 뒤에는 동사ing
+@10
+A | What are your strengths? | 강점이 뭔가요?
+B | One of my strengths is my attention to detail. | 제 강점 중 하나는 꼼꼼함이에요.
+! One of my strength is teamwork. | One of my strengths is teamwork. | one of 뒤에는 복수 명사
+@11
+A | Have you worked in sales before? | 영업 해 보신 적 있어요?
+B | Yes, I have experience in B2B sales. | 네, B2B 영업 경험이 있어요.
+! I have an experience in sales. | I have experience in sales. | 경력의 experience는 셀 수 없는 명사
+@12
+A | What's your biggest achievement? | 가장 큰 성과가 뭔가요?
+B | I was able to cut costs by twenty percent. | 비용을 20% 줄일 수 있었어요.
+@13
+A | Do you have leadership experience? | 리더 경험이 있으세요?
+B | Yes, I led a team of eight developers. | 네, 개발자 여덟 명으로 된 팀을 이끌었어요.
+@14
+A | What did you learn from that project? | 그 프로젝트에서 뭘 배우셨어요?
+B | I learned how to handle difficult clients. | 까다로운 고객을 대하는 법을 배웠어요.
+@15
+A | Do you have any certifications? | 자격증 있으세요?
+B | Yes, I'm certified in project management. | 네, 프로젝트 관리 자격증이 있어요.
+@16
+A | Can you tell me about your projects? | 프로젝트에 대해 말씀해 주시겠어요?
+B | Sure. I've worked on several e-commerce sites. | 네. 이커머스 사이트 작업을 여러 개 해 봤어요.
+@17
+A | This job is very fast-paced. | 이 일은 아주 빠르게 돌아가요.
+B | That's fine. I'm used to working under pressure. | 괜찮아요. 압박 속에서 일하는 데 익숙해요.
+! I'm used to work under pressure. | I'm used to working under pressure. | be used to + 동사ing
+@18
+A | What's your biggest weakness? | 가장 큰 약점이 뭔가요?
+B | My weakness is public speaking, but I'm taking a class. | 제 약점은 발표지만 수업을 듣고 있어요.
+@19
+A | Why did you apply for this position? | 이 자리에 왜 지원하셨어요?
+B | The reason I applied is your focus on innovation. | 지원한 이유는 귀사의 혁신 중심 문화 때문이에요.
+! The reason I applied is because I like it. | The reason I applied is that I like it. | The reason ~ is that이 정확해요
+@20
+A | Why do you want to leave your current job? | 왜 지금 직장을 떠나려고 하세요?
+B | I'm looking for new challenges. | 새로운 도전을 찾고 있어요.
+@21
+A | Where do you see yourself in five years? | 5년 후에 어떤 모습일 것 같으세요?
+B | In five years, I see myself leading a team. | 5년 후에는 팀을 이끌고 있을 거예요.
+@22
+A | Tell me about a challenge you faced. | 어려움을 겪었던 경험을 말씀해 주세요.
+B | There was a time when a client cancelled at the last minute. | 고객이 막판에 취소했던 적이 있어요.
+A | What did you do? | 어떻게 하셨어요?
+@23
+A | How did you solve the conflict? | 그 갈등은 어떻게 해결하셨어요?
+B | I handled it by talking to each person separately. | 한 명씩 따로 이야기해서 해결했어요.
+! I handled it by talk to them. | I handled it by talking to them. | by 뒤에는 동사ing
+@24
+A | What would you do if you disagreed with your boss? | 상사와 의견이 다르면 어떻게 하시겠어요?
+B | That's a great question. Let me think for a second. | 좋은 질문이네요. 잠깐 생각해 볼게요.
+@25
+A | What kind of environment do you prefer? | 어떤 환경을 선호하세요?
+B | I work best when I have clear goals. | 저는 목표가 명확할 때 일이 가장 잘돼요.
+@26
+A | Why should we hire you? | 왜 당신을 채용해야 하죠?
+B | I'd be a good fit because I already know your market. | 이미 귀사의 시장을 알고 있어서 제가 잘 맞을 거예요.
+@27
+A | Why did you leave your last job? | 전 직장은 왜 그만두셨어요?
+B | I left my last job to go back to school. | 다시 공부하려고 전 직장을 그만뒀어요.
+@28
+A | When can you start? | 언제부터 출근할 수 있어요?
+B | I'm available to start next month. | 다음 달부터 근무 가능해요.
+! I can start from next month. | I can start next month. | start 뒤에 from 없이 날짜를 써요
+@29
+A | Do you have any questions for us? | 저희에게 궁금한 점 있으세요?
+B | Yes. Could you tell me more about the team? | 네. 팀에 대해 좀 더 말씀해 주시겠어요?
+@30
+A | Any other questions? | 다른 질문 있으세요?
+B | What does success look like in this role? | 이 직무에서 성공의 기준은 뭔가요?
+! How does success look like? | What does success look like? | look like 앞에는 What
+@31
+A | We value long-term growth here. | 저희는 장기적인 성장을 중시해요.
+B | That's great. Are there opportunities for promotion? | 좋네요. 승진 기회가 있나요?
+@32
+A | Thanks for your time today. | 오늘 시간 내 주셔서 감사해요.
+B | Thank you. What's the next step in the process? | 감사합니다. 채용 절차의 다음 단계는 뭔가요?
+@33
+A | Is there anything else you'd like to know? | 더 알고 싶은 게 있으세요?
+B | How would you describe the work culture here? | 이곳의 업무 문화를 어떻게 설명하시겠어요?
+@34
+A | The office is in Gangnam. | 사무실은 강남에 있어요.
+B | Is it possible to work from home sometimes? | 가끔 재택근무가 가능한가요?
+@35
+A | We'll be in touch soon. | 곧 연락드릴게요.
+B | Thank you for your time today. I really enjoyed our conversation. | 오늘 시간 내 주셔서 감사합니다. 대화 정말 즐거웠어요.
+@36
+A | What are your salary expectations? | 희망 연봉이 어떻게 되세요?
+B | I'm looking for a salary of around sixty million won. | 희망 연봉은 6천만 원 정도예요.
+@37
+A | Our offer is fifty-five million won. | 저희 제안은 5천 5백만 원이에요.
+B | Would it be possible to increase the base salary? | 기본급을 올리는 게 가능할까요?
+@38
+A | Do you have any questions about the offer? | 제안에 대해 궁금한 점 있으세요?
+B | Yes. What benefits does the company offer? | 네. 회사에서 어떤 복리후생을 제공하나요?
+@39
+A | So, do you accept our offer? | 그럼 제안을 수락하시겠어요?
+B | I appreciate the offer, but I was hoping for a bit more. | 제안은 감사하지만 조금 더 기대했어요.
+@40
+A | We'd like your answer soon. | 빨리 답을 주시면 좋겠어요.
+B | Can I have until Friday to decide? | 금요일까지 결정해도 될까요?
+@41
+A | The salary is sixty million won. | 연봉은 6천만 원이에요.
+B | Is the bonus included in that number? | 그 금액에 보너스가 포함돼 있나요?
+@42
+A | You wanted to see me? | 저 보자고 하셨어요?
+B | Yes. I'd like to discuss my salary. | 네. 제 연봉에 대해 이야기하고 싶어요.
+! I'd like to discuss about my salary. | I'd like to discuss my salary. | discuss 뒤에 about을 쓰지 않아요
+@43
+A | We can review your salary in six months. | 6개월 후에 연봉을 재검토할 수 있어요.
+B | That sounds fair. I'm happy to start on that basis. | 공정한 것 같네요. 그 조건으로 기꺼이 시작할게요.
+@44
+A | How's the new job? | 새 직장은 어때?
+B | I just started at a startup last week. It's busy! | 지난주에 스타트업에 막 입사했어. 바빠!
+@45
+A | You seem unhappy at work lately. | 요즘 회사에서 안 즐거워 보여.
+B | Yeah, I'm thinking about changing jobs. | 응, 이직을 생각 중이야.
+! I'm thinking to change jobs. | I'm thinking about changing jobs. | thinking about/of + 동사ing
+@46
+A | You look happy today! | 오늘 기분 좋아 보이네!
+B | I got promoted to team lead! | 나 팀장으로 승진했어!
+! I promoted to team lead. | I got promoted to team lead. | 승진은 수동: got/was promoted
+@47
+A | You wanted to talk? | 할 얘기 있어요?
+B | Yes. I'm going to resign at the end of the month. | 네. 이달 말에 퇴사하려고 해요.
+@48
+A | I heard you're applying to grad school. | 대학원 지원한다며?
+B | Yes. Could you write me a letter of recommendation? | 네. 추천서를 써 주실 수 있나요?
+@49
+A | How do you think the meeting went? | 회의 어땠다고 생각해요?
+B | I'd like to get feedback on my presentation. | 제 발표에 대한 피드백을 받고 싶어요.
+@50
+A | What are you studying these days? | 요즘 뭘 공부해?
+B | I'm working on my presentation skills. | 발표 실력을 키우고 있어.
+@51
+A | Nice to meet you. I'm Ben. | 만나서 반가워요. 벤이에요.
+B | Nice to meet you too. What do you do? | 저도 반가워요. 무슨 일 하세요?
+! What is your job? | What do you do? | 처음 만난 자리에선 What do you do?가 자연스러워요
+@52
+A | I haven't seen you at the office lately. | 요즘 사무실에서 안 보이네요.
+B | I'm on parental leave until March. | 3월까지 육아 휴직 중이에요.
+@53
+A | You were a teacher, right? | 선생님이셨죠?
+B | Yes, but I'm switching to UX design now. | 네, 근데 지금 UX 디자인으로 전향하고 있어요.
+@54
+A | What are your goals for next year? | 내년 목표가 뭐예요?
+B | I'm hoping to work overseas someday. | 언젠가 해외에서 일하고 싶어요.
+@55
+A | How did the interview go? | 면접 어떻게 됐어?
+B | I didn't get the job. They went with someone else. | 떨어졌어. 다른 사람을 뽑았대.
+@56
+A | You look exhausted. | 너 완전 지쳐 보여.
+B | I'm so burned out from all the overtime. | 야근 때문에 완전 번아웃이야.
+! I'm burn out. | I'm burned out. | 상태는 burned out
+@57
+A | What's wrong? | 무슨 일이야?
+B | My boss keeps changing the deadline. | 상사가 자꾸 마감을 바꿔.
+! My boss keeps change the deadline. | My boss keeps changing the deadline. | keep + 동사ing
+@58
+A | Why aren't you at work today? | 오늘 왜 출근 안 했어?
+B | I got laid off last week. | 지난주에 해고됐어.
+@59
+A | Did you get your bonus? | 보너스 받았어?
+B | No. I'm not getting paid for overtime, either. | 아니. 야근 수당도 못 받고 있어.
+@60
+A | How was the interview? | 면접 어땠어?
+B | I messed up. I totally blanked on one question. | 망쳤어. 한 질문에서 머리가 하얘졌어.

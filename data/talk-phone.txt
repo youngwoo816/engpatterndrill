@@ -1,0 +1,193 @@
+# 미니 대화·자주 하는 실수: @패턴번호(phone.txt의 ## 순서) / A=상대, B=나(패턴 사용) / ! 틀린 문장 | 맞는 문장 | 설명
+@1
+A | Hello? | 여보세요?
+B | Hi, this is Mina from ABC Company. | 안녕하세요, ABC 회사의 미나입니다.
+! I am Mina. | This is Mina. | 전화에서 자기를 밝힐 땐 This is
+@2
+A | Hello? | 여보세요?
+B | Hi, is this Mr. Kim? | 안녕하세요, 김 선생님 맞으세요?
+! Are you Mr. Kim? | Is this Mr. Kim? | 전화에서는 Is this ~?로 확인해요
+@3
+A | Good morning, Smith & Co. | 안녕하세요, 스미스 앤 코입니다.
+B | Hi, can I speak to Ms. Park, please? | 안녕하세요, 박 선생님과 통화할 수 있을까요?
+@4
+A | How can I help you? | 무엇을 도와드릴까요?
+B | I'm calling about my order. It hasn't arrived yet. | 제 주문 건 때문에 전화드렸어요. 아직 안 왔어요.
+@5
+A | Hi, can I speak to Jun? | 안녕하세요, 준 씨와 통화할 수 있을까요?
+B | Speaking. | 전데요.
+! It's me. | Speaking. | 업무 전화에서는 Speaking이 자연스러워요
+@6
+A | Can I talk to Mr. Lee? | 이 선생님과 통화할 수 있나요?
+B | Sure. Who's calling, please? | 네. 누구신가요?
+A | This is Tom from Global Tech. | 글로벌테크의 톰입니다.
+! Who are you? | Who's calling, please? | Who are you?는 무례하게 들려요
+@7
+A | Do you have the order number? | 주문 번호 있으세요?
+B | Hold on a second. Let me find it. | 잠시만요. 찾아볼게요.
+@8
+A | I'd like to talk to someone in sales. | 영업부 담당자와 얘기하고 싶어요.
+B | Sure. I'll put you through to our sales team. | 네. 영업팀으로 연결해 드릴게요.
+@9
+A | Is Mr. Choi there? | 최 선생님 계세요?
+B | I'm sorry, he's not available right now. | 죄송하지만 지금 통화가 어려우세요.
+A | I'll call back later. | 나중에 다시 걸게요.
+@10
+A | Okay, that's all I needed. | 네, 필요한 건 그게 다예요.
+B | Great. Thanks for calling. Have a nice day. | 네. 전화 주셔서 감사합니다. 좋은 하루 되세요.
+@11
+A | The code is X-R-seven-four-two. | 코드는 X-R-7-4-2예요.
+B | Sorry, could you say that again? | 죄송한데 다시 말씀해 주시겠어요?
+@12
+A | So you need to fill out form B, sign it, and send it to the main office by Monday. | 그러니까 B 양식을 작성하고 서명해서 월요일까지 본사로 보내셔야 해요.
+B | Sorry, could you speak a little slower? | 죄송한데 조금 천천히 말씀해 주시겠어요?
+@13
+A | Can you hear me now? | 이제 들리세요?
+B | Not really. I can't hear you very well. | 아니요. 잘 안 들려요.
+! I can't listen to you well. | I can't hear you well. | 들리는 건 hear
+@14
+A | Your table is for four people at seven. | 7시에 네 분 자리입니다.
+B | Let me make sure I got that right. Four people at seven? | 제가 제대로 이해했는지 확인할게요. 7시에 네 명이요?
+A | That's right. | 맞아요.
+@15
+A | I'd like to book a table. | 테이블 예약하고 싶어요.
+B | Sure. Can I get your name, please? | 네. 성함 좀 알려 주시겠어요?
+@16
+A | What's your phone number? | 전화번호가 어떻게 되세요?
+B | It's oh-one-oh, five-five-five, one-two-three-four. | 010-555-1234예요.
+! It's zero-one-zero. | It's oh-one-oh. | 전화번호의 0은 보통 oh라고 읽어요
+@17
+A | Can we meet on Thursday? | 목요일에 만날 수 있어요?
+B | Let me check my calendar. | 제 일정 확인해 볼게요.
+@18
+A | Hi, it's Sarah from— | 안녕하세요, ~의 사라인데요—
+B | I'm sorry, I didn't catch the company name. | 죄송한데 회사 이름을 못 들었어요.
+@19
+A | It'll be ready soon. | 곧 준비될 거예요.
+B | What do you mean by "soon"? Today? | "곧"이 무슨 뜻이에요? 오늘이요?
+@20
+A | So I was— | 그래서 제가—
+B | Oh, sorry, go ahead. | 아, 죄송해요, 먼저 말씀하세요.
+@21
+A | Mr. Han is in a meeting. | 한 선생님은 회의 중이세요.
+B | Can I leave a message? | 메시지 남겨도 될까요?
+A | Of course. | 물론이죠.
+@22
+A | Is Jenny there? | 제니 있어요?
+B | She just stepped out. Can I take a message? | 방금 나갔어요. 메시지 남겨 드릴까요?
+@23
+A | Are you free to talk now? | 지금 통화 괜찮아?
+B | I'm driving. I'll call you back in ten minutes. | 운전 중이야. 10분 뒤에 다시 전화할게.
+! I'll call you again later. | I'll call you back later. | 다시 전화하는 건 call back
+@24
+A | Hey, I called you earlier. | 아까 전화했었는데.
+B | Sorry I missed your call. I was in a meeting. | 전화 못 받아서 미안. 회의 중이었어.
+@25
+B | Hi, you've reached Mina. Please leave a message after the beep. | 안녕하세요, 미나입니다. 삐 소리 후에 메시지 남겨 주세요.
+@26
+A | Good afternoon, Bright Design. | 안녕하세요, 브라이트 디자인입니다.
+B | Hi, I'm returning Mr. Jang's call. | 안녕하세요, 장 선생님 전화에 회신드려요.
+@27
+A | The restaurant is on Fifth Street. | 식당은 5번가에 있어.
+B | Could you text me the address? | 주소 문자로 보내 줄래?
+@28
+A | I'm busy today. Can we talk later? | 오늘 바빠. 나중에 얘기할 수 있을까?
+B | Sure. What's a good time to call you? | 그럼. 언제 전화하면 좋을까?
+@29
+A | City Dental, how can I help? | 시티 치과입니다, 무엇을 도와드릴까요?
+B | I'd like to make an appointment for a cleaning. | 스케일링 예약하고 싶어요.
+! I'd like to make a reservation with the dentist. | I'd like to make an appointment with the dentist. | 병원·미용실은 appointment, 식당·호텔은 reservation
+@30
+A | We can see you at four. | 4시에 가능해요.
+B | Do you have anything earlier? | 더 이른 시간 있어요?
+@31
+A | When should we have the call? | 통화 언제 할까요?
+B | Does Tuesday at ten work for you? | 화요일 10시 괜찮으세요?
+@32
+A | Hello, Dr. Kim's office. | 안녕하세요, 김 원장님 진료실입니다.
+B | Hi, I need to reschedule my appointment on Friday. | 안녕하세요, 금요일 예약 일정을 바꿔야 해요.
+@33
+A | How can I help you? | 무엇을 도와드릴까요?
+B | I need to cancel my reservation for tonight. | 오늘 밤 예약을 취소해야 해요.
+@34
+A | Hello? | 여보세요?
+B | Hi, just calling to confirm your appointment tomorrow at two. | 안녕하세요, 내일 2시 예약 확인차 전화드렸어요.
+@35
+A | Phone Fix, how can I help? | 폰 픽스입니다, 무엇을 도와드릴까요?
+B | How much does it cost to replace a battery? | 배터리 교체하는 데 얼마예요?
+@36
+A | Thanks for calling Book Corner. | 북 코너에 전화 주셔서 감사합니다.
+B | Hi. What are your hours on Sunday? | 안녕하세요. 일요일 영업시간이 어떻게 돼요?
+@37
+A | Hi everyone. | 안녕하세요 여러분.
+B | Hi! Before we start, can everyone hear me? | 안녕하세요! 시작하기 전에, 다들 제 목소리 들리세요?
+@38
+A | Did everyone hear what Tom just said? | 방금 톰이 한 말 다 들으셨어요?
+B | No. Tom, I think you're on mute. | 아니요. 톰, 음소거 되어 있는 것 같아요.
+! You're mute. | You're on mute. | 음소거 상태는 on mute
+@39
+A | Can you see my slides? | 제 슬라이드 보이세요?
+B | Your video is frozen. Can you try again? | 화면이 멈췄어요. 다시 해 보시겠어요?
+@40
+A | Do you have the numbers? | 수치 자료 있어요?
+B | Yes, let me share my screen. | 네, 제 화면 공유할게요.
+@41
+A | Where's the survey link? | 설문 링크 어디 있어요?
+B | I'll drop it in the chat now. | 지금 채팅창에 올릴게요.
+@42
+A | Are you joining the call? | 통화에 들어와요?
+B | I'm having trouble connecting to the meeting. | 회의 접속이 잘 안 돼요.
+@43
+A | We still can't hear you. | 아직도 안 들려요.
+B | Let me try switching my headphones. | 헤드폰을 바꿔 볼게요.
+@44
+A | Where did you go? | 어디 갔었어요?
+B | Sorry, I got disconnected. What did I miss? | 죄송해요, 연결이 끊겼어요. 뭘 놓쳤죠?
+@45
+A | There's a lot of background noise. | 주변 소음이 많아요.
+B | Sorry, I'm in a noisy café. I'll mute myself. | 죄송해요, 시끄러운 카페에 있어요. 음소거할게요.
+@46
+A | Let's go over the next topic. | 다음 주제로 넘어가죠.
+B | Sorry, I have to drop off in five minutes. | 죄송한데 5분 뒤에 먼저 나가 봐야 해요.
+@47
+A | Only three people are here. | 세 명만 들어왔어요.
+B | Let's give it a few more minutes. | 몇 분만 더 기다려 보죠.
+@48
+A | That's the new process. | 그게 새 절차예요.
+B | Could you go over the second step again? | 두 번째 단계 다시 한번 짚어 주실래요?
+@49
+A | That's all for my update. | 제 업데이트는 여기까지예요.
+B | Thanks. Does anyone have any questions? | 감사해요. 혹시 질문 있는 분?
+@50
+A | Any other comments? | 다른 의견 있으세요?
+B | Yes, I'd like to add something about the budget. | 네, 예산 관련해서 하나 덧붙이고 싶어요.
+@51
+A | Let's discuss the next item. | 다음 안건 얘기하죠.
+B | We're running out of time. Let's do it next week. | 시간이 얼마 안 남았어요. 다음 주에 하죠.
+@52
+A | Can you summarize? | 요약해 주시겠어요?
+B | Sure. To sum up, we'll launch in May. | 네. 정리하자면 5월에 출시해요.
+@53
+A | I've uploaded the file. | 파일 올렸어요.
+B | Thanks. Can you see it on your end? | 감사해요. 그쪽에서도 보이세요?
+@54
+A | We have some new members today. | 오늘 새로 온 분들이 있어요.
+B | Could we turn on cameras for the intro? | 소개할 때 카메라 켜 주실 수 있을까요?
+@55
+A | Hi, is this Pizza House? | 여보세요, 피자 하우스죠?
+B | No, I think you have the wrong number. | 아니요, 전화 잘못 거신 것 같아요.
+@56
+A | Thank you for waiting. How can I help? | 기다려 주셔서 감사합니다. 무엇을 도와드릴까요?
+B | I've been on hold for thirty minutes! | 30분 동안 대기했어요!
+@57
+A | Would you like to hear about our new insurance plan? | 새 보험 상품 안내해 드릴까요?
+B | I'm not interested, thanks. | 관심 없어요, 감사합니다.
+@58
+A | And then what happened? | 그래서 어떻게 됐어?
+B | Sorry, my battery's about to die. I'll call you later. | 미안, 배터리가 곧 꺼질 것 같아. 나중에 전화할게.
+@59
+A | So, about the trip— | 그래서, 여행 말인데—
+B | Sorry, I have to take this. It's my boss. | 미안, 이 전화 받아야 해. 팀장님이야.
+@60
+A | Hello? Hello? | 여보세요? 여보세요?
+B | Sorry! Did the call drop? | 미안! 전화 끊겼어?

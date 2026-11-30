@@ -1,0 +1,269 @@
+# 미니 대화·자주 하는 실수: @패턴번호(travel.txt의 ## 순서) / A=상대, B=나(패턴 사용) / ! 틀린 문장 | 맞는 문장 | 설명
+@1
+A | Good morning. How can I help you? | 안녕하세요. 무엇을 도와드릴까요?
+B | I'd like to check in for my flight to Seoul. | 서울행 비행기 체크인하고 싶어요.
+A | May I see your passport, please? | 여권 좀 보여 주시겠어요?
+! I'd like check in. | I'd like to check in. | I'd like 뒤에 동사가 오면 to를 붙여요
+@2
+A | Is there anything I can get you? | 필요한 거 있으세요?
+B | Can I get some water, please? | 물 좀 주실래요?
+A | Sure, here you go. | 네, 여기 있습니다.
+@3
+A | Can I help you find something? | 뭐 찾으시는 거 도와드릴까요?
+B | Yes, where can I exchange money? | 네, 어디서 환전할 수 있어요?
+A | There's a counter near Gate 5. | 5번 게이트 근처에 창구가 있어요.
+@4
+A | Do you need anything else? | 더 필요하신 거 있으세요?
+B | Is there free Wi-Fi in the airport? | 공항에 무료 와이파이 있나요?
+A | Yes, just connect to "Airport Free." | 네, "Airport Free"에 연결하시면 돼요.
+! Is there a free Wi-Fi? | Is there free Wi-Fi? | Wi-Fi는 셀 수 없는 명사라 a를 붙이지 않아요
+@5
+A | Please put your bags on the belt. | 가방을 벨트 위에 올려 주세요.
+B | Do I need to take out my laptop? | 노트북도 꺼내야 하나요?
+A | Yes, please put it in a separate tray. | 네, 따로 바구니에 넣어 주세요.
+@6
+A | What's the purpose of your visit? | 방문 목적이 뭔가요?
+B | I'm here for vacation. | 여행하러 왔어요.
+@7
+A | How long will you be staying? | 얼마나 머무실 건가요?
+B | I'm staying for ten days. | 열흘 머물 거예요.
+A | And where will you be staying? | 숙소는 어디세요?
+@8
+A | We're boarding soon. | 곧 탑승합니다.
+B | How long is the flight to London? | 런던까지 비행시간이 얼마나 돼요?
+A | About eleven hours. | 11시간 정도요.
+@9
+A | Welcome! Checking in? | 어서 오세요! 체크인하시나요?
+B | Yes, I have a reservation under Kim. | 네, 김으로 예약했어요.
+A | Let me check. Ah, two nights? | 확인해 볼게요. 아, 2박이시죠?
+! I have a reservation by Kim. | I have a reservation under Kim. | 예약자 이름은 under
+@10
+A | Is everything okay with your room? | 객실은 괜찮으세요?
+B | Yes. Could I get an extra pillow? | 네. 베개 하나 더 받을 수 있을까요?
+A | Of course. I'll send one up. | 물론이죠. 올려 보내 드릴게요.
+@11
+A | The rate is 150 dollars a night. | 1박에 150달러입니다.
+B | Is breakfast included? | 조식 포함인가요?
+A | Yes, it's served from seven to ten. | 네, 7시부터 10시까지예요.
+@12
+A | Front desk, how can I help? | 프런트입니다, 무엇을 도와드릴까요?
+B | Hi, the shower in my room isn't working. | 안녕하세요, 방 샤워기가 안 돼요.
+A | I'm sorry. I'll send someone right away. | 죄송합니다. 바로 사람을 보내 드릴게요.
+! The shower doesn't working. | The shower isn't working. | isn't working 또는 doesn't work
+@13
+A | Is there anything else? | 더 필요한 게 있으세요?
+B | Could you call a taxi for me at eight? | 8시에 택시 좀 불러 주시겠어요?
+A | Certainly. | 알겠습니다.
+@14
+A | Here's your key card. | 여기 카드 키입니다.
+B | Thanks. What time is checkout? | 감사합니다. 체크아웃은 몇 시예요?
+A | It's at eleven. | 11시입니다.
+@15
+A | Have a nice stay. | 즐거운 시간 되세요.
+B | Can I leave my bags here after checkout? | 체크아웃 후에 가방 여기 맡겨도 될까요?
+A | Sure, we'll keep them for you. | 그럼요, 보관해 드릴게요.
+@16
+A | Hi, how many? | 안녕하세요, 몇 분이세요?
+B | A table for three, please. | 세 명이요.
+A | Right this way. | 이쪽으로 오세요.
+@17
+A | Are you ready to order? | 주문하시겠어요?
+B | Yes, I'll have the chicken pasta. | 네, 치킨 파스타로 할게요.
+@18
+A | Anything else for the burger? | 버거에 더 요청하실 거 있으세요?
+B | Could I get it without pickles? | 피클 빼고 주실 수 있어요?
+A | No problem. | 문제없어요.
+@19
+A | Have you decided? | 고르셨어요?
+B | Not yet. What do you recommend? | 아직요. 뭘 추천하세요?
+A | The salmon is really popular. | 연어 요리가 정말 인기 많아요.
+@20
+A | Here's the steak you ordered. | 주문하신 스테이크입니다.
+B | Does this come with a salad? | 이거 샐러드도 같이 나와요?
+A | Yes, I'll bring it out now. | 네, 지금 가져다드릴게요.
+@21
+A | Any allergies we should know about? | 알레르기 있으세요?
+B | Yes, I'm allergic to shellfish. | 네, 갑각류 알레르기가 있어요.
+! I have allergy at shellfish. | I'm allergic to shellfish. | allergic to + 음식
+@22
+A | How was everything? | 식사는 괜찮으셨어요?
+B | It was great. Can I get the check, please? | 아주 좋았어요. 계산서 주실래요?
+@23
+A | For here or to go? | 드시고 가세요, 가져가세요?
+B | To go, please. | 포장해 주세요.
+! Take out, please. | To go, please. | 미국에서는 주로 to go라고 해요
+@24
+A | Excuse me, can I help you? | 저기요, 도와드릴까요?
+B | Yes, how do I get to Central Station? | 네, 중앙역에 어떻게 가요?
+A | Go straight and turn left at the light. | 쭉 가서 신호등에서 왼쪽으로 가세요.
+! How can I go to the station? | How do I get to the station? | 길을 물을 땐 get to가 자연스러워요
+@25
+A | Where are you headed? | 어디 가세요?
+B | Which bus goes to the airport? | 어느 버스가 공항 가요?
+A | Take bus number 7. | 7번 버스 타세요.
+@26
+A | All aboard! | 탑승하세요!
+B | Excuse me, is this the right train for Boston? | 실례지만 이거 보스턴 가는 기차 맞아요?
+A | Yes, it is. | 네, 맞아요.
+@27
+A | You should visit the old castle. | 옛 성에 꼭 가 보세요.
+B | How far is it from here? | 여기서 얼마나 멀어요?
+A | About fifteen minutes on foot. | 걸어서 15분 정도요.
+@28
+A | Where to? | 어디로 가세요?
+B | Could you take me to the Grand Hotel? | 그랜드 호텔로 가 주실래요?
+A | Sure, hop in. | 네, 타세요.
+@29
+A | The subway is right there. | 지하철은 바로 저기예요.
+B | Thanks. Where do I buy a ticket? | 감사해요. 표는 어디서 사요?
+A | There are machines by the entrance. | 입구 옆에 기계가 있어요.
+@30
+A | Sorry, the train just left. | 죄송해요, 기차가 방금 떠났어요.
+B | When does the next one leave? | 다음 건 언제 출발해요?
+A | In twenty minutes. | 20분 뒤에요.
+@31
+A | How can I help you today? | 오늘 무엇을 도와드릴까요?
+B | I'd like to rent a car for three days. | 차를 3일 동안 빌리고 싶어요.
+A | Do you have a driver's license? | 운전면허증 있으세요?
+! I'd like to borrow a car. | I'd like to rent a car. | 돈을 내고 빌리는 건 rent
+@32
+A | Can I help you find anything? | 찾으시는 거 있으세요?
+B | Yes, I'm looking for a winter jacket. | 네, 겨울 재킷을 찾고 있어요.
+A | They're over here. | 이쪽에 있어요.
+! I'm finding a jacket. | I'm looking for a jacket. | 찾는 중일 땐 look for
+@33
+A | This one's our best seller. | 이게 제일 잘 팔려요.
+B | Do you have this in black? | 이거 검은색 있어요?
+A | Let me check in the back. | 창고에서 확인해 볼게요.
+@34
+A | That color would look great on you. | 그 색 잘 어울리시겠어요.
+B | Can I try it on? | 입어 봐도 돼요?
+A | Sure, the fitting room's over there. | 그럼요, 탈의실은 저쪽이에요.
+! Can I try on it? | Can I try it on? | it, them은 try와 on 사이에 넣어요
+@35
+A | Do you like this bag? | 이 가방 마음에 드세요?
+B | Yes. How much is it? | 네. 얼마예요?
+A | It's forty-five dollars. | 45달러예요.
+@36
+A | These are twenty dollars each. | 하나에 20달러예요.
+B | Is there a discount if I buy three? | 세 개 사면 할인되나요?
+A | I can do fifty for three. | 세 개에 50달러로 해 드릴게요.
+@37
+A | What can I do for you? | 무엇을 도와드릴까요?
+B | I'd like to return this. It's too small. | 이거 반품하고 싶어요. 너무 작아서요.
+A | Do you have the receipt? | 영수증 있으세요?
+@38
+A | That'll be sixty dollars. | 60달러입니다.
+B | Can I pay with a credit card? | 신용카드로 계산해도 돼요?
+A | Of course. | 물론이죠.
+! Can I pay by a credit card? | Can I pay with a credit card? | with a card 또는 by card(a 없이)
+@39
+A | First time in the city? | 이 도시 처음이세요?
+B | Yes. What's the best way to get around? | 네. 돌아다니기 제일 좋은 방법이 뭐예요?
+A | The subway is fast and cheap. | 지하철이 빠르고 싸요.
+@40
+A | Enjoying your trip? | 여행 즐거우세요?
+B | Yes! Are there any local dishes you'd recommend? | 네! 추천할 만한 현지 음식 있어요?
+A | You have to try the fish soup. | 생선 수프는 꼭 드셔 보세요.
+@41
+A | What a view, huh? | 경치 대단하죠?
+B | It's amazing. Could you take a picture of us? | 정말 멋져요. 저희 사진 좀 찍어 주실래요?
+A | Sure! Say cheese! | 그럼요! 치즈!
+@42
+A | The tour is fully booked today. | 오늘 투어는 예약이 다 찼어요.
+B | Is it possible to join tomorrow's tour? | 내일 투어에 참여하는 건 가능한가요?
+A | Let me check for you. | 확인해 드릴게요.
+@43
+A | I'd go to the art museum. | 저라면 미술관에 가겠어요.
+B | Good idea. What time does it open? | 좋네요. 몇 시에 열어요?
+A | It opens at nine. | 9시에 열어요.
+! What time does it opens? | What time does it open? | does 뒤에는 동사원형
+@44
+A | Welcome to the museum. | 박물관에 오신 걸 환영해요.
+B | Hi. How much is admission? | 안녕하세요. 입장료가 얼마예요?
+A | Fifteen dollars for adults. | 성인은 15달러예요.
+@45
+A | Your English is really good! | 영어 정말 잘하시네요!
+B | Thank you! Where are you from? | 감사해요! 어디서 오셨어요?
+A | I'm from Canada. | 캐나다에서 왔어요.
+@46
+A | It's on Fourth and Main, by the fountain. | 4번가랑 메인가, 분수 옆이에요.
+B | Sorry, could you say that again? | 죄송한데 다시 말씀해 주실래요?
+A | Sure. Fourth Street and Main Street. | 네. 4번가랑 메인가요.
+@47
+A | Is everything all right? | 괜찮으세요?
+B | No, I lost my passport. | 아니요, 여권을 잃어버렸어요.
+A | You should contact your embassy. | 대사관에 연락하셔야 해요.
+! I lost my passport yesterday ago. | I lost my passport yesterday. | yesterday 뒤에 ago를 붙이지 않아요
+@48
+A | You look stressed. | 당황하신 것 같아요.
+B | I missed my connecting flight. | 연결 항공편을 놓쳤어요.
+A | Let's find you a new one. | 새 항공편을 찾아 드릴게요.
+@49
+A | Why are you so late? | 왜 이렇게 늦었어요?
+B | My train was delayed by an hour. | 기차가 한 시간 지연됐어요.
+! My flight was delay. | My flight was delayed. | 수동형이라 delayed
+@50
+A | What happened? | 무슨 일이에요?
+B | Someone stole my bag on the subway. | 누가 지하철에서 제 가방을 훔쳐 갔어요.
+A | Let's go to the police station. | 경찰서에 가 봐요.
+! Someone robbed my bag. | Someone stole my bag. | 물건은 steal, 사람은 rob
+@51
+A | Are you okay? | 괜찮으세요?
+B | I need a doctor. My friend is hurt. | 의사가 필요해요. 친구가 다쳤어요.
+@52
+A | You don't look well. | 안색이 안 좋아 보여요.
+B | I have a really bad headache. | 머리가 너무 아파요.
+A | I can get you some medicine. | 약 좀 갖다드릴게요.
+@53
+A | Here's your bill. | 계산서입니다.
+B | I think there's a mistake. We didn't order this. | 착오가 있는 것 같아요. 이건 안 시켰어요.
+A | Oh, I'm so sorry. Let me fix that. | 아, 정말 죄송해요. 고쳐 드릴게요.
+@54
+A | Is there anything else I can do? | 더 해 드릴 게 있을까요?
+B | Can you call a taxi for me? | 택시 좀 불러 주실래요?
+A | Of course. | 물론이죠.
+@55
+A | Do you need anything else? | 더 필요하신 거 있으세요?
+B | Could you recommend a good place for dinner? | 저녁 먹기 좋은 곳 추천해 주시겠어요?
+A | There's a great Italian place nearby. | 근처에 괜찮은 이탈리아 식당이 있어요.
+@56
+A | Next, please. | 다음 분이요.
+B | Can I get a round-trip ticket to Rome? | 로마 왕복표 주세요.
+A | That'll be eighty euros. | 80유로입니다.
+@57
+A | Hotel Bella, how can I help you? | 벨라 호텔입니다, 무엇을 도와드릴까요?
+B | Could I change my reservation to next Friday? | 예약을 다음 주 금요일로 바꿀 수 있을까요?
+A | Let me check availability. | 빈방이 있는지 확인해 볼게요.
+@58
+A | How's your stay so far? | 지내시기 어떠세요?
+B | Sorry, but there's a problem with the heater. | 저기, 히터에 문제가 있는데요.
+A | I'm sorry. I'll have it checked right away. | 죄송합니다. 바로 점검해 드릴게요.
+@59
+A | Is something wrong with your bill? | 계산서에 문제 있으세요?
+B | I think I've been charged twice. | 두 번 결제된 것 같아요.
+A | Let me take a look. | 확인해 볼게요.
+@60
+A | Here's your coffee. | 커피 나왔습니다.
+B | Sorry, that's not what I ordered. I asked for a latte. | 죄송한데 제가 주문한 게 아니에요. 라떼를 시켰거든요.
+A | My mistake. I'll make it now. | 제 실수예요. 지금 만들어 드릴게요.
+@61
+A | Sorry, we're fully booked tonight. | 죄송합니다, 오늘 밤은 만실이에요.
+B | Is there any way you could find me a room? | 혹시 방을 구해 주실 방법이 있을까요?
+A | Let me call our sister hotel. | 자매 호텔에 전화해 볼게요.
+@62
+A | I'm afraid I can't help with that. | 그건 도와드리기 어렵겠어요.
+B | Then can I talk to the manager, please? | 그럼 매니저와 얘기할 수 있을까요?
+A | One moment, please. | 잠시만요.
+@63
+A | Your flight has been canceled. | 항공편이 취소됐어요.
+B | Canceled? What am I supposed to do now? | 취소요? 저 이제 어떻게 해야 해요?
+A | We'll rebook you on the next flight. | 다음 항공편으로 다시 예약해 드릴게요.
+@64
+A | Where are you? The dinner's starting. | 어디야? 저녁 시작해.
+B | I'm stuck in traffic. I'll be late. | 차가 막혀서 꼼짝 못 하고 있어. 늦을 거야.
+! I'm stuck at the traffic. | I'm stuck in traffic. | 교통 체증에 갇힌 건 in traffic
+@65
+A | Would you like to hear about our special offer? | 특별 행사 안내해 드릴까요?
+B | Sorry, I'm in a bit of a hurry. | 죄송한데 제가 좀 급해서요.
+A | No problem. Have a good day! | 괜찮아요. 좋은 하루 되세요!

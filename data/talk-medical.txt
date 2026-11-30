@@ -1,0 +1,207 @@
+# 미니 대화·자주 하는 실수: @패턴번호(medical.txt의 ## 순서) / A=상대, B=나(패턴 사용) / ! 틀린 문장 | 맞는 문장 | 설명
+@1
+A | Hello, how can I help you? | 안녕하세요, 무엇을 도와드릴까요?
+B | I'd like to see a doctor today, please. | 오늘 진료받고 싶어요.
+A | Do you have an appointment? | 예약하셨어요?
+@2
+A | Have you been here before? | 전에 오신 적 있으세요?
+B | No, it's my first time here. | 아니요, 여기 처음 왔어요.
+A | Please fill out this form. | 이 서류 작성해 주세요.
+@3
+A | Hi, what can I do for you? | 안녕하세요, 무엇을 도와드릴까요?
+B | Do you take walk-ins? | 예약 없이 와도 되나요?
+A | Yes, but you may have to wait. | 네, 하지만 기다리셔야 할 수 있어요.
+@4
+A | The doctor is busy right now. | 지금 선생님이 바쁘세요.
+B | How long do I have to wait? | 얼마나 기다려야 해요?
+A | About thirty minutes. | 30분 정도요.
+@5
+A | Dr. Lee's office. | 이 원장님 진료실입니다.
+B | Hi, I need to change my appointment to Friday. | 안녕하세요, 예약을 금요일로 바꿔야 해요.
+A | Let me check. Friday at ten is open. | 확인해 볼게요. 금요일 10시 비어 있어요.
+@6
+A | Hi, I'm a new patient. | 안녕하세요, 처음 온 환자예요.
+B | Welcome. Do you have any allergies? | 어서 오세요. 알레르기 있으세요?
+A | No, I don't. | 아니요, 없어요.
+@7
+A | Are you allergic to any medicine? | 약 알레르기 있으세요?
+B | Yes, I'm allergic to penicillin. | 네, 페니실린 알레르기가 있어요.
+! I have allergic to penicillin. | I'm allergic to penicillin. | allergic은 형용사라 be동사와 함께
+@8
+A | Are you taking any medication? | 복용 중인 약 있으세요?
+B | Yes, I'm on blood pressure medication. | 네, 혈압약 먹고 있어요.
+! I'm eating medicine. | I'm taking medicine. | 약은 eat이 아니라 take
+@9
+A | Here are your results. | 검사 결과입니다.
+B | Can I have a copy of them for my records? | 보관용으로 사본 받을 수 있을까요?
+@10
+A | What seems to be the problem? | 어디가 불편하세요?
+B | I have a sore throat and a fever. | 목이 아프고 열이 있어요.
+! I have a headache pain. | I have a headache. | headache 자체가 두통이라 pain을 붙이지 않아요
+@11
+A | Where does it hurt? | 어디가 아프세요?
+B | My lower back hurts. | 허리 아래쪽이 아파요.
+! My back is hurt. | My back hurts. | 통증은 hurts (is hurt는 '부상당했다')
+@12
+A | How are you feeling today? | 오늘 몸은 좀 어떠세요?
+B | I feel dizzy and weak. | 어지럽고 기운이 없어요.
+@13
+A | How long have you had the cough? | 기침이 얼마나 됐어요?
+B | I've had it for about a week. | 일주일쯤 됐어요.
+! I have a cough since a week. | I've had a cough for a week. | 지속 기간은 have had + for
+@14
+A | What kind of pain is it? | 어떤 통증이에요?
+B | It's a sharp pain, right here. | 찌르는 통증이에요, 바로 여기요.
+@15
+A | How bad is the pain? | 통증이 얼마나 심해요?
+B | On a scale of 1 to 10, it's about a 7. | 1에서 10이면 7 정도예요.
+@16
+A | How is it affecting your daily life? | 일상생활에 어떤 지장이 있어요?
+B | I can't sleep at night because of the pain. | 통증 때문에 밤에 잠을 못 자요.
+@17
+A | Why did you come in today? | 오늘 왜 오셨어요?
+B | I think I have food poisoning. | 식중독인 것 같아요.
+@18
+A | Any other symptoms? | 다른 증상은요?
+B | I've been throwing up since last night. | 어젯밤부터 계속 토하고 있어요.
+@19
+A | What happened to your hand? | 손 왜 그래요?
+B | I burned it while cooking. | 요리하다가 데었어요.
+! I got burned my hand. | I burned my hand. | burn + 다친 부위
+@20
+A | What's wrong with your foot? | 발이 왜 그래요?
+B | My ankle is swollen. I twisted it yesterday. | 발목이 부었어요. 어제 삐었어요.
+@21
+A | What brings you here? | 어떻게 오셨어요?
+B | I'm having trouble breathing. | 숨쉬기가 힘들어요.
+! I'm having trouble to breathe. | I'm having trouble breathing. | have trouble + 동사ing
+@22
+A | You have a small fracture. | 작은 골절이 있어요.
+B | Is it serious? | 심각한가요?
+A | No, it should heal in a few weeks. | 아니요, 몇 주면 나을 거예요.
+@23
+A | Okay, I'm ready for the checkup. | 네, 검진 준비됐어요.
+B | Can you take a deep breath for me? | 숨을 깊게 들이마셔 보시겠어요?
+A | Like this? | 이렇게요?
+@24
+A | We need to take an X-ray. | 엑스레이를 찍어야 해요.
+B | Okay. Where do I go? | 네. 어디로 가면 돼요?
+@25
+A | Anything else I can do for you? | 더 봐 드릴 게 있을까요?
+B | Can you check my blood pressure, too? | 혈압도 좀 봐 주시겠어요?
+@26
+A | I'm going to give you a shot. | 주사를 놓을게요.
+B | Will it hurt? | 아파요?
+A | Just a little pinch. | 살짝 따끔해요.
+@27
+A | Your ear is red inside. | 귀 안쪽이 빨개요.
+B | What is it? | 뭔가요?
+A | It looks like you have an ear infection. | 귀에 염증이 생긴 것 같네요.
+@28
+A | What should I do at home? | 집에서 어떻게 해야 해요?
+B | You should drink lots of water and get some rest. | 물 많이 드시고 푹 쉬세요.
+@29
+A | Is there anything I can take? | 먹을 약이 있을까요?
+B | I'll prescribe some antibiotics. | 항생제를 처방해 드릴게요.
+@30
+A | Take this for five days. | 이거 5일 동안 드세요.
+B | Do I need to come back after that? | 그 후에 다시 와야 하나요?
+@31
+A | Your test results are back. | 검사 결과가 나왔어요.
+B | What do the results show? | 결과가 어떻게 나왔어요?
+A | Everything looks normal. | 다 정상이에요.
+! What does the results show? | What do the results show? | results는 복수라 do
+@32
+A | I recommend surgery. | 수술을 권해 드려요.
+B | I'd like a second opinion before I decide. | 결정하기 전에 다른 의견도 들어 보고 싶어요.
+@33
+A | Can I visit my father tonight? | 오늘 밤에 아버지 면회 가능한가요?
+B | Yes, visiting hours are until eight. | 네, 면회 시간은 8시까지예요.
+@34
+A | Hi, can I help you? | 안녕하세요, 도와드릴까요?
+B | Yes, I need something for a runny nose. | 네, 콧물에 먹을 약이 필요해요.
+! I need medicine about a cold. | I need something for a cold. | 증상에 쓰는 약은 for
+@35
+A | What can I do for you? | 무엇을 도와드릴까요?
+B | I'd like to fill this prescription, please. | 이 처방전으로 약 받고 싶어요.
+@36
+A | Here's your medicine. | 약 여기 있어요.
+B | How often should I take it? | 얼마나 자주 먹어요?
+A | Twice a day after meals. | 하루 두 번 식후에요.
+@37
+A | How do I take this? | 이거 어떻게 먹어요?
+B | Take one tablet every eight hours. | 8시간마다 한 알씩 드세요.
+@38
+A | This may make you sleepy. | 졸릴 수 있어요.
+B | Is it okay to drive after taking it? | 먹고 운전해도 괜찮아요?
+A | It's better not to. | 안 하는 게 좋아요.
+@39
+A | Can I help you find something? | 찾으시는 거 있으세요?
+B | Do you have bandages? | 붕대 있어요?
+A | Aisle three. | 3번 통로에 있어요.
+@40
+A | These two are both for headaches. | 이 두 개 다 두통약이에요.
+B | Which one is better for a migraine? | 편두통에는 어떤 게 나아요?
+@41
+A | How should I store this? | 이거 어떻게 보관해요?
+B | Keep it in the fridge and away from sunlight. | 냉장고에 넣고 햇빛을 피해서 보관하세요.
+@42
+A | I don't have insurance here. | 여기 보험이 없어요.
+B | How much will the visit cost without insurance? | 보험 없이 진료비가 얼마나 나와요?
+@43
+A | We need to do an MRI. | MRI를 찍어야 해요.
+B | Does my insurance cover that? | 제 보험으로 돼요?
+A | Let me check for you. | 확인해 드릴게요.
+@44
+A | I need a medical certificate for work. | 회사 제출용 진단서가 필요해요.
+B | Sure. Could you fill out this form first? | 네. 먼저 이 서류 작성해 주시겠어요?
+@45
+A | Who's the patient? | 환자분이 누구세요?
+B | I'm here with my son. He has a high fever. | 아들이랑 같이 왔어요. 열이 많이 나요.
+@46
+A | Where are you traveling? | 어디로 여행 가세요?
+B | Southeast Asia. Can I get a vaccine for my trip? | 동남아요. 여행 때문에 예방접종 받을 수 있을까요?
+@47
+A | You can pick up your medicine downstairs. | 약은 아래층에서 받으시면 돼요.
+B | Where is the pharmacy exactly? | 약국이 정확히 어디예요?
+A | First floor, next to the exit. | 1층 출구 옆이에요.
+@48
+A | Oh my god, he collapsed! | 세상에, 쓰러졌어요!
+B | Call an ambulance! Quickly! | 구급차 불러 주세요! 빨리요!
+@49
+A | 911, what's your emergency? | 911입니다, 무슨 일이세요?
+B | My friend is unconscious! He's not breathing! | 친구가 의식이 없어요! 숨을 안 쉬어요!
+@50
+A | 911, where are you? | 911입니다, 어디세요?
+B | There's been a car accident on Main Street. | 메인가에서 교통사고가 났어요.
+@51
+A | What should I do? | 어떻게 해야 해요?
+B | Stay with him and keep him warm. Help is coming. | 곁에 있으면서 따뜻하게 해 주세요. 구조대가 오고 있어요.
+@52
+A | Are you okay, sir? | 괜찮으세요?
+B | No, I need a doctor right now. My chest hurts. | 아니요, 지금 당장 의사가 필요해요. 가슴이 아파요.
+@53
+A | Does he have any medical conditions? | 이분 지병 있어요?
+B | Yes, he has diabetes. | 네, 당뇨가 있어요.
+@54
+A | You look pale. Are you okay? | 창백해 보여요. 괜찮아요?
+B | Not really. Is there a hospital nearby? | 별로요. 근처에 병원 있어요?
+@55
+A | Please wait a little longer. | 조금만 더 기다려 주세요.
+B | I've been waiting for two hours. My daughter is in pain. | 두 시간째 기다렸어요. 딸이 아파해요.
+@56
+A | You need to fast before the endoscopy. | 내시경 전에 금식하셔야 해요.
+B | Sorry, I don't understand that word. What's an endoscopy? | 죄송한데 그 단어를 모르겠어요. 내시경이 뭐예요?
+@57
+A | How can I help you? | 무엇을 도와드릴까요?
+B | I lost my medicine on the trip. Can I get more? | 여행 중에 약을 잃어버렸어요. 더 받을 수 있을까요?
+@58
+A | Here's your bill. | 계산서입니다.
+B | I think there's a mistake. I didn't have an X-ray. | 잘못된 것 같아요. 엑스레이 안 찍었거든요.
+@59
+A | How are you feeling now? | 지금은 좀 어떠세요?
+B | I feel worse after taking the new medicine. | 새 약 먹고 나서 더 안 좋아요.
+A | Let's stop it and try something else. | 끊고 다른 걸로 바꿔 보죠.
+@60
+A | I recommend a flu shot today. | 오늘 독감 주사를 권해 드려요.
+B | I'd rather not get a shot today. Maybe next time. | 오늘은 주사를 안 맞았으면 해요. 다음에 할게요.
