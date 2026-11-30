@@ -1,0 +1,256 @@
+# 미니 대화·자주 하는 실수: @패턴번호(daily.txt의 ## 순서) / A=상대, B=나(패턴 사용) / ! 틀린 문장 | 맞는 문장 | 설명
+@1
+A | Hey, do you want to grab dinner? | 저녁 먹으러 갈래?
+B | Sorry, I'm about to leave for the airport. | 미안, 막 공항 가려던 참이야.
+A | Oh, have a safe trip! | 아, 조심히 다녀와!
+! I'm about to leaving. | I'm about to leave. | about to 뒤에는 동사원형이 와요
+@2
+A | You look different these days. | 요즘 좀 달라 보인다.
+B | I'm trying to eat healthier. | 좀 더 건강하게 먹으려고 노력 중이야.
+A | Good for you! | 잘하고 있네!
+! I'm trying to eating less. | I'm trying to eat less. | trying to 뒤에는 동사원형
+@3
+A | Why didn't you call me last night? | 어젯밤에 왜 전화 안 했어?
+B | I was going to, but I fell asleep. | 하려고 했는데 잠들어 버렸어.
+A | That's okay. | 괜찮아.
+! I was go to call you. | I was going to call you. | going을 빼먹지 않게 주의
+@4
+A | Do you have any plans for the summer? | 여름에 무슨 계획 있어?
+B | I'm thinking of taking a trip to Japan. | 일본 여행 갈까 생각 중이야.
+A | Nice, I love Japan. | 좋다, 나 일본 정말 좋아해.
+! I'm thinking to take a trip. | I'm thinking of taking a trip. | thinking of + 동사ing
+@5
+A | What do you want to do tonight? | 오늘 밤에 뭐 하고 싶어?
+B | I feel like staying in and watching a movie. | 집에서 영화 보고 싶은 기분이야.
+A | Sounds perfect. | 딱 좋다.
+! I feel like to stay home. | I feel like staying home. | feel like 뒤에는 동사ing
+@6
+A | Your sister's coming next week, right? | 다음 주에 언니 온다며?
+B | Yes! I can't wait to see her. | 응! 빨리 보고 싶어.
+! I can't wait seeing her. | I can't wait to see her. | can't wait to + 동사원형
+@7
+A | Do you want to hang out at five? | 다섯 시에 놀래?
+B | I can't. I'm supposed to meet my boss then. | 안 돼. 그때 팀장님 만나기로 되어 있어.
+A | Okay, maybe later. | 알았어, 나중에 보자.
+! I supposed to meet him. | I'm supposed to meet him. | be동사(am)를 빼먹기 쉬워요
+@8
+A | Five more minutes, please. | 5분만 더.
+B | No, it's time to get up. | 안 돼, 일어날 시간이야.
+! It's time to going. | It's time to go. | It's time to + 동사원형
+@9
+A | These boxes are so heavy. | 이 상자들 너무 무겁다.
+B | Do you want me to carry some? | 내가 몇 개 들어 줄까?
+A | That would be great, thanks. | 그래 주면 고맙지.
+! Do you want I help you? | Do you want me to help you? | want + 사람 + to 동사
+@10
+A | Hi, I'm here to see Jenny. | 안녕하세요, 제니 만나러 왔어요.
+B | She'll be down soon. Would you like to have a seat? | 곧 내려올 거예요. 앉으실래요?
+A | Thank you. | 고마워요.
+@11
+A | I'm so bored. | 너무 심심해.
+B | How about going for a bike ride? | 자전거 타러 가는 거 어때?
+A | Good idea! | 좋은 생각이야!
+! How about go for a ride? | How about going for a ride? | How about 뒤에는 동사ing
+@12
+A | It's raining really hard. | 비가 엄청 온다.
+B | Why don't we take a taxi? | 우리 택시 타는 게 어때?
+A | Yeah, let's do that. | 응, 그러자.
+@13
+A | I can't open this jar. | 이 병이 안 열려.
+B | Here, let me try. | 이리 줘, 내가 해 볼게.
+! Let me to try. | Let me try. | let me 뒤에 to를 붙이지 않아요
+@14
+A | Everyone's here. | 다 왔어.
+B | Great, let's get started. | 좋아, 시작하자.
+! Let's don't wait. | Let's not wait. | '하지 말자'는 Let's not
+@15
+A | What are you doing with all these papers? | 그 서류들 다 뭐야?
+B | Can you help me sort them out? | 이거 정리하는 것 좀 도와줄래?
+A | Sure, no problem. | 그럼, 문제없어.
+@16
+A | Excuse me, do you mind if I sit here? | 실례지만 여기 앉아도 될까요?
+B | No, not at all. Go ahead. | 네, 그럼요. 앉으세요.
+! (괜찮다는 뜻으로) Yes, I mind. | No, not at all. | Do you mind ~?에 괜찮다고 할 땐 No로 답해요
+@17
+A | I'm going to the store. | 나 가게 갈 거야.
+B | Is it okay if I come with you? | 나도 같이 가도 괜찮아?
+A | Of course. | 당연하지.
+@18
+A | Do you need something? | 뭐 필요해?
+B | I was wondering if you could look at my resume. | 혹시 제 이력서 좀 봐 주실 수 있을까 해서요.
+A | Sure, send it over. | 그럼요, 보내 주세요.
+! I was wondering if you can help me. | I was wondering if you could help me. | 더 정중하게는 could를 써요
+@19
+A | Are you coming to the party on Friday? | 금요일 파티 와?
+B | Yes, I'm looking forward to meeting everyone. | 응, 다들 만나는 거 기대돼.
+! I'm looking forward to meet you. | I'm looking forward to meeting you. | 이 to는 전치사라 뒤에 동사ing
+@20
+A | Your son's driving alone now? | 아들이 이제 혼자 운전해?
+B | Yeah, and I'm worried about him. | 응, 그래서 걱정돼.
+! I'm worry about it. | I'm worried about it. | worried(형용사)로 써야 해요
+@21
+A | Let's eat pizza again tonight. | 오늘 밤에 또 피자 먹자.
+B | Again? I'm tired of eating pizza. | 또? 피자 먹는 거 지겨워.
+! I'm tired to eat pizza. | I'm tired of eating pizza. | tired of + 동사ing
+@22
+A | What do you do on weekends? | 주말엔 뭐 해?
+B | I'm really into hiking these days. | 요즘 등산에 푹 빠져 있어.
+A | Oh, me too! | 오, 나도!
+@23
+A | Can you fix this shelf? | 이 선반 고칠 수 있어?
+B | Sorry, I'm really bad at fixing things. | 미안, 나 뭐 고치는 거 진짜 못해.
+! I'm good at cook. | I'm good at cooking. | at 뒤에는 동사ing
+@24
+A | Doesn't the noise bother you? | 소음 거슬리지 않아?
+B | Not really. I'm used to living in the city. | 별로. 도시에서 사는 거 익숙해.
+! I'm used to live here. | I'm used to living here. | be used to 뒤에는 동사ing
+@25
+A | Do you play the piano? | 피아노 쳐?
+B | I used to, but I stopped years ago. | 예전엔 쳤는데 몇 년 전에 그만뒀어.
+! I use to play. | I used to play. | 과거 습관은 used to
+@26
+A | Mark and Lisa broke up. | 마크랑 리사 헤어졌대.
+B | Really? I can't believe it. | 진짜? 믿을 수가 없네.
+@27
+A | We're going to the beach this weekend. | 우리 이번 주말에 바다 가.
+B | I wish I could go, but I have to work. | 나도 갈 수 있으면 좋을 텐데 일해야 해.
+! I wish I can go. | I wish I could go. | 현재 바람은 wish + could
+@28
+A | My grandmother is in the hospital. | 할머니가 입원하셨어.
+B | Oh no, I'm sorry to hear that. | 저런, 안타깝다.
+@29
+A | Here's the book you wanted. | 네가 원하던 책이야.
+B | Thanks for remembering! | 기억해 줘서 고마워!
+! Thanks for remember. | Thanks for remembering. | for 뒤에는 동사ing
+@30
+A | Why did you say that? It hurt. | 왜 그런 말을 했어? 상처받았어.
+B | I'm so sorry. I didn't mean to upset you. | 정말 미안해. 속상하게 하려던 건 아니었어.
+! I didn't mean upset you. | I didn't mean to upset you. | mean to + 동사원형
+@31
+A | The concert was sold out. | 콘서트 매진됐대.
+B | Oh no, I should've bought tickets earlier. | 아, 표를 더 일찍 샀어야 했는데.
+! I should bought tickets. | I should've bought tickets. | should have + 과거분사
+@32
+A | Are you coming tomorrow? | 내일 와?
+B | I'm not sure if I can make it. | 갈 수 있을지 잘 모르겠어.
+@33
+A | Where's Tom? | 톰 어디 있어?
+B | I have no idea where he went. | 어디 갔는지 전혀 모르겠어.
+! I have no idea where did he go. | I have no idea where he went. | 문장 속 의문문은 평서문 어순
+@34
+A | Ben hasn't said a word all day. | 벤이 하루 종일 한마디도 안 했어.
+B | It seems like he's upset about something. | 뭔가 때문에 화난 것 같아.
+@35
+A | What do you think of my new haircut? | 새 머리 어때?
+B | I love it! It really suits you. | 너무 좋아! 정말 잘 어울려.
+! How do you think of it? | What do you think of it? | 의견을 물을 땐 What do you think
+@36
+A | Do you want to go out tonight? | 오늘 밤에 나갈래?
+B | I'd rather stay home and relax. | 차라리 집에서 쉴래.
+! I'd rather to stay home. | I'd rather stay home. | I'd rather 뒤에는 동사원형
+@37
+A | The movie starts in ten minutes. | 영화 10분 뒤에 시작해.
+B | You'd better hurry, then. | 그럼 서두르는 게 좋겠다.
+! You'd better to hurry. | You'd better hurry. | had better 뒤에는 동사원형
+@38
+A | Are you going to take the job? | 그 일 맡을 거야?
+B | It depends on the salary. | 연봉에 달려 있어.
+! It depends of the salary. | It depends on the salary. | depend 뒤에는 on
+@39
+A | Is that museum any good? | 그 박물관 괜찮아?
+B | Yes, it's definitely worth visiting. | 응, 꼭 가 볼 가치가 있어.
+! It's worth to visit. | It's worth visiting. | worth 뒤에는 동사ing
+@40
+A | I'm sorry I'm late. | 늦어서 미안해.
+B | There's no need to apologize. | 사과할 필요 없어.
+@41
+A | You don't want to come with us? | 우리랑 같이 가기 싫어?
+B | It's not that I don't want to. It's just that I'm really tired. | 가기 싫은 게 아니라 그냥 너무 피곤해서 그래.
+@42
+A | Why are you calling so early? | 왜 이렇게 일찍 전화했어?
+B | I missed the bus. That's why I'm calling. | 버스를 놓쳤어. 그래서 전화한 거야.
+@43
+A | I only slept three hours last night. | 어젯밤에 세 시간밖에 못 잤어.
+B | No wonder you look tired. | 어쩐지 피곤해 보이더라.
+@44
+A | Have you ever tried Thai food? | 태국 음식 먹어 본 적 있어?
+B | Yes, I love it! | 응, 엄청 좋아해!
+! Did you ever try Thai food? | Have you ever tried Thai food? | 경험은 Have you ever + 과거분사
+@45
+A | Have you ever been to Europe? | 유럽 가 본 적 있어?
+B | No, I've never been there. | 아니, 한 번도 안 가 봤어.
+! I've never gone to Europe. | I've never been to Europe. | 다녀온 경험은 been to
+@46
+A | Sorry I'm late. Did you wait long? | 늦어서 미안. 오래 기다렸어?
+B | I've been waiting for thirty minutes. | 30분째 기다리고 있었어.
+! I'm waiting for thirty minutes. | I've been waiting for thirty minutes. | 계속돼 온 일은 have been ~ing
+@47
+A | Let's have the party outside. | 파티 밖에서 하자.
+B | What if it rains? | 비 오면 어떡해?
+A | Then we'll move inside. | 그럼 안으로 들어가지 뭐.
+@48
+A | I'm not going to the party. | 나 파티 안 가.
+B | How come you're not going? | 어째서 안 가?
+! How come are you late? | How come you're late? | How come 뒤에는 평서문 어순
+@49
+A | I had a bad day yesterday. | 어제 정말 힘든 날이었어.
+B | Why didn't you tell me? | 왜 말 안 했어?
+@50
+A | Let's wait for him a little more. | 조금만 더 기다려 보자.
+B | What's the point of waiting? He's not coming. | 기다려서 뭐 해? 안 올 거야.
+! What's the point to wait? | What's the point of waiting? | point of + 동사ing
+@51
+A | I'm going to the airport tomorrow. | 내일 공항 가.
+B | How long does it take to get there? | 거기까지 가는 데 얼마나 걸려?
+A | About an hour by bus. | 버스로 한 시간쯤.
+@52
+A | Is the station far from here? | 역이 여기서 멀어?
+B | It takes about ten minutes to walk there. | 걸어서 10분쯤 걸려.
+! It takes ten minutes for walking. | It takes ten minutes to walk. | It takes + 시간 + to 동사
+@53
+A | Can you talk now? | 지금 통화 돼?
+B | Sorry, I'm in the middle of a meeting. | 미안, 한창 회의 중이야.
+@54
+A | I'm heading out now. | 나 이제 나갈게.
+B | Don't forget to take your umbrella. | 우산 챙기는 거 잊지 마.
+! Don't forget taking your umbrella. | Don't forget to take your umbrella. | 할 일을 잊지 말라는 건 forget to
+@55
+A | I'm leaving the office now. | 나 지금 퇴근해.
+B | Make sure you turn off the lights. | 불 꼭 끄고 가.
+@56
+A | Did you go to the party last night? | 어젯밤 파티 갔어?
+B | No, I ended up staying home. | 아니, 결국 집에 있게 됐어.
+! I ended up to stay home. | I ended up staying home. | end up 뒤에는 동사ing
+@57
+A | Can you come to my birthday dinner? | 내 생일 저녁에 올 수 있어?
+B | I'm afraid I can't. I have to work late. | 아쉽지만 못 가. 늦게까지 일해야 해.
+@58
+A | Do you want another drink? | 한 잔 더 할래?
+B | No thanks, I need to go home now. | 아니 괜찮아, 이제 집에 가야 해.
+@59
+A | Let's go to the gym. | 헬스장 가자.
+B | I don't want to go today. I'm exhausted. | 오늘은 가기 싫어. 너무 지쳤어.
+@60
+A | I passed the exam! | 나 시험 붙었어!
+B | I'm so glad to hear that! | 그 얘기 들으니 정말 기쁘다!
+@61
+A | Why didn't you answer my texts? | 왜 문자 답 안 했어?
+B | Sorry, my phone's acting up again. | 미안, 폰이 또 말썽이야.
+! My phone is acting out. | My phone is acting up. | 기계가 말썽일 땐 act up
+@62
+A | Where are you? The movie starts soon. | 어디야? 영화 곧 시작해.
+B | Sorry, I'm running late. I'll be there in ten. | 미안, 좀 늦어. 10분 뒤에 도착해.
+@63
+A | Are you ready to go? | 갈 준비 됐어?
+B | Not yet. I can't find my keys. | 아직. 열쇠를 못 찾겠어.
+A | Did you check your jacket? | 재킷 주머니 확인해 봤어?
+@64
+A | The meeting is at three thirty. | 회의 세 시 반이야.
+B | Sorry, I didn't catch that. Three thirty? | 미안, 못 들었어. 세 시 반이라고?
+@65
+A | Is the music too loud? | 음악 너무 커?
+B | A bit. Could you turn it down a little? | 좀. 조금만 줄여 줄 수 있어?
+@66
+A | Did your package arrive? | 택배 왔어?
+B | No, my order still hasn't shown up. | 아니, 주문한 게 아직도 안 왔어.
+A | You should contact the seller. | 판매자한테 연락해 봐.

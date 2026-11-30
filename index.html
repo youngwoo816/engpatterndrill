@@ -301,6 +301,18 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .mpopt b{font-size:24px}.mpopt span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
 .mpopt.right{box-shadow:0 0 0 2px var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
 .mpopt.wrong{box-shadow:0 0 0 2px #D9534F;background:color-mix(in srgb,#D9534F 10%,var(--surface))}
+.talk{display:flex;flex-direction:column;gap:8px}
+.tk{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line);max-width:92%}
+.tk.me{align-self:flex-end;background:var(--accent-soft);box-shadow:none}
+.tk.ask{box-shadow:inset 0 0 0 2px var(--accent)}
+.tkw{font-size:11px;font-weight:800;color:var(--muted);padding-top:3px}
+.tk .en{font-size:15.5px;line-height:1.4}.tkko{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.tkplay{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--sunken)}
+.tkplay svg{width:14px;height:14px}
+.errnote{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#E8743B 10%,transparent);font-size:13px;line-height:1.45}
+.errnote b{font-size:12px;color:#C85A22}.errnote>div{display:flex;flex-direction:column;gap:2px}
+.errnote .bad{color:#C0392B;text-decoration:line-through;text-decoration-thickness:1px}.errnote .good{color:var(--good);font-weight:600}
+.sitchip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--sunken);color:var(--muted);margin-bottom:8px}
 .vtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#E8743B 16%,transparent);color:#C85A22;vertical-align:1px}
 .g-again{background:var(--bad-soft);color:var(--bad)}.g-ok{background:var(--warn-soft);color:var(--warn)}.g-good{background:var(--good-soft);color:var(--good)}
 
@@ -461,6 +473,16 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 .empty{text-align:center;padding:40px 0;color:var(--muted)}
 .cattabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.ctwrap{position:relative}
+.ctwrap.can-r .cattabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent)}
+.ctwrap.can-l .cattabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px);mask-image:linear-gradient(90deg,transparent,#000 64px)}
+.ctwrap.can-l.can-r .cattabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
+.ctarr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:none;place-items:center;z-index:2;color:var(--ink);
+  background:var(--surface);box-shadow:0 2px 8px -2px rgba(20,24,40,.35),0 0 0 1px var(--line)}
+.ctarr.l{left:-6px}.ctarr.r{right:-6px}
+.ctwrap.can-l .ctarr.l,.ctwrap.can-r .ctarr.r{display:grid}
+.ctwrap.can-r .ctarr.r{animation:ctnudge 1.6s ease-in-out 2}
+@keyframes ctnudge{50%{transform:translate(3px,-50%)}}
 .cattabs::-webkit-scrollbar{display:none}
 .cattabs button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;
   background:var(--g-fill);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-edge),0 2px 8px -4px rgba(20,24,40,.15)}
@@ -482,12 +504,16 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 :root[data-theme="dark"] .ring-i{background:var(--accent-soft)}
 .ring-b .mono{font-size:12px;color:var(--muted)}
 /* 카테고리 카드 캐러셀: 가로로 밀어서 넘기는 사진 느낌 카드 */
-.pkrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px calc((100% + 32px) / 2 - 120px) 18px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.pkrail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:8px calc((100% + 32px) / 2 - 120px) 18px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .pkrail::-webkit-scrollbar{display:none}
 .pkc{flex:0 0 240px;height:356px;border-radius:24px;position:relative;overflow:hidden;color:#fff;padding:20px 18px;scroll-snap-align:center;
   background:linear-gradient(165deg,var(--p1) 0%,var(--p2) 100%);box-shadow:0 16px 30px -16px rgba(20,26,46,.55),inset 0 1px 0 rgba(255,255,255,.2);
   will-change:opacity}
-.pkc,.pkc.cat{display:flex;flex-direction:column;gap:10px}   /* 선택 여부와 관계없이 같은 배치 → 넘길 때 글자 위치 고정 */
+.pkc,.pkc.cat{display:flex;flex-direction:column;gap:10px}
+.pkc{transition:box-shadow .25s}
+.pkc:not(.cat){box-shadow:none}
+.pkc.cat{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 5px var(--accent),0 22px 38px -16px rgba(20,26,46,.6)}
+.pkc:not(.cat) .pkgo{background:rgba(14,18,34,.55)}   /* 선택 여부와 관계없이 같은 배치 → 넘길 때 글자 위치 고정 */
 .pkc.lite{color:#16323A}
 .pkc::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 70% 72%,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
 .pkc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.16));pointer-events:none}
@@ -718,7 +744,7 @@ const CATS = [
   { key:"career", file:"data/career.txt", swap:"data/swap-career.txt", forms:"data/forms-career.txt", ko:"면접·커리어", en:"Interviews & Career", pre:"c" },
 ];
 const NEXT_LABEL = { build:"조립으로", swap:"바꿔 말하기로", recall:"회상으로" };
-const STEP_LABEL = { listen:"듣기", shadow:"따라 말하기", build:"조립", swap:"바꿔 말하기", recall:"회상" };
+const STEP_LABEL = { listen:"듣기", shadow:"따라 말하기", build:"조립", swap:"바꿔 말하기", talk:"대화", recall:"회상" };
 const SRS = [1,2,4,7,15,30,60];
 const GRAD_DAYS = 180;   // 졸업한 문장의 확인 간격
 const SLOW_SEC = 8;      // 이보다 오래 걸려 떠올리면 맞아도 '애매' 추천
@@ -851,6 +877,19 @@ async function loadMinPairs(){
   MP = MP.filter(m => m.pairs.length);
   return MP;
 }
+// 미니 대화·자주 하는 실수: @패턴번호 다음 줄부터 "A | EN | KO", "B | EN | KO"(B = 내 차례, 패턴 사용), "! 틀린 문장 | 맞는 문장 | 설명"
+function parseTalk(text, D){
+  let cur = null;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim(); if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("@")) { cur = D.patterns[parseInt(line.slice(1), 10) - 1] || null; if (cur) { cur.talk = []; cur.err = null; } continue; }
+    if (!cur) continue;
+    const f = line.split(" | ").map(x => x.trim());
+    if (line.startsWith("!") && f.length >= 3) { cur.err = { bad: f[0].replace(/^!\s*/, ""), good: f[1], why: f[2] }; continue; }
+    if ((f[0] === "A" || f[0] === "B") && f.length === 3) cur.talk.push({ who: f[0], en: f[1], ko: f[2] });
+  }
+  D.patterns.forEach(p => { if (p.talk && !p.talk.some(t => t.who === "B")) p.talk = null; });
+}
 async function loadData(){
   await Promise.all(CATS.map(async c => {
     const r = await fetch(c.file); if (!r.ok) throw new Error(c.file);
@@ -858,6 +897,7 @@ async function loadData(){
     D.list.forEach(s => BYID[s.id] = s);
     try { const w = await fetch(c.swap); if (w.ok) parseSwap(await w.text(), D); } catch(e){}
     try { const f = await fetch(c.forms); if (f.ok) parseForms(await f.text(), D); } catch(e){}
+    try { const t = await fetch(`data/talk-${c.key}.txt`); if (t.ok) parseTalk(await t.text(), D); } catch(e){}
   }));
 }
 
@@ -1087,8 +1127,16 @@ function showA2HS(){
 }
 
 /* 카테고리 칩 줄: 가로로 밀어서 선택, 선택한 칩이 보이게 자동 스크롤 */
-const catTabs = (attr, cur) => `<div class="cattabs" role="group" aria-label="카테고리">${CATS.map(x => `<button data-${attr}="${x.key}" aria-pressed="${x.key===cur}">${catIcon(x.key, 16, "currentColor", 1.9)}${x.ko}</button>`).join("")}</div>`;
-function centerCatTab(){ document.querySelectorAll('.cattabs button[aria-pressed="true"]').forEach(b => { const w = b.parentElement; w.scrollLeft = b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2; }); }
+const catTabs = (attr, cur) => `<div class="ctwrap"><div class="cattabs" role="group" aria-label="카테고리 (옆으로 밀어서 더 보기)">${CATS.map(x => `<button data-${attr}="${x.key}" aria-pressed="${x.key===cur}">${catIcon(x.key, 16, "currentColor", 1.9)}${x.ko}</button>`).join("")}</div>
+  <button class="ctarr l" data-ctarr="-1" aria-label="이전 카테고리 보기" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button class="ctarr r" data-ctarr="1" aria-label="다음 카테고리 보기" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>`;
+// 탭 줄이 더 넘칠 때 그쪽 가장자리를 흐리게 하고 화살표를 보여 줌
+function ctEdges(w){ const t = w.querySelector(".cattabs"); if (!t) return; const max = t.scrollWidth - t.clientWidth;
+  w.classList.toggle("can-l", t.scrollLeft > 4); w.classList.toggle("can-r", t.scrollLeft < max - 4); }
+function centerCatTab(){
+  document.querySelectorAll('.cattabs button[aria-pressed="true"]').forEach(b => { const w = b.parentElement; w.scrollLeft = b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2; });
+  document.querySelectorAll(".ctwrap").forEach(w => { ctEdges(w); const t = w.querySelector(".cattabs"); if (!t.dataset.b) { t.dataset.b = 1; t.addEventListener("scroll", () => ctEdges(w), { passive:true }); } });
+}
 /* 카테고리 선형 아이콘 · 카드 색 (남색 계열로 카테고리마다 다르게) */
 const CAT_UI = {
   daily:    { ic:'<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.6-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>', g:"linear-gradient(150deg,#3A55B8 0%,#24408E 55%,#1C2B4F 100%)", tint:"#E3EEFB" },
@@ -1135,7 +1183,7 @@ function viewLearn(){
     const nextS = D.list[firstUnlearned(k)];
     const label = allDone ? "처음부터 다시 보기" : L > 0 ? "이어서 학습하기" : "학습 시작";
     const objs = P.o.map(([f, sz, l, b, r]) => { sz = Math.round(sz * .84); l = Math.round(l * .84 + 19); b = Math.round(62 + (b - 62) * .84); return `<span class="pksh" style="left:${l + sz * .12}px;bottom:${b - 6}px;width:${sz * .76}px"></span><img class="pkobj" src="img/3d/${f}.webp" alt="" width="${sz}" height="${sz}" style="left:${l}px;bottom:${b}px;transform:rotate(${r}deg)" loading="lazy" decoding="async">`; }).join("");
-    return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2};${k === front ? '' : 'opacity:.6'}" aria-label="${c.ko}">
+    return `<article class="pkc ${k === front ? 'cat' : ''} ${P.lite ? 'lite' : ''}" data-wk="${k}" style="--p1:${P.p1};--p2:${P.p2};${k === front ? '' : 'opacity:.5;filter:saturate(.25)'}" aria-label="${c.ko}">
       <span class="pkd">${allDone ? '완주 ✓' : `${pct}% · ${L}/${D.list.length}`}</span><b class="pkt">${c.ko}</b>
       <p class="pks">${P.sub}</p>
       <p class="pkp">${allDone ? '모든 문장 학습 완료' : `${tn ? `오늘 ${tn}문장 · ` : '다음 · '}<b class="en">${esc(nextS.pat.p)}</b>`}</p>
@@ -1191,7 +1239,8 @@ function wPaint(){
   rail.querySelectorAll(".pkc").forEach(el => {
     const c = el.offsetLeft + el.offsetWidth / 2, dist = Math.abs(c - mid);
     const f = Math.min(1, dist / (el.offsetWidth + 12));
-    el.style.opacity = (1 - .4 * f).toFixed(3);   // 크기는 그대로 두고 밝기만 바꿔 글자 위치가 흔들리지 않게
+    el.style.opacity = (1 - .5 * f).toFixed(3);   // 크기는 그대로 두고 밝기·채도만 바꿔 글자 위치가 흔들리지 않게
+    el.style.filter = f > .02 ? `saturate(${(1 - .75 * f).toFixed(3)})` : "";
     if (dist < bd) { bd = dist; best = el; }
   });
   if (best && !best.classList.contains("cat")) wMark(best.dataset.wk, false);
@@ -1620,6 +1669,7 @@ function bind(r){
     if (!b) { const row = e.target.closest("[data-exi]"); if (row) row.classList.toggle("show"); return; }
     const d = b.dataset;
     if ("catorder" in d) { openCatOrder(); return; }
+    if (d.ctarr) { const t = b.parentElement.querySelector(".cattabs"); t.scrollBy({ left: +d.ctarr * t.clientWidth * .7, behavior:"smooth" }); return; }
     if ("mpopen" in d) { openMinPairs(); return; }
     if ("themeToggle" in d) { S.settings.theme = isDark() ? "light" : "dark"; save(); applyTheme(); render(); }
     else if (d.front) { wSetFront(d.front); if (b.classList.contains("ring-b")) $(".pkrail")?.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
@@ -1764,6 +1814,7 @@ function stepsFor(s){
   const easy = X && X.easy && X.easy[s.pat.p] >= 2;   // 같은 패턴을 연속 2번 '완벽' → 조립 생략
   if (!quick && !easy && s.en.split(" ").length >= 2) st.push("build");
   if (!quick && s.pat.sw) st.push("swap");
+  if (!quick && s.pat.talk && !(X && X.talkSeen && X.talkSeen.has(s.pat)) && !(S.talkDone || {})[patKey(s)]) st.push("talk");
   st.push("recall");
   return st;
 }
@@ -2217,7 +2268,7 @@ const patChip = p => `<div class="patchip"><span class="p">${esc(p.p)}</span><sp
 function drawStep(){
   const s = curS(), key = X.steps[X.step];
   if (key === "listen"){
-    frame(`${stepTag()}<div class="patchip"><span class="k" style="font-weight:600">${esc(s.pat.k)}</span>${s.pat.tip?`<span class="tip">${esc(s.pat.tip)}</span>`:''}</div><div class="big">${highlight(s)}</div><div class="ko-line">${esc(s.ko)}</div>${audioRow()}
+    frame(`${stepTag()}<div class="patchip"><span class="k" style="font-weight:600">${esc(s.pat.k)}</span>${s.pat.tip?`<span class="tip">${esc(s.pat.tip)}</span>`:''}</div>${s.pat.err ? `<div class="errnote"><b>자주 하는 실수</b><div><span class="bad en">✕ ${esc(s.pat.err.bad)}</span><span class="good en">○ ${esc(s.pat.err.good)}</span></div><span class="muted">${esc(s.pat.err.why)}</span></div>` : ''}<div class="big">${highlight(s)}</div><div class="ko-line">${esc(s.ko)}</div>${audioRow()}
       <div class="row">${s.pat.ex && s.pat.ex.length ? `<button class="btn sm soft" data-exsheet>${ICON.book} 예문 10개</button>` : ''}${s === s.pat.items[0] && !s.pat.items.some(t => S.learned[t.id]) ? `<button class="btn sm soft" data-skipchk>이미 아는 패턴이에요</button>` : ''}</div>`,
       `<button class="btn block" data-adv>다음 · 따라 말하기</button>`);
     if (S.settings.auto && S.tour.drill && !needMuteTip() && !T) speak(s.en);   // 첫 말풍선 안내 중에는 소리 대기
@@ -2249,9 +2300,14 @@ function drawStep(){
       `<button class="btn ghost" data-clear>다시 놓기</button><button class="btn" data-adv>건너뛰기</button>`);
   } else if (key === "swap"){
     drawSwap(s.pat, s.id);
+  } else if (key === "talk"){
+    (X.talkSeen = X.talkSeen || new Set()).add(s.pat); (S.talkDone = S.talkDone || {})[patKey(s)] = 1; save();
+    const T = s.pat.talk, bi = T.findIndex(t => t.who === "B");
+    X.tk = { T, bi, shown:false };
+    drawTalk(); return;
   } else if (key === "recall"){
     const first = s.en.split(" ").map(w => w[0] + w.slice(1).replace(/[A-Za-z]/g,"·")).join(" ");
-    frame(`${stepTag()}<div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
+    frame(`${stepTag()}${sitChip(s)}<div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
       <textarea id="rin" class="input" rows="2" placeholder="영어로 입력하면 자동 채점돼요 (키보드 🎤 받아쓰기로 말해도 돼요)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
       <div class="row"><button class="pill" data-hint>힌트 보기</button></div><div class="hintbox en" id="hint" hidden style="font-size:17px;color:var(--muted)">${esc(first)}</div>`,
       `<button class="btn block" data-reveal>정답 확인</button>`);
@@ -2410,7 +2466,7 @@ function drawReview(){
     return;
   }
   X.qT = performance.now(); X.hintUsed = false;
-  frame(`<div class="steptag">${s.reKind === "skip" ? '빠른 확인<span class="vtag">영어로 입력해 주세요</span>' : s.reKind === "mix" ? '섞어 보기<span class="vtag">앞에서 배운 패턴</span>' : s.reKind === "re" ? '다시 떠올리기<span class="vtag">조금 전에 틀린 문장</span>' : `한국어 → 영어${s.variant ? '<span class="vtag">응용 문장</span>' : ''}`}<span class="en">${esc(s.pat.p)}</span></div><div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
+  frame(`${sitChip(s)}<div class="steptag">${s.reKind === "skip" ? '빠른 확인<span class="vtag">영어로 입력해 주세요</span>' : s.reKind === "mix" ? '섞어 보기<span class="vtag">앞에서 배운 패턴</span>' : s.reKind === "re" ? '다시 떠올리기<span class="vtag">조금 전에 틀린 문장</span>' : `한국어 → 영어${s.variant ? '<span class="vtag">응용 문장</span>' : ''}`}<span class="en">${esc(s.pat.p)}</span></div><div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
     <textarea id="rin" class="input" rows="2" placeholder="영어로 입력하면 자동 채점돼요 (키보드 🎤 받아쓰기로 말해도 돼요)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>`,
     `<button class="btn block" data-reveal>정답 확인</button>`);
 }
@@ -2470,10 +2526,33 @@ function openExSheet(pat){
   el.className = "sheet"; el.id = "sheet";
   el.innerHTML = `<div class="sheet-in" role="dialog" aria-label="예문 10개"><div class="sheet-h"><div class="stack" style="gap:0"><b class="en">${esc(pat.p)}</b><span class="muted" style="font-size:12px">${esc(pat.k)}</span></div><button class="x" data-sheetclose aria-label="닫기">${ICON.x}</button></div>
     <div class="sheet-b">${TTS.ok ? `<div class="audio-row" style="padding:12px 0 4px"><button class="pill on" data-shexall>${ICON.play} 10개 전체 듣기</button><button class="pill" data-shexstop>${ICON.stop} 정지</button></div>` : ''}
-    <div class="exlist">${exRows(pat.ex, "data-shexsay")}</div></div></div>`;
+    <div class="exlist">${exRows(pat.ex, "data-shexsay")}</div>
+    ${pat.talk ? `<div class="sec-title" style="margin-top:14px">대화 예시</div><div class="talk">${pat.talk.map(t => `<div class="tk ${t.who === 'B' ? 'me' : ''}"><span class="tkw">${t.who === 'B' ? '나' : '상대'}</span><div><div class="en">${esc(t.en)}</div><div class="tkko">${esc(t.ko)}</div></div></div>`).join("")}</div>` : ''}
+    ${pat.err ? `<div class="errnote" style="margin-top:12px"><b>자주 하는 실수</b><div><span class="bad en">✕ ${esc(pat.err.bad)}</span><span class="good en">○ ${esc(pat.err.good)}</span></div><span class="muted">${esc(pat.err.why)}</span></div>` : ''}</div></div>`;
   dr().appendChild(el); pushLayer();
 }
 
+// 대화: 상대(A) 말을 듣고 내 차례(B)를 한국어만 보고 영어로 말하기 → 정답과 이어지는 대화 확인
+// 상황 제시: 패턴 설명의 첫 구절(쓰는 상황)만 보여 줌. 문법 설명(. 이나 괄호 뒤)은 빼서 정답 힌트가 되지 않게
+const sitChip = s => { const t = s.pat && s.pat.tip ? s.pat.tip.split(/[.(]/)[0].trim() : ""; return t ? `<div class="sitchip">상황 · ${esc(t)}</div>` : ""; };
+function drawTalk(){
+  const s = curS(), K = X.tk, T = K.T;
+  const line = (t, i) => `<div class="tk ${t.who === 'B' ? 'me' : ''}"><span class="tkw">${t.who === 'B' ? '나' : '상대'}</span><div><div class="en">${esc(t.en)}</div><div class="tkko">${esc(t.ko)}</div></div>${TTS.ok ? `<button class="tkplay" data-tksay="${i}" aria-label="듣기">${ICON.play}</button>` : ''}</div>`;
+  if (!K.shown) {
+    frame(`${stepTag("상황 속에서 써 보기")}<div class="talk">${T.slice(0, K.bi).map(line).join("")}
+      <div class="tk me ask"><span class="tkw">나</span><div><div class="tkko" style="font-size:16px;color:var(--ink)">${esc(T[K.bi].ko)}</div><div class="muted" style="font-size:12px;margin-top:4px">이 말을 영어로 해 보세요 · <span class="en">${esc(s.pat.p)}</span></div></div></div></div>
+      <textarea id="rin" class="input" rows="2" placeholder="영어로 말하거나 입력해 보세요 (키보드 🎤 받아쓰기 가능)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>`,
+      `<button class="btn block" data-tkreveal>정답 확인</button>`);
+    if (S.settings.auto && K.bi > 0) speak(T[K.bi - 1].en);
+    return;
+  }
+  const val = K.val || "";
+  const r = val.trim() ? compare(val, T[K.bi].en) : null, pct = r ? Math.round(r.score * 100) : null;
+  frame(`${stepTag("상황 속에서 써 보기")}<div class="talk">${T.map(line).join("")}</div>
+    ${r ? `<div class="result stack" style="gap:6px"><span class="score ${pct>=100?'g':pct>=70?'m':'b'}">내 차례 일치도 ${pct}%</span><div class="w">${r.html}</div><div class="hintbox">내 답: <span class="en">${esc(val)}</span></div></div>` : ''}`,
+    `<button class="btn block" data-adv>다음 · ${STEP_LABEL[X.steps[X.step + 1]] || '다음'}</button>`);
+  if (S.settings.auto) speak(T[K.bi].en);
+}
 function advance(){
   if (X.step < X.steps.length - 1) { X.step++; X.round = 0; return drawStep(); }
 }
@@ -2531,6 +2610,8 @@ dr().addEventListener("click", e => {
   if ("slow" in d) return speak(s.en, .7);
   if ("playr" in d) return speak(s.en, [0.9,1][X.round]);
   if ("peek" in d) { b.classList.add("peek"); clearTimeout(b._t); b._t = setTimeout(()=>b.classList.remove("peek"), 1500); return; }
+  if ("tkreveal" in d) { X.tk.val = ($("#rin") || {}).value || ""; X.tk.shown = true; return drawTalk(); }
+  if (d.tksay != null) return speak(X.tk.T[+d.tksay].en);
   if ("said" in d) { if (X.round < 1) { X.round++; return drawStep(); } return advance(); }
   if ("adv" in d) { if (X.steps[X.step] === "swap") X.subSeen.add(X.sw.pat); return advance(); }
   if (d.chip != null) { X.build.picked.push(+d.chip); b.classList.add("used"); return drawAnswer(); }
