@@ -275,6 +275,21 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .grade button.sug::before{content:"추천";position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;line-height:1;padding:3px 7px;z-index:1;color:#fff}
 .grade button.warned{animation:gshake .35s}
 @keyframes gshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.lcopts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.lcopt{text-align:left;padding:13px 14px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:15px;line-height:1.4;color:var(--ink)}
+.lcopt:active{transform:scale(.99)}
+.lcopt.right{box-shadow:0 0 0 2px var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.lcopt.wrong{box-shadow:0 0 0 2px #D9534F;background:color-mix(in srgb,#D9534F 10%,var(--surface))}
+.lcopt:disabled{opacity:1;color:var(--ink)}
+.plan-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.plan-row span{color:var(--muted)}
+.plan-row input{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.plan-need{font-size:13.5px;line-height:1.5;padding:10px 12px;border-radius:12px;background:var(--accent-soft);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.plan-need.over{background:color-mix(in srgb,#E8743B 14%,transparent)}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mstats>div{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:var(--sunken)}
+.mstats b{font-size:20px;letter-spacing:-.02em}.mstats span{font-size:12px;line-height:1.35}.mstats small{color:var(--muted);font-size:10.5px}
+.weak{display:flex;flex-direction:column;gap:6px}.weak>div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
 .vtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#E8743B 16%,transparent);color:#C85A22;vertical-align:1px}
 .g-again{background:var(--bad-soft);color:var(--bad)}.g-ok{background:var(--warn-soft);color:var(--warn)}.g-good{background:var(--good-soft);color:var(--good)}
 
@@ -967,6 +982,7 @@ function gradeMsg(id, g){
 }
 function grade(id, g){ // g: 0 다시, 1 애매, 2 완벽
   const cur = S.learned[id];
+  if (g === 0 && BYID[id]) { S.miss = S.miss || {}; const k = patKey(BYID[id]); S.miss[k] = (S.miss[k] || 0) + 1; }
   let box;
   if (!cur) box = g===2 ? 1 : 0;
   else box = g===0 ? 0 : g===1 ? cur.box : Math.min(cur.box+1, SRS.length-1);
@@ -1253,10 +1269,35 @@ function viewProgress(){
     <div class="stack" style="gap:6px;margin-top:4px">${D.sections.map(sec => {
       const its = sec.patterns.flatMap(p=>p.items), k = its.filter(s=>S.learned[s.id]).length, p = Math.round(k/its.length*100);
       return `<div class="stack" style="gap:4px"><div class="row between" style="font-size:13px"><span>${esc(sec.name)}</span><span class="muted mono">${k}/${its.length}</span></div><div class="bar" style="height:6px"><i style="width:${p}%"></i></div></div>`; }).join("")}</div></div>`;
+  // 완주 계획: 최근 14일 속도로 예상 완주일, 목표일을 넣으면 하루 필요 문장 수
+  const left = D.list.length - Lc;
+  const pace14 = Array.from({ length:14 }, (_, i) => ((S.newBy[addDays(today(), -i)] || {})[c.key] || 0)).reduce((a, b) => a + b, 0) / 14;
+  const goalD = (S.goals || {})[c.key] || "";
+  const daysLeft = goalD ? Math.max(1, Math.round((new Date(goalD) - new Date(today())) / 864e5)) : 0;
+  const need = goalD ? Math.ceil(left / daysLeft) : 0;
+  const eta = pace14 > 0 ? addDays(today(), Math.ceil(left / pace14)) : "";
+  h += `<div class="card stack plan"><div class="row between"><b>완주 계획</b><span class="muted mono" style="font-size:12px">남은 ${left}문장</span></div>
+    ${left ? `<div class="plan-row"><span>지금 속도</span><b>${pace14 ? `하루 ${pace14.toFixed(1)}문장 · ${eta.slice(2).replace(/-/g, ".")} 완주 예상` : '최근 2주 학습 기록 없음'}</b></div>
+    <label class="plan-row"><span>목표일</span><input type="date" id="goaldate" data-cat="${c.key}" min="${addDays(today(), 1)}" value="${goalD}"></label>
+    ${goalD ? `<div class="plan-need ${need > S.settings.daily ? 'over' : ''}"><div>목표일까지 <b>하루 ${need}문장</b> 필요 · 지금 하루 목표 ${S.settings.daily}문장</div>
+      ${need !== S.settings.daily ? `<button class="btn sm" data-setdaily="${Math.min(50, need)}">하루 목표를 ${Math.min(50, need)}문장으로</button>` : ''}${need > 50 ? '<div class="muted" style="font-size:12px">하루 최대 50문장이라 목표일을 늦추는 걸 권해요</div>' : ''}</div>` : ''}`
+    : '<div class="muted">이 카테고리를 모두 학습했어요 🎉</div>'}</div>`;
+  // 기억 상태: 최근 30일 복습 결과, 응답 시간, 졸업, 약점 패턴
+  let rs = [0,0,0]; for (let i = 0; i < 30; i++) { const r = (S.rstat || {})[addDays(today(), -i)]; if (r) r.forEach((v, j) => rs[j] += v); }
+  const rTot = rs[0] + rs[1] + rs[2], keep = rTot ? Math.round(rs[2] / rTot * 100) : null;
+  const rtl = (S.rt || []).slice(-50).slice().sort((a, b) => a - b), med = rtl.length ? rtl[Math.floor(rtl.length / 2)] : null;
+  const grads = Object.values(S.learned).filter(r => (r.gr || 0) >= 2).length;
+  const weak = weakPatterns();
+  h += `<div class="card stack"><b>기억 상태</b>
+    <div class="mstats"><div><b>${keep == null ? '-' : keep + '%'}</b><span>기억 유지율<br><small>최근 30일 복습 중 '완벽'</small></span></div>
+      <div><b>${med == null ? '-' : med + '초'}</b><span>떠올리는 시간<br><small>최근 50문제 중간값</small></span></div>
+      <div><b>${grads}</b><span>졸업한 문장<br><small>180일마다 확인</small></span></div></div>
+    ${weak.length ? `<div class="sec-title" style="margin:4px 0 0">자주 틀리는 패턴</div><div class="weak">${weak.map(w => `<div><span class="en">${esc(w.pat.p)}</span><span class="muted" style="font-size:12px">${esc(CATS.find(x => x.key === w.cat).ko)} · ${w.c}회</span></div>`).join("")}</div>
+      <button class="btn soft" data-weak>약점 패턴만 복습하기</button>` : '<div class="muted" style="font-size:13px">복습에서 "다시"를 누른 패턴이 여기에 모여요</div>'}</div>`;
   const log = S.sessions.slice().reverse().slice(0,30);
   h += `<div class="card stack"><b>완료한 Day</b>${log.length ? `<div class="log">${log.map(x => {
     const cc = CATS.find(c=>c.key===x.cat); return `<div><span class="check">${ICON.check}</span><span><b>${x.g ? `Day ${x.day} · 오늘 목표 완료` : `${cc?cc.ko:x.cat} Day ${x.day}`}</b> <span class="muted" style="font-size:12px">· 새 문장 ${x.n}개</span></span><span class="muted mono" style="font-size:12px">${x.date.slice(5).replace("-","/")}</span></div>`; }).join("")}</div>`
-    : `<div class="empty">아직 완료한 Day가 없어요. 학습 탭에서 Day 1을 시작해 보세요.</div>`}</div></div>`;
+    : `<div class="empty">아직 하루 목표를 채운 날이 없어요. 학습 탭에서 카드를 골라 시작해 보세요.</div>`}</div></div>`;
   return h;
 }
 
@@ -1335,7 +1376,7 @@ function viewMore(){
     <div class="set-row"><div><div class="t">하루 복습 상한</div><div class="d">오래된 문장부터</div></div>
       <select id="s-revmax">${[10,20,30,50].map(v=>`<option value="${v}" ${v===st.reviewMax?'selected':''}>${v}문장</option>`).join("")}</select></div>
     <div class="set-row"><div><div class="t">복습 방식</div></div>
-      <div class="seg" role="group">${[["mix","섞어서"],["recall","한→영"],["dict","받아쓰기"]].map(([v,l])=>`<button data-rt="${v}" aria-pressed="${st.reviewType===v}">${l}</button>`).join("")}</div></div></div>
+      <div class="seg" role="group">${[["mix","섞어서"],["recall","한→영"],["dict","받아쓰기"],["listen","듣고 뜻"]].map(([v,l])=>`<button data-rt="${v}" aria-pressed="${st.reviewType===v}">${l}</button>`).join("")}</div></div></div>
   <div class="set-sec">발음 체크</div><div class="card">
     <div class="set-row"><div><div class="t">난이도</div><div class="d">${(PRON_LEVELS[st.pronLevel] || PRON_LEVELS.normal).d}</div></div>
       <div class="seg" role="group">${Object.entries(PRON_LEVELS).map(([k,v]) => `<button data-plv="${k}" aria-pressed="${(st.pronLevel || "normal") === k}">${v.l}</button>`).join("")}</div></div></div>
@@ -1520,6 +1561,8 @@ function bind(r){
     else if (d.front) { wSetFront(d.front); if (b.classList.contains("ring-b")) $(".pkrail")?.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
     else if (d.start) startLearn(d.start, DATA[d.start].list.length <= learnedIn(d.start) ? 0 : firstUnlearned(d.start));
     else if ("review" in d) startReview();
+    else if ("weak" in d) startWeakReview();
+    else if (d.setdaily) { setDaily(d.setdaily); toast(`하루 목표: ${S.settings.daily}문장`); render(); }
     else if (d.say) speak(BYID[d.say].en);
     else if (d.pc) { progCat = d.pc; render(); }
     else if (d.pt) { patCat = d.pt; render(); }
@@ -1627,6 +1670,12 @@ function openDrill(){
   dr().setAttribute("tabindex", "-1"); dr().focus({ preventScroll:true });   // 가려진 홈 버튼에 초점이 남지 않게
 }
 function closeSheet(fromPop){ if (!$("#sheet")) return; stopSpeech(); $("#sheet").remove(); if (!fromPop) popLayer(); }
+document.addEventListener("change", e => {
+  if (e.target.id !== "goaldate") return;
+  S.goals = S.goals || {}; const k = e.target.dataset.cat;
+  if (e.target.value) S.goals[k] = e.target.value; else delete S.goals[k];
+  save(); render();
+});
 window.addEventListener("popstate", () => {
   if (ignorePop > 0) { ignorePop--; return; }
   if ($("#tour")) endTour(false);
@@ -1691,20 +1740,48 @@ function reviewVariant(s){
   const v = pool[Math.floor(Math.random() * pool.length)];
   return Object.assign(Object.create(s), { en:v.en, ko:v.ko, variant:true });
 }
-function startReview(){
-  const due = shuffle(dueList().slice(0, S.settings.reviewMax)).map(reviewVariant); if (!due.length) return;
+function startReview(list, label){
+  const due = list ? shuffle(list.slice()) : shuffle(dueList().slice(0, S.settings.reviewMax)).map(reviewVariant); if (!due.length) return;
   const rt = TTS.ok ? S.settings.reviewType : "recall";
-  const types = due.map((_,i) => rt === "dict" ? "dict" : rt === "recall" ? "recall" : (i % 2 ? "dict" : "recall"));
-  X = { mode:"review", items:due, i:0, types };
+  const MIX = ["recall", "dict", "listen"];
+  const types = due.map((_,i) => rt === "mix" ? (TTS.ok ? MIX[i % 3] : "recall") : rt);
+  X = { mode:"review", items:due, i:0, types, label };
   openDrill(); drawReview();
+}
+// 약점 패턴: '다시'를 많이 받은 패턴 (패턴별 누적)
+const patKey = s => s.cat + ":" + s.pat.idx;
+function weakPatterns(n = 5){
+  return Object.entries(S.miss || {}).sort((a, b) => b[1] - a[1]).slice(0, n)
+    .map(([k, c]) => { const [cat, i] = k.split(":"); const pat = DATA[cat] && DATA[cat].patterns[+i]; return pat ? { cat, pat, c } : null; }).filter(Boolean);
+}
+function startWeakReview(){
+  const items = weakPatterns().flatMap(w => w.pat.items.filter(t => S.learned[t.id]));
+  if (!items.length) return toast("아직 약점 패턴이 없어요");
+  startReview(items.slice(0, 24), "약점 패턴 복습");
 }
 function startSwapOnly(cat, patIdx, from){
   const pat = DATA[cat].patterns[patIdx];
   X = { mode:"swap", cat, pat, from: from || null };
   openDrill(); drawSwap(pat);
 }
-const curS = () => X.mode === "learn" ? DATA[X.cat].list[X.pos] : X.mode === "review" ? X.items[X.i] : X.mode === "wrap" ? X.wrap.items[X.wrap.i] : X.mode === "re" ? X.re.item : null;
+const curS = () => X.mode === "learn" ? DATA[X.cat].list[X.pos] : X.mode === "review" ? X.items[X.i] : X.mode === "wrap" ? X.wrap.items[X.wrap.i] : X.mode === "re" ? X.re.item : X.mode === "skip" ? X.sk.items[X.sk.i] : null;
 // 학습 중 잠깐 확인: 틀린 문장 3문장 뒤 재출제(re), 패턴이 바뀔 때 앞 패턴 2문장 섞어 보기(mix)
+// 아는 패턴 건너뛰기: 같은 패턴 2문장을 한국어 → 영어로 입력해 둘 다 90% 이상·8초 이내면 패턴 전체를 학습한 것으로 처리
+function startSkipCheck(){
+  const pat = DATA[X.cat].list[X.pos].pat;
+  X.sk = { pat, items: shuffle(pat.items.slice()).slice(0, 2).map(t => Object.assign(Object.create(t), { reKind:"skip" })), i:0, ok:0 };
+  X.mode = "skip"; drawReview();
+}
+function finishSkipCheck(){
+  const K = X.sk, list = DATA[X.cat].list; X.mode = "learn"; X.sk = null;
+  if (K.ok >= K.items.length) {
+    K.pat.items.forEach(t => { if (!S.learned[t.id]) S.learned[t.id] = { t: today(), box: 1, due: addDays(today(), SRS[1]), g: 2, skip: 1 }; });
+    save(); toast("확인 완료! 이 패턴은 건너뛰고 복습으로만 가볍게 확인해요", 3000);
+    const nx = list.findIndex(t => t.pat !== K.pat && t.idx > K.pat.items[0].idx && !S.learned[t.id]);
+    return nx < 0 ? closeDrill() : goTo(nx);
+  }
+  toast("조금 더 연습해 봐요. 이 패턴부터 학습할게요"); goTo(X.pos);
+}
 function runReQ(){
   const i = (X.reQ || []).findIndex(q => q.wait <= 0); if (i < 0) return false;
   const q = X.reQ.splice(i, 1)[0];
@@ -2052,10 +2129,12 @@ function headerHTML(){
     const W = X.wrap;
     return topRow("Day 마무리", `${W.i+1} / ${W.items.length}`) + `<div class="bar goal" style="height:5px"><i style="width:${W.i/W.items.length*100}%"></i></div>`;
   }
+  if (X.mode === "skip")
+    return topRow("빠른 확인", `${X.sk.i + 1} / ${X.sk.items.length} · 둘 다 맞히면 건너뛰어요`);
   if (X.mode === "re")
     return topRow(X.re.kind === "mix" ? "섞어 보기" : "다시 떠올리기", "학습 중 잠깐 확인");
   if (X.mode === "review")
-    return topRow("복습", `${X.i+1} / ${X.items.length}`) + `<div class="bar" style="height:5px"><i style="width:${X.i/X.items.length*100}%"></i></div>`;
+    return topRow(X.label || "복습", `${X.i+1} / ${X.items.length}`) + `<div class="bar" style="height:5px"><i style="width:${X.i/X.items.length*100}%"></i></div>`;
   return topRow(esc(X.pat.p), "바꿔 말하기");
 }
 const stepTag = (extra="") => X.mode === "learn" ? `<div class="steptag"><b>${X.step+1}/${X.steps.length}</b>${STEP_LABEL[X.steps[X.step]]}${extra ? `<span>${extra}</span>` : ""}</div>` : "";
@@ -2073,7 +2152,7 @@ function drawStep(){
   const s = curS(), key = X.steps[X.step];
   if (key === "listen"){
     frame(`${stepTag()}<div class="patchip"><span class="k" style="font-weight:600">${esc(s.pat.k)}</span>${s.pat.tip?`<span class="tip">${esc(s.pat.tip)}</span>`:''}</div><div class="big">${highlight(s)}</div><div class="ko-line">${esc(s.ko)}</div>${audioRow()}
-      ${s.pat.ex && s.pat.ex.length ? `<div class="row"><button class="btn sm soft" data-exsheet>${ICON.book} 예문 10개</button></div>` : ''}`,
+      <div class="row">${s.pat.ex && s.pat.ex.length ? `<button class="btn sm soft" data-exsheet>${ICON.book} 예문 10개</button>` : ''}${s === s.pat.items[0] && !s.pat.items.some(t => S.learned[t.id]) ? `<button class="btn sm soft" data-skipchk>이미 아는 패턴이에요</button>` : ''}</div>`,
       `<button class="btn block" data-adv>다음 · 따라 말하기</button>`);
     if (S.settings.auto && S.tour.drill && !needMuteTip() && !T) speak(s.en);   // 첫 말풍선 안내 중에는 소리 대기
   } else if (key === "shadow"){
@@ -2126,6 +2205,28 @@ function swapCompose(sw, sel){
   });
   return { en, ko, plainEn, plainKo };
 }
+// 바꿔 말하기 마무리: 만들지 않은 조합의 한국어만 보고 영어로 직접 만들기 (고르기 → 생성)
+function drawSwapCheck(){
+  const W = X.sw, sw = W.pat.sw;
+  let sel, tries = 0;
+  do { sel = sw.slots.map(sl => Math.floor(Math.random() * sl.opts.length)); } while (W.made.has(sel.join(",")) && ++tries < 30);
+  X.swc = swapCompose(sw, sel); X.qT = performance.now();
+  frame(`${stepTag("직접 만들기")}<div class="hintbox" style="margin-top:-6px">방금 연습한 틀로 이 문장을 영어로 만들어 보세요</div>
+    <div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(X.swc.plainKo)}</div>
+    <textarea id="rin" class="input" rows="2" placeholder="영어로 말하거나 입력해 보세요 (키보드 🎤 받아쓰기 가능)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>`,
+    `<button class="btn block" data-swreveal>정답 확인</button>`);
+}
+function revealSwapCheck(){
+  const val = ($("#rin") || {}).value || "", c = X.swc;
+  let res;
+  if (val.trim()) { const r = compare(val, c.plainEn), pct = Math.round(r.score * 100);
+    res = `<div class="result stack" style="gap:6px"><span class="score ${pct>=100?'g':pct>=70?'m':'b'}">일치도 ${pct}%</span><div class="w">${r.html}</div><div class="hintbox">내 답: <span class="en">${esc(val)}</span></div></div>`; }
+  else res = `<div class="result"><div class="w">${esc(c.plainEn)}</div></div>`;
+  frame(`${stepTag("직접 만들기")}<div class="ko-line">${esc(c.plainKo)}</div>${res}
+    ${TTS.ok ? `<div class="audio-row"><button class="pill" data-swcplay>${ICON.play} 듣기</button>${accPill()}</div>` : ''}`,
+    `<button class="btn block" data-adv>다음 · ${STEP_LABEL.recall}</button>`);
+  if (S.settings.auto) speak(c.plainEn);
+}
 function drawSwap(pat, sid){
   if (!X.sw || X.sw.pat !== pat) X.sw = { pat, sid, sel: pat.sw.slots.map(()=>0), made: new Map() };
   else if (sid && X.sw.sid !== sid) {
@@ -2139,7 +2240,7 @@ function drawSwap(pat, sid){
   W.made.set(W.sel.join(","), c.plainEn);
   const n = W.made.size, need = W.rep ? 2 : SWAP_MIN;
   const ok = n >= need;
-  const footLearn = `<button class="btn ghost" data-adv>건너뛰기</button><button class="btn" data-adv ${ok?'':'disabled'}>${ok ? `다음 · ${STEP_LABEL.recall}` : `${need - n}개 더 만들기`}</button>`;
+  const footLearn = `<button class="btn ghost" data-adv>건너뛰기</button><button class="btn" ${ok ? 'data-swdo' : 'disabled'}>${ok ? '다음 · 직접 만들어 말하기' : `${need - n}개 더 만들기`}</button>`;
   const footOnly = `<button class="btn block" data-close>${X.from==="patterns" ? (ok ? '완료 · 목록으로' : '목록으로 돌아가기') : (ok ? '완료' : '닫기')}</button>`;
   frame(`${stepTag()}<div class="hintbox" style="margin-top:-6px">단어를 바꿔 새 문장을 말해 보세요</div>
     <div class="big" id="swEn">${c.en}</div><div class="ko-line" id="swKo">${c.ko}</div>
@@ -2200,8 +2301,37 @@ function revealRecall(){
       <button class="g-good ${sug===2?'sug':''}" data-g="2">완벽<small>바로 나옴</small></button></div>`);
   if (S.settings.auto) speak(s.en);
 }
+// 듣기 이해: 영어만 듣고 뜻(한국어) 4개 중 고르기. 오답 보기는 같은 카테고리의 다른 패턴에서
+function drawListen(s){
+  const pool = shuffle(DATA[s.cat].list.filter(t => t.pat !== s.pat && t.ko !== s.ko)).slice(0, 3);
+  X.lc = { opts: shuffle([s.ko, ...pool.map(t => t.ko)]), ans: s.ko, picked: null };
+  X.qT = performance.now();
+  frame(`<div class="steptag">듣고 뜻 고르기${s.variant ? '<span class="vtag">응용 문장</span>' : ''}</div>
+    <div class="big" style="font-family:var(--f-ko);font-weight:700">무슨 뜻일까요?</div>
+    <div class="audio-row"><button class="pill on" data-play>${ICON.play} 다시 듣기</button><button class="pill" data-slow>${ICON.slow} 천천히</button>${accPill()}</div>
+    <div class="lcopts">${X.lc.opts.map((o, i) => `<button class="lcopt" data-lc="${i}">${esc(o)}</button>`).join("")}</div>`,
+    `<div class="muted" style="text-align:center;font-size:13px;width:100%">영어 문장은 고른 뒤에 보여 드려요</div>`);
+  speak(s.en);
+}
+function pickListen(i){
+  const s = curS(), L = X.lc; if (!L || L.picked != null) return;
+  L.picked = i;
+  const ok = L.opts[i] === L.ans, sec = Math.round((performance.now() - X.qT) / 100) / 10; X.qT = null;
+  const slow = ok && sec > SLOW_SEC;
+  X.sug = { g: ok ? (slow ? 1 : 2) : 0, p: ok ? 100 : 0, warned:false, why: ok ? (slow ? `맞혔지만 ${sec}초 걸렸어요` : "") : "뜻을 잘못 골랐어요" };
+  frame(`<div class="steptag">듣고 뜻 고르기</div>
+    <div class="lcopts">${L.opts.map((o, j) => `<button class="lcopt ${o === L.ans ? 'right' : j === i ? 'wrong' : ''}" disabled>${esc(o)}</button>`).join("")}</div>
+    <div class="result"><div class="w">${highlight(s)}</div></div>${audioRow()}
+    <div class="hintbox">${ok ? (slow ? X.sug.why + ". " : "정답이에요! ") : "오답이에요. "}<b>${["'다시'를","'애매'를","'완벽'을"][X.sug.g]}</b> 추천해요. <span class="mono muted">· ${sec}초</span></div>`,
+    gradeBtns(X.sug.g));
+  speak(s.en);
+}
+const gradeBtns = sug => `<div class="grade"><button class="g-again ${sug===0?'sug':''}" data-g="0">다시<small>내일 또</small></button>
+      <button class="g-ok ${sug===1?'sug':''}" data-g="1">애매<small>조금 막힘</small></button>
+      <button class="g-good ${sug===2?'sug':''}" data-g="2">완벽<small>바로 나옴</small></button></div>`;
 function drawReview(){
   const s = curS(); recReset();
+  if (X.mode === "review" && X.types && X.types[X.i] === "listen" && TTS.ok && !s.reKind) return drawListen(s);
   if (X.types && X.types[X.i] === "dict"){
     X.qT = null;
     frame(`<div class="steptag">받아쓰기${s.variant ? '<span class="vtag">응용 문장</span>' : ''}</div>
@@ -2214,7 +2344,7 @@ function drawReview(){
     return;
   }
   X.qT = performance.now(); X.hintUsed = false;
-  frame(`<div class="steptag">${s.reKind === "mix" ? '섞어 보기<span class="vtag">앞에서 배운 패턴</span>' : s.reKind === "re" ? '다시 떠올리기<span class="vtag">조금 전에 틀린 문장</span>' : `한국어 → 영어${s.variant ? '<span class="vtag">응용 문장</span>' : ''}`}<span class="en">${esc(s.pat.p)}</span></div><div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
+  frame(`<div class="steptag">${s.reKind === "skip" ? '빠른 확인<span class="vtag">영어로 입력해 주세요</span>' : s.reKind === "mix" ? '섞어 보기<span class="vtag">앞에서 배운 패턴</span>' : s.reKind === "re" ? '다시 떠올리기<span class="vtag">조금 전에 틀린 문장</span>' : `한국어 → 영어${s.variant ? '<span class="vtag">응용 문장</span>' : ''}`}<span class="en">${esc(s.pat.p)}</span></div><div class="big" style="font-family:var(--f-ko);font-weight:700">${esc(s.ko)}</div>
     <textarea id="rin" class="input" rows="2" placeholder="영어로 입력하면 자동 채점돼요 (키보드 🎤 받아쓰기로 말해도 돼요)" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>`,
     `<button class="btn block" data-reveal>정답 확인</button>`);
 }
@@ -2329,9 +2459,26 @@ dr().addEventListener("click", e => {
   if (d.ans != null) { const k = +d.ans; X.build.picked = X.build.picked.filter(x=>x!==k); dr().querySelector(`[data-chip="${k}"]`).classList.remove("used"); return drawAnswer(); }
   if ("clear" in d) { X.build.picked = []; dr().querySelectorAll(".chip.used").forEach(c=>c.classList.remove("used")); return drawAnswer(); }
   if ("hint" in d) { $("#hint").hidden = false; X.hintUsed = true; return; }
-  if ("reveal" in d) return revealRecall();
+  if ("reveal" in d) {
+    if (X.mode === "skip") {
+      const val = ($("#rin") || {}).value || "";
+      if (!val.trim()) return toast("빠른 확인은 영어로 입력해야 채점돼요");
+      const sec = X.qT ? (performance.now() - X.qT) / 1000 : 0, p = Math.round(compare(val, s.en).score * 100);
+      if (p >= 90 && sec <= SLOW_SEC + 4) X.sk.ok++;
+      toast(p >= 90 && sec <= SLOW_SEC + 4 ? `정답 · ${p}%` : `${p}% · ${Math.round(sec)}초 — 아직 연습이 필요해요`);
+      X.sk.i++;
+      if (X.sk.i >= X.sk.items.length || X.sk.ok < X.sk.i) return finishSkipCheck();
+      return drawReview();
+    }
+    return revealRecall();
+  }
+  if (d.lc != null) return pickListen(+d.lc);
+  if ("swdo" in d) return drawSwapCheck();
+  if ("swreveal" in d) return revealSwapCheck();
+  if ("skipchk" in d) return startSkipCheck();
   if (d.sl != null) { X.sw.sel[+d.sl] = +d.op; drawSwap(X.sw.pat); return speak(swapCompose(X.sw.pat.sw, X.sw.sel).plainEn); }
   if ("swplay" in d) return speak(swapCompose(X.sw.pat.sw, X.sw.sel).plainEn);
+  if ("swcplay" in d) return X.swc && speak(X.swc.plainEn);
   if ("swslow" in d) return speak(swapCompose(X.sw.pat.sw, X.sw.sel).plainEn, .7);
   if (d.g != null) {
     const g = +d.g;
@@ -2374,7 +2521,9 @@ dr().addEventListener("click", e => {
       // 복습에서 틀린 문장은 4문제 뒤 한 번 더 (재출제는 복습 일정에 다시 반영하지 않음)
       if (s.reKind) toast(g ? "좋아요! 기억이 단단해졌어요" : "내일 다시 나와요");
       else {
-        grade(s.id, g); logActivity(1); save(); toast(gradeMsg(s.id, g));
+        grade(s.id, g); logActivity(1);
+        S.rstat = S.rstat || {}; const rs = S.rstat[today()] = S.rstat[today()] || [0,0,0]; rs[g]++;
+        save(); toast(gradeMsg(s.id, g));
         if (g === 0) {
           const at = Math.min(X.items.length, X.i + 4);
           X.items.splice(at, 0, Object.assign(Object.create(s), { reKind:"re" }));
