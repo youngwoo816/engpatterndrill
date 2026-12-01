@@ -7,6 +7,8 @@
  * [자동 백업]  앱이 학습 기록 전체를 저장(/sync)하고, 복구 코드로 다른 기기에서 불러옴(/restore)
  * [관리자]     /admin?key=관리자키 → "선생님께 진도 보내기"에 동의한 학습자 목록 (admin.html이 사용)
  * [발음 평가]  /speech-token → Azure 음성 임시 토큰(10분) 발급. 백업이 등록된 학습자에게만 (무료 한도 보호)
+ * [계정]       /account/claim(닉네임+PIN 등록) · /account/login(닉네임+PIN으로 기록 불러오기) · /account/check(닉네임 사용 가능 여부)
+ *              PIN은 KV의 비밀값(pepper)과 HMAC으로 저장. 5번 틀리면 15분 잠금
  *
  * 필요한 설정
  *   - KV 바인딩 이름: SUBS
@@ -33,7 +35,7 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     try {
       if (!env.SUBS) return json({ error: "KV 바인딩(SUBS)이 없어요. 워커 설정 → 바인딩에서 변수 이름 SUBS로 KV를 연결하세요" }, 500);
-      if (req.method === "GET" && path === "/") return json({ ok: true, service: "rep-english", version: 3, speech: !!(env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) });
+      if (req.method === "GET" && path === "/") return json({ ok: true, service: "rep-english", version: 4, account: true, speech: !!(env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) });
       if (req.method === "GET" && path === "/vapid") return json({ publicKey: (await vapid(env)).pub });
       if (req.method === "GET" && path === "/admin") return json(await admin(env, url.searchParams));
       if (req.method !== "POST") return json({ error: "not found" }, 404);
@@ -51,6 +53,7 @@ export default {
         await env.SUBS.put(key, JSON.stringify({
           token: b.token, name: String(b.name || "").slice(0, 40), share: !!b.share,
           updatedAt: new Date().toISOString(), summary: b.summary || null, backup: b.backup || (old && old.backup) || null,
+          ...(old && old.nickKey ? { nickKey: old.nickKey } : {}),
         }));
         return json({ ok: true });
       }
@@ -68,6 +71,45 @@ export default {
         const rec = await env.SUBS.get("u:" + m[1], "json");
         if (!rec || rec.token !== m[2] || !rec.backup) return json({ error: "not found" }, 404);
         return json({ ok: true, backup: rec.backup, updatedAt: rec.updatedAt });
+      }
+
+      // ---------- 계정 (닉네임 + PIN) ----------
+      if (path === "/account/check") {
+        const nk = nickKey(b.nick); if (!nk) return json({ error: "bad nick" }, 400);
+        const acc = await env.SUBS.get(nk, "json");
+        return json({ ok: true, available: !acc || acc.id === b.id });
+      }
+      if (path === "/account/claim") {
+        const nk = nickKey(b.nick); if (!nk) return json({ error: "bad nick" }, 400);
+        if (!validPin(b.pin)) return json({ error: "bad pin" }, 400);
+        if (!validId(b.id) || !validToken(b.token)) return json({ error: "bad id" }, 400);
+        const rec = await env.SUBS.get("u:" + b.id, "json");
+        if (!rec || rec.token !== b.token) return json({ error: "sync first" }, 409);
+        const acc = await env.SUBS.get(nk, "json");
+        if (acc && acc.id !== b.id) return json({ error: "taken" }, 409);
+        const salt = b64u(crypto.getRandomValues(new Uint8Array(12)));
+        await env.SUBS.put(nk, JSON.stringify({ id: b.id, nick: String(b.nick).trim().slice(0, 20), salt, hash: await pinHash(env, salt, b.pin), fails: 0, lockUntil: 0, createdAt: (acc && acc.createdAt) || new Date().toISOString() }));
+        // 예전 닉네임이 있었다면 정리
+        if (rec.nickKey && rec.nickKey !== nk) { const prev = await env.SUBS.get(rec.nickKey, "json"); if (prev && prev.id === b.id) await env.SUBS.delete(rec.nickKey); }
+        if (rec.nickKey !== nk) { rec.nickKey = nk; await env.SUBS.put("u:" + b.id, JSON.stringify(rec)); }
+        return json({ ok: true });
+      }
+      if (path === "/account/login") {
+        const nk = nickKey(b.nick); if (!nk || !validPin(b.pin)) return json({ error: "bad input" }, 400);
+        const acc = await env.SUBS.get(nk, "json");
+        if (!acc) return json({ error: "no account" }, 404);
+        const now = Date.now();
+        if (acc.lockUntil > now) return json({ error: "locked", retryAfter: Math.ceil((acc.lockUntil - now) / 60000) }, 429);
+        if (!safeEq(await pinHash(env, acc.salt, b.pin), acc.hash)) {
+          acc.fails = (acc.fails || 0) + 1;
+          if (acc.fails >= 5) { acc.fails = 0; acc.lockUntil = now + 15 * 60000; }
+          await env.SUBS.put(nk, JSON.stringify(acc));
+          return json({ error: "wrong pin", left: acc.lockUntil > now ? 0 : 5 - acc.fails }, 401);
+        }
+        if (acc.fails) { acc.fails = 0; await env.SUBS.put(nk, JSON.stringify(acc)); }
+        const rec = await env.SUBS.get("u:" + acc.id, "json");
+        if (!rec || !rec.backup) return json({ error: "no backup" }, 404);
+        return json({ ok: true, id: acc.id, token: rec.token, nick: acc.nick, backup: rec.backup, updatedAt: rec.updatedAt });
       }
 
       // ---------- 학습 알림 ----------
@@ -292,6 +334,20 @@ function b64u(buf) {
 function unb64u(s) { const b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
 async function sha(t) { return b64u(await crypto.subtle.digest("SHA-256", utf8(t))).slice(0, 32); }
 function safeEq(a, b) { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; }
+// 닉네임: 2~20자 (한글·영문·숫자·공백·_-), 대소문자·공백 차이는 같은 닉네임으로 취급
+function nickKey(n) {
+  const t = String(n || "").normalize("NFC").trim().replace(/\s+/g, " ");
+  if (t.length < 2 || t.length > 20 || !/^[\p{L}\p{N} _-]+$/u.test(t)) return "";
+  return "a:" + encodeURIComponent(t.toLowerCase());
+}
+function validPin(p) { return typeof p === "string" && /^\d{4,8}$/.test(p); }
+// PIN 저장: KV에 한 번 만든 비밀값(pepper)과 HMAC-SHA256 → KV 내용이 새어도 PIN을 바로 알 수 없게
+async function pinHash(env, salt, pin) {
+  let pep = await env.SUBS.get("pepper");
+  if (!pep) { pep = b64u(crypto.getRandomValues(new Uint8Array(32))); await env.SUBS.put("pepper", pep); }
+  const key = await crypto.subtle.importKey("raw", utf8(pep), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", key, utf8(salt + ":" + pin)));
+}
 function validId(id) { return typeof id === "string" && /^[a-zA-Z0-9-]{8,64}$/.test(id); }
 function validToken(t) { return typeof t === "string" && /^[a-zA-Z0-9_-]{16,64}$/.test(t); }
 function validTz(tz) { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return typeof tz === "string" && tz.length < 64; } catch (e) { return false; } }

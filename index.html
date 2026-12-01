@@ -337,6 +337,15 @@ textarea{width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border
 .gchip.g0{background:color-mix(in srgb,#D9534F 14%,transparent);color:#C0392B}.gchip.g1{background:color-mix(in srgb,#E8A33D 18%,transparent);color:#B5711A}.gchip.g2{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .mplist{display:flex;flex-direction:column;gap:8px}.mplist>div{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;font-size:13px}
 details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}
+.ng-tab{margin:4px 0 6px}.ng-tab button{flex:1;padding:9px 0;font-weight:700;font-size:13.5px}
+.ng-in input+input{margin-top:-4px}
+.ng-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:2px}
+.ng-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sunken)}
+.notice.protect{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+.acct .ink{color:var(--ink)}
+#inappbar{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:400;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;
+  background:#1B2440;color:#fff;font-size:13px;line-height:1.45;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+#inappbar b{font-size:14px}#inappbar .btn.ghost{color:#fff;background:rgba(255,255,255,.12);box-shadow:none}
 .vtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#E8743B 16%,transparent);color:#C85A22;vertical-align:1px}
 .g-again{background:var(--bad-soft);color:var(--bad)}.g-ok{background:var(--warn-soft);color:var(--warn)}.g-good{background:var(--good-soft);color:var(--good)}
 
@@ -829,8 +838,31 @@ function normalize(o){
   s.newBy = s.newBy || {}; s.activity = s.activity || {}; s.sessions = s.sessions || []; s.learned = s.learned || {};
   return s;
 }
-function load(){ try { const raw = localStorage.getItem(LS_KEY); if (raw) return normalize(JSON.parse(raw)); } catch(e){} return normalize({}); }
-function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} if (typeof queueSync === "function") queueSync(); }
+// 기록 읽기: 실패해도 원본은 따로 보관(덮어쓰지 않음) → 기기 안 백업 사본으로 복구 시도
+// 기기 안 백업 사본 키는 LS_KEY + "-bak" (load()가 먼저 실행되므로 함수 안에서 바로 계산)
+function load(){
+  let raw = null;
+  try { raw = localStorage.getItem(LS_KEY); } catch(e){}
+  if (raw) {
+    try { return normalize(JSON.parse(raw)); }
+    catch(e){ try { localStorage.setItem(LS_KEY + "-broken-" + Date.now(), raw); } catch(_){} }
+  }
+  try { const o = JSON.parse(localStorage.getItem(LS_KEY + "-bak") || "null"); if (o && o.s) { const r = normalize(o.s); r._restoredLocal = o.t || "1"; return r; } } catch(e){}
+  return normalize({});
+}
+// 저장: 10분마다 기기 안 백업 사본도 갱신. 단, 빈 기록이 많이 쌓인 사본을 덮어쓰지 않게
+var bakAt = 0, bakN = null;
+function save(){
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(S));
+    if (Date.now() - bakAt > 10 * 60000) {
+      const n = Object.keys(S.learned).length;
+      if (bakN == null) { try { const o = JSON.parse(localStorage.getItem(LS_KEY + "-bak") || "null"); bakN = o && o.n || 0; } catch(e){ bakN = 0; } }
+      if (n >= bakN * .5 || n >= 20) { localStorage.setItem(LS_KEY + "-bak", JSON.stringify({ t: new Date().toISOString(), n, s: S })); bakN = n; bakAt = Date.now(); }
+    }
+  } catch(e){}
+  if (typeof queueSync === "function") queueSync();
+}
 
 /* ---------- theme ---------- */
 let ownTheme = false;
@@ -1123,12 +1155,16 @@ function noticesHTML(){
   const learned = Object.keys(S.learned).length;
   let h = "";
   if (!isStandalone() && learned >= 1 && !snoozed("a2hs")) {
-    h += `<div class="notice"><b>홈 화면에 추가하세요</b><p>앱처럼 열리고 기록이 더 안전해요.${isIOS() && syncAvailable() ? ' iPhone은 홈 화면 앱에 기록이 따로 저장되니, 추가 후 <b>복구 코드</b>로 불러오세요.' : ''}</p>
+    h += `<div class="notice"><b>홈 화면에 추가하세요</b><p>앱처럼 열리고 기록이 더 안전해요.${isIOS() && syncAvailable() ? ' iPhone은 홈 화면 앱에 기록이 따로 저장되니, 추가 후 <b>닉네임과 PIN</b>으로 불러오세요.' : ''}</p>
       <div class="row">${installEvt ? `<button class="btn sm" data-install>앱 설치</button>` : `<button class="btn sm" data-a2hs>추가하는 방법</button>`}<button class="btn sm ghost" data-snooze="a2hs">나중에</button></div></div>`;
   }
-  if (syncAvailable() && learned === 0 && isStandalone() && !snoozed("migrate")) {
-    h += `<div class="notice"><b>다른 곳에서 하던 기록이 있나요?</b><p>Safari나 다른 기기의 설정 → 복구 코드를 복사해 오면 이어서 할 수 있어요.</p>
-      <div class="row"><button class="btn sm" data-gorestore>복구 코드로 불러오기</button><button class="btn sm ghost" data-snooze="migrate">처음이에요</button></div></div>`;
+  if (syncAvailable() && learned === 0 && !S.profile.nick && !snoozed("migrate")) {
+    h += `<div class="notice"><b>다른 곳에서 하던 기록이 있나요?</b><p>예전에 정한 닉네임과 PIN으로 바로 불러올 수 있어요.</p>
+      <div class="row"><button class="btn sm" data-acct="login">기록 불러오기</button><button class="btn sm ghost" data-snooze="migrate">처음이에요</button></div></div>`;
+  }
+  if (syncAvailable() && learned >= 1 && !S.profile.nick && !snoozed("acct")) {
+    h += `<div class="notice protect"><b>🔒 기록 보호하기</b><p>닉네임과 PIN을 정해 두면 브라우저가 바뀌거나 앱을 다시 설치해도 <b>기록을 그대로 이어서</b> 할 수 있어요.</p>
+      <div class="row"><button class="btn sm" data-acct="new">지금 정하기</button><button class="btn sm ghost" data-snooze="acct">나중에</button></div></div>`;
   }
   const lb = S.lastBackup;
   const autoOk = syncAvailable() && S.sync.last && (Date.now() - new Date(S.sync.last).getTime()) < 3 * 864e5;
@@ -1637,6 +1673,11 @@ function viewMore(){
       <div class="seg" role="group">${[["system","기기 설정"],["light","라이트"],["dark","다크"]].map(([v,l])=>`<button data-th="${v}" aria-pressed="${st.theme===v}">${l}</button>`).join("")}</div></div></div>
   ${syncSettingsHTML() ? `<div class="set-sec">기록 공유</div>` + syncSettingsHTML() : ""}
   <div class="set-sec">백업</div>
+  ${syncAvailable() ? `<div class="card stack acct"><b>계정</b>${S.profile.nick
+      ? `<span class="muted" style="font-size:13px">닉네임 <b class="ink">${esc(S.profile.nick)}</b> · 다른 기기나 브라우저에서는 <b>닉네임과 PIN</b>으로 불러와요.</span>
+        <div class="row" style="flex-wrap:wrap"><button class="btn sm ghost" data-acct="new">PIN 바꾸기</button><button class="btn sm ghost" data-acct="login">다른 계정 기록 불러오기</button></div>`
+      : `<span class="muted" style="font-size:13px">닉네임과 PIN을 정해 두면 복구 코드 없이 어디서든 기록을 이어서 할 수 있어요.</span>
+        <div class="row" style="flex-wrap:wrap"><button class="btn sm" data-acct="new">닉네임·PIN 정하기</button><button class="btn sm ghost" data-acct="login">예전 기록 불러오기</button></div>`}</div>` : ''}
   ${syncAvailable() ? `<div class="card stack" id="autobackup"><b>자동 백업 · 기기 옮기기</b>
     <span class="muted" style="font-size:13px">학습 기록이 서버에 자동 저장돼요.${S.sync.last ? ` 마지막 저장: ${new Date(S.sync.last).toLocaleString("ko-KR", { month:"numeric", day:"numeric", hour:"numeric", minute:"2-digit" })}` : ' 아직 저장 전이에요.'}<br>다른 기기(또는 iPhone 홈 화면 앱)에서는 아래 <b>복구 코드</b>로 불러와요. 코드는 비밀번호처럼 보관하세요.</span>
     <div class="rcode mono" id="rcode">${esc(recoveryCode())}</div>
@@ -1848,6 +1889,7 @@ function bind(r){
     else if ("syncoff" in d) { S.sync.on = false; save(); toast("학습 기록을 보내지 않아요. 설정에서 바꿀 수 있어요"); render(); }
     else if (d.syncset) { S.sync.on = d.syncset === "on"; save(); if (S.sync.on && S.profile.name) sendSync(false); render(); }
     else if ("install" in d) { const ev = installEvt; installEvt = null; if (ev) { ev.prompt(); ev.userChoice.finally(() => render()); } }
+    else if (d.acct) { showNameGate(null, { mode: d.acct, closable: true }); }
     else if ("gorestore" in d) { location.hash = "#more"; setTimeout(() => { const el = $("#autobackup"); if (el) { el.scrollIntoView({ block:"center" }); $("#rcode-in").focus(); } }, 80); }
     else if (d.snooze) { S.snooze[d.snooze] = addDays(today(), d.snooze === "backup" ? 3 : 14); save(); render(); }
     else if (d.md) { S.settings.mode = d.md; save(); render(); toast(d.md === "quick" ? "빠른 모드: 조립·바꿔 말하기를 건너뛰어요" : "기본 모드: 5단계 전부 진행해요"); }
@@ -2947,6 +2989,36 @@ function logErr(m){
 }
 window.addEventListener("error", e => logErr((e.message || "error") + (e.lineno ? ` @${e.lineno}` : "")));
 window.addEventListener("unhandledrejection", e => logErr("promise: " + (e.reason && e.reason.message || e.reason)));
+// ---- 계정: 닉네임 + PIN (복구 코드 없이 어디서든 이어서) ----
+async function postJSON(path, body){
+  const r = await fetch(SERVER + path, { method:"POST", body: new Blob([JSON.stringify(body)], { type:"text/plain;charset=utf-8" }) });
+  return { r, j: await r.json().catch(() => ({})) };
+}
+const nickOk = n => { const t = String(n || "").trim().replace(/\s+/g, " "); return t.length >= 2 && t.length <= 20 && /^[\p{L}\p{N} _-]+$/u.test(t) ? t : ""; };
+const pinOk = p => /^\d{4,8}$/.test(String(p || ""));
+async function accountClaim(nick, pin){
+  S.profile.name = S.profile.name || nick; S.sync.asked = true; learnerId(); learnerToken(); save();
+  if (!(await sendSync(false))) throw new Error("서버에 저장하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요");
+  const { r, j } = await postJSON("/account/claim", { nick, pin, id: learnerId(), token: learnerToken() });
+  if (r.status === 409 && j.error === "taken") throw new Error("이미 쓰는 닉네임이에요. 본인이면 '예전 기록이 있어요'에서 불러오고, 아니면 다른 닉네임을 정해 주세요");
+  if (r.status === 404 || r.status === 501) throw new Error("서버를 업데이트해야 계정을 만들 수 있어요. 잠시 후 다시 시도해 주세요");
+  if (!r.ok) throw new Error("계정을 만들지 못했어요. 잠시 후 다시 시도해 주세요");
+  S.profile.nick = nick; save(); return true;
+}
+async function accountLogin(nick, pin){
+  const { r, j } = await postJSON("/account/login", { nick, pin });
+  if (r.status === 404) throw new Error(j.error === "no backup" ? "계정은 있지만 저장된 기록이 없어요" : "그 닉네임으로 만든 계정이 없어요. 닉네임을 다시 확인해 주세요");
+  if (r.status === 401) throw new Error(`PIN이 맞지 않아요${j.left ? ` (남은 시도 ${j.left}번)` : ''}`);
+  if (r.status === 429) throw new Error(`여러 번 틀려서 ${j.retryAfter || 15}분 동안 잠겼어요. 잠시 후 다시 시도해 주세요`);
+  if (!r.ok || !j.backup) throw new Error("기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요");
+  const keepRemind = S.settings.remind;
+  S = normalize(j.backup); applyCatOrder();
+  S.profile.id = j.id; S.profile.token = j.token; S.profile.nick = j.nick; S.sync.on = true; S.sync.asked = true;
+  if (keepRemind && keepRemind.on) S.settings.remind = keepRemind;
+  save(); applyTheme();
+  if (typeof RM === "function" && RM().on && pushState() === "ok") remindSave();
+  return j;
+}
 async function restoreFromCode(code){
   const r = await fetch(SERVER + "/restore", { method:"POST", body: new Blob([JSON.stringify({ code })], { type:"text/plain;charset=utf-8" }) });
   const j = await r.json().catch(() => ({}));
@@ -2955,28 +3027,43 @@ async function restoreFromCode(code){
 }
 /* 첫 실행 이름 입력 화면: 빈 바탕에 글과 입력칸만. 끝나면 본 화면으로 전환 */
 const needNameGate = () => syncAvailable() && !S.profile.name && S.sync.on !== false && !S.sync.asked;
-function showNameGate(next){
+function showNameGate(next, opts = {}){
   $("#namegate")?.remove();
-  const fresh = !Object.keys(S.learned).length && isStandalone();
+  let mode = opts.mode || "new";
+  const closable = !!opts.closable;
   const el = document.createElement("div"); el.className = "namegate"; el.id = "namegate";
-  el.innerHTML = `<form class="ng-in" autocomplete="on">
-    <div class="brand">Rep<b>.</b>English</div>
-    <h1>선생님께 진도 보내기</h1>
-    <p>이름을 적으면 학습 진도가 선생님께 전달돼요.<br>닉네임도 괜찮아요. 이메일·전화번호는 받지 않아요.</p>
-    <input id="ng-name" maxlength="40" placeholder="이름 또는 닉네임" autocomplete="name" enterkeyhint="done" aria-label="이름 또는 닉네임">
-    <button class="btn block" type="submit">시작하기</button>
-    <button class="ng-skip" type="button" data-ngskip>보내지 않고 시작</button>
-    ${fresh ? `<button class="ng-skip" type="button" data-ngrestore>예전에 쓰던 기록이 있어요 (복구 코드)</button>` : ''}
-  </form>`;
+  const draw = () => {
+    const isNew = mode === "new", hasRec = Object.keys(S.learned).length > 0;
+    el.innerHTML = `<form class="ng-in" autocomplete="on">
+      ${closable ? `<button class="ng-x" type="button" data-ngclose aria-label="닫기">${ICON.x}</button>` : ''}
+      <div class="brand">Rep<b>.</b>English</div>
+      <div class="seg ng-tab" role="tablist"><button type="button" data-ngmode="new" aria-pressed="${isNew}">${hasRec ? '기록 보호하기' : '처음이에요'}</button><button type="button" data-ngmode="login" aria-pressed="${!isNew}">예전 기록이 있어요</button></div>
+      <h1>${isNew ? '닉네임과 PIN을 정해 주세요' : '예전 기록 불러오기'}</h1>
+      <p>${isNew ? '닉네임과 PIN만 있으면 <b>다른 기기·브라우저</b>에서도, 앱을 다시 설치해도 기록을 이어서 할 수 있어요. 닉네임은 선생님께 진도와 함께 보여요.' : '예전에 정한 <b>닉네임과 PIN</b>을 입력하면 저장된 기록을 불러와요.' + (hasRec ? '<br><b>이 기기의 지금 기록은 불러온 기록으로 바뀌어요.</b>' : '')}</p>
+      <input id="ng-name" maxlength="20" placeholder="닉네임 (2~20자)" autocomplete="username" autocapitalize="off" value="${esc(S.profile.nick || S.profile.name || '')}" aria-label="닉네임">
+      <input id="ng-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN (숫자 4~8자리)" autocomplete="${isNew ? 'new-password' : 'current-password'}" enterkeyhint="done" aria-label="PIN">
+      <button class="btn block" type="submit">${isNew ? (hasRec ? '저장하기' : '시작하기') : '불러오기'}</button>
+      ${isNew ? (closable ? '' : `<button class="ng-skip" type="button" data-ngskip>계정 없이 이 기기에서만 시작</button>`) : `<button class="ng-skip" type="button" data-ngrestore>복구 코드로 불러오기</button>`}
+      <div class="ng-note">PIN은 서버에 암호화해서 저장해요. 5번 틀리면 15분 동안 잠겨요.</div>
+    </form>`;
+  };
+  draw();
   const close = () => { S.sync.asked = true; save(); el.classList.add("out"); setTimeout(() => { el.remove(); render(); next && next(); }, 260); };
-  el.querySelector("form").addEventListener("submit", e => {
+  el.addEventListener("submit", async e => {
     e.preventDefault();
-    const v = $("#ng-name").value.trim();
-    if (!v) { toast("이름을 입력하거나, 아래 '보내지 않고 시작'을 눌러 주세요"); $("#ng-name").focus(); return; }
-    S.profile.name = v.slice(0, 40); S.sync.on = true; learnerId(); save(); sendSync(false);
-    $("#ng-name").blur(); close();
+    const nick = nickOk($("#ng-name").value), pin = $("#ng-pin").value.trim(), btn = el.querySelector('[type="submit"]');
+    if (!nick) { toast("닉네임은 2~20자(한글·영문·숫자)로 정해 주세요"); return $("#ng-name").focus(); }
+    if (!pinOk(pin)) { toast("PIN은 숫자 4~8자리로 입력해 주세요"); return $("#ng-pin").focus(); }
+    btn.disabled = true; btn.textContent = mode === "new" ? "저장 중…" : "불러오는 중…";
+    try {
+      if (mode === "new") { if (!closable) S.sync.on = true; await accountClaim(nick, pin); toast(`계정을 만들었어요. 닉네임 "${nick}"과 PIN을 기억해 두세요`, 3500); }
+      else { const j = await accountLogin(nick, pin); toast(`불러왔어요 · ${Object.keys(S.learned).length}문장 (${new Date(j.updatedAt).toLocaleString("ko-KR", { month:"numeric", day:"numeric", hour:"numeric", minute:"2-digit" })} 기록)`, 3500); }
+      $("#ng-pin").blur(); close();
+    } catch(err) { toast(err.message || "실패했어요", 4500); btn.disabled = false; btn.textContent = mode === "new" ? "다시 시도" : "불러오기"; }
   });
   el.addEventListener("click", e => {
+    const m = e.target.closest("[data-ngmode]"); if (m) { mode = m.dataset.ngmode; draw(); setTimeout(() => $("#ng-name")?.focus(), 50); return; }
+    if (e.target.closest("[data-ngclose]")) { el.remove(); return; }
     if (e.target.closest("[data-ngskip]")) { S.sync.on = false; close(); }
     else if (e.target.closest("[data-ngrestore]")) { S.sync.asked = true; save(); el.remove(); location.hash = "#more"; setTimeout(() => { const a = $("#autobackup"); if (a) { a.scrollIntoView({ block:"center" }); $("#rcode-in").focus(); } }, 120); }
   });
@@ -3125,8 +3212,33 @@ function hideSplash(){
   const wait = Math.max(0, 1100 - (Date.now() - SPLASH_T0));   // 너무 빨리 사라지지 않게 최소 1.1초
   return new Promise(res => setTimeout(() => { sp.classList.add("out"); setTimeout(() => { sp.remove(); res(); }, 460); }, wait));
 }
+// 앱 속 브라우저(카카오톡·인스타그램 등)는 저장소가 따로라 기록이 이어지지 않음 → 기본 브라우저로 열도록 안내
+const INAPP = /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|everytimeApp|KAKAOSTORY|BAND\/|; wv\)/i.test(navigator.userAgent);
+function showInAppBar(){
+  if (!INAPP || sessionStorage.getItem("inappHide")) return;
+  const kakao = /KAKAOTALK/i.test(navigator.userAgent), android = /Android/i.test(navigator.userAgent);
+  const bar = document.createElement("div"); bar.id = "inappbar";
+  bar.innerHTML = `<b>앱 안 브라우저에서 열었어요</b><span>여기서 한 학습은 Safari·Chrome과 따로 저장되고 지워질 수 있어요. 기본 브라우저로 열어 주세요.</span>
+    <div class="row">${kakao || android ? `<button class="btn sm" data-ext>기본 브라우저로 열기</button>` : ''}<button class="btn sm ghost" data-extcopy>주소 복사</button><button class="btn sm ghost" data-exthide>닫기</button></div>`;
+  bar.addEventListener("click", e => {
+    if (e.target.closest("[data-ext]")) {
+      const u = location.href;
+      location.href = kakao ? "kakaotalk://web/openExternal?url=" + encodeURIComponent(u)
+        : "intent://" + u.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+    } else if (e.target.closest("[data-extcopy]")) {
+      try { navigator.clipboard.writeText(location.href).then(() => toast("주소를 복사했어요. Safari나 Chrome에 붙여 넣어 열어 주세요", 3500)); } catch(_) { toast(location.href, 5000); }
+    } else if (e.target.closest("[data-exthide]")) { sessionStorage.setItem("inappHide", "1"); bar.remove(); }
+  });
+  document.body.appendChild(bar);
+}
+// 브라우저에 '이 사이트 데이터는 지우지 말아 달라' 요청 (지원 브라우저만, 기록이 생긴 뒤에)
+function askPersist(){
+  try { if (navigator.storage && navigator.storage.persist && Object.keys(S.learned).length) navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {}); } catch(e){}
+}
 (async () => {
-  try { await loadData(); render();
+  try { await loadData(); render(); showInAppBar();
+    if (S._restoredLocal) { delete S._restoredLocal; save(); setTimeout(() => toast("기록을 읽지 못해 기기에 남아 있던 백업으로 복구했어요", 4000), 1500); }
+    setTimeout(askPersist, 4000);
     await hideSplash();
     const intro = () => { if (!S.tour.intro) showIntro(); };
     if (needNameGate()) showNameGate(intro); else intro();
