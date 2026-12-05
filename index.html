@@ -346,26 +346,66 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 #inappbar{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:400;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;
   background:#1B2440;color:#fff;font-size:13px;line-height:1.45;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
 #inappbar b{font-size:14px}#inappbar .btn.ghost{color:#fff;background:rgba(255,255,255,.12);box-shadow:none}
-.rp-roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rp-roles>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--sunken)}.rp-roles span{font-size:11.5px;color:var(--muted)}
-.rp-ms{display:flex;flex-direction:column;gap:6px}.rp-ms>div{display:flex;align-items:center;gap:10px;font-size:14px}
-.rp-ms i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:var(--sunken);color:var(--muted)}
-.rp-ms .on i{background:var(--good);color:#fff}
-.rp-pats{display:flex;flex-wrap:wrap;gap:6px}.rp-pats span{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
-.rp-msbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.rp-msbar span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--sunken);color:var(--muted)}
-.rp-msbar span.on{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
-.rp-chat .tk.miss{opacity:.6}.rp-chat .tk.miss .en{text-decoration:line-through}
-.rp-n{align-self:center;font-size:12px;color:var(--muted);background:var(--sunken);padding:5px 12px;border-radius:99px;text-align:center}
-.rp-ask{margin-top:12px;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft);display:flex;flex-direction:column;gap:6px}
-.rp-mis{font-size:12.5px;font-weight:800;color:var(--accent)}.rp-ko{font-size:15.5px;font-weight:700}.rp-pat{font-size:13px;color:var(--muted)}
-.rp-hintbtn{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--accent);padding:4px 0}
-.rp-in{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
-.rp-live{font-size:15px;min-height:22px;text-align:center}.rp-in .lvl{width:60%}
-.rp-btns{display:flex;justify-content:center}
-.rp-mic{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--navy-2);color:#fff;box-shadow:0 10px 22px -8px rgba(28,43,79,.6)}
-.rp-mic svg{width:28px;height:28px}.rp-mic.on{background:#D9534F;animation:rppulse 1.2s ease-in-out infinite}
+/* 롤플레이: ①미션 단계(위) ②대화(가운데) ③내 차례 목표+입력(아래 고정) 세 구역 */
+.rps-hero{display:flex;flex-direction:column;gap:10px}
+.rps-tag{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--accent)}
+.rps-hero h2{font-size:clamp(26px,7vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.rps-hero p{font-size:15px;color:var(--muted);line-height:1.5}
+.rps-roles{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:4px}
+.rps-roles>div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 70%,transparent);box-shadow:0 0 0 1px var(--line)}
+.rps-roles span{font-size:12px;color:var(--muted)}.rps-roles b{font-size:15px}.rps-roles svg{color:var(--muted)}
+.rps-roles .me{box-shadow:0 0 0 2px var(--accent)}
+.rps-block{display:flex;flex-direction:column;gap:10px}
+.rps-block h3{font-size:15px;font-weight:800}
+.rps-ms{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.rps-ms li{display:flex;align-items:center;gap:10px;font-size:15px}
+.rps-ms i,.rp-step i{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800;background:var(--sunken);color:var(--muted)}
+.rps-ms li.on i,.rp-step.on i{background:var(--good);color:#fff}
+.rp-pats{display:flex;flex-wrap:wrap;gap:6px}.rp-pats span{font-size:13.5px;padding:6px 11px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.rps-opt{display:flex;flex-direction:column;gap:6px}.rps-opt>span{font-size:13px;font-weight:700;color:var(--muted)}
+.rps-opt p{font-size:12.5px;color:var(--muted);line-height:1.45}
+.rps-opt .seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rps-opt .seg svg{width:16px;height:16px}
+.rp-steps{position:sticky;top:-8px;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;margin:0 -4px;border-radius:16px;
+  background:var(--g-fill),color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);box-shadow:var(--g-edge)}
+.rp-step{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:12px;font-weight:700;color:var(--muted);line-height:1.25}
+.rp-step.cur{color:var(--accent)}.rp-step.cur i{background:var(--navy-2);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.rp-step.on{color:var(--good)}
+.rp-chat{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.rp-b{display:flex;gap:8px;align-items:flex-end;max-width:88%}
+.rp-av{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--sunken);color:var(--muted)}
+.rp-av svg{width:16px;height:16px}
+.rp-bb{padding:10px 13px;border-radius:18px 18px 18px 6px;background:var(--g-fill),var(--surface);box-shadow:var(--g-edge);display:flex;flex-direction:column;gap:3px}
+.rp-bb .en{font-size:15.5px;line-height:1.4}.rp-bb .ko{font-size:12.5px;color:var(--muted);line-height:1.4}
+.rp-bb .who{font-size:11.5px;font-weight:700;color:var(--muted)}
+.rp-b .tkplay{flex:none}
+.rp-b.me{align-self:flex-end;flex-direction:row-reverse}
+.rp-b.me .rp-bb{border-radius:18px 18px 6px 18px;background:var(--navy-2);color:#fff;box-shadow:none}
+.rp-b.me .rp-bb .ko{color:rgba(255,255,255,.8)}
+.rp-b.miss .rp-bb{background:var(--sunken);color:var(--muted)}.rp-b.miss .en{text-decoration:line-through}
+.rp-b.miss .rp-bb .ko{color:var(--muted)}
+.rp-n{align-self:center;max-width:92%;text-align:center;font-size:12.5px;line-height:1.45;color:var(--muted);padding:7px 14px;border-radius:12px;background:color-mix(in srgb,var(--sunken) 85%,transparent)}
+.rp-dock{display:flex;flex-direction:column;gap:10px;width:100%}
+.rp-target{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:18px;background:var(--g-fill),color-mix(in srgb,var(--accent-soft) 85%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.rp-ttag{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--accent)}
+.rp-ttag svg{width:15px;height:15px}
+.rp-ko{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.rp-ko.dim{font-weight:600;color:var(--muted);font-size:15px}
+.rp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rp-chip{font-size:13.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.rp-chip small{font-size:11px;color:var(--muted);font-weight:700;margin-right:5px}
+.rp-tact{display:flex;gap:14px}
+.rp-hintbtn{font-size:12.5px;font-weight:700;color:var(--accent);padding:2px 0}
+.rp-in{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.rp-live{font-size:15px;min-height:21px;text-align:center;width:100%}.rp-in .lvl{width:60%}
+.rp-mic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--navy-2);color:#fff;box-shadow:0 10px 22px -8px rgba(28,43,79,.6)}
+.rp-mic svg{width:26px;height:26px}.rp-mic.on{background:#D9534F;animation:rppulse 1.2s ease-in-out infinite}
 @keyframes rppulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,#D9534F 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.rp-mic.on{animation:none}}
 .rp-sw{font-size:12.5px;color:var(--muted);text-decoration:underline}
+.rp-type{display:flex;gap:8px;width:100%}.rp-type textarea{flex:1;margin:0;min-height:46px}
+.rp-type .btn{flex:none}
+.rpe-fix .lrow{grid-template-columns:1fr}
 .vtag{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,#E8743B 16%,transparent);color:#C85A22;vertical-align:1px}
 .g-again{background:var(--bad-soft);color:var(--bad)}.g-ok{background:var(--warn-soft);color:var(--warn)}.g-good{background:var(--good-soft);color:var(--good)}
 
@@ -1371,6 +1411,13 @@ function drawMpEnd(){
 }
 // ======================= 롤플레이 (샘플: 호텔 방 문제 해결) =======================
 // 말하기(🎤) 또는 타이핑(⌨️)으로 상대 역할(앱)과 대화하며 미션을 달성. 가이드 모드는 한국어 지시·패턴 힌트를 보여 줌
+const RPI = {
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.8A8 8 0 1 1 21 12z"/></svg>',
+  person:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
+  arrow:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>',
+};
 const RP_FILES = ["data/rp-travel.json"];
 let RPS = null;
 async function loadRP(){ if (RPS) return RPS; RPS = []; for (const f of RP_FILES) { try { const r = await fetch(f); if (r.ok) RPS.push(await r.json()); } catch(e){} } return RPS; }
@@ -1383,20 +1430,23 @@ async function openRoleplay(){
 function drawRpStart(){
   const sc = X.rpSc, P = rpPref(), cat = CATS.find(c => c.key === sc.cat);
   if (!rpCanSpeak()) P.input = "type";
-  frame(`<div class="steptag">${esc(cat ? cat.ko : "")}<span class="vtag">롤플레이 샘플</span></div>
-    <div class="big" style="font-family:var(--f-ko);font-weight:800">${esc(sc.title)}</div>
-    <div class="ko-line" style="margin-top:-4px">${esc(sc.desc)}</div>
-    <div class="rp-roles"><div><span>나</span><b>${esc(sc.me)}</b></div><div><span>상대</span><b>${esc(sc.partner)}</b></div></div>
-    <div class="sec-title" style="margin:6px 0 0">미션</div>
-    <div class="rp-ms">${sc.missions.map((m, i) => `<div><i>${i + 1}</i>${esc(m.t)}</div>`).join("")}</div>
-    <div class="sec-title" style="margin:6px 0 0">쓰게 될 패턴</div>
-    <div class="rp-pats">${sc.patterns.map(p => `<span class="en">${esc(p)}</span>`).join("")}</div>
-    <div class="sec-title" style="margin:10px 0 0">답하는 방식</div>
-    <div class="seg"><button data-rpin="speak" aria-pressed="${P.input === 'speak'}" ${rpCanSpeak() ? '' : 'disabled'}>🎤 말하기</button><button data-rpin="type" aria-pressed="${P.input === 'type'}">⌨️ 타이핑</button></div>
-    <div class="muted" style="font-size:12.5px;margin-top:-2px">${P.input === 'speak' ? '내 차례에 마이크 버튼을 누르고 영어로 말해요. 조용한 곳에서 해 주세요.' : '내 차례에 영어로 입력해요. 소리를 낼 수 없는 곳에서 좋아요.'}${rpCanSpeak() ? '' : ' (이 브라우저는 음성 인식을 지원하지 않아 타이핑만 가능해요)'}</div>
-    <div class="sec-title" style="margin:10px 0 0">난이도</div>
-    <div class="seg"><button data-rplv="guide" aria-pressed="${P.level === 'guide'}">가이드</button><button data-rplv="real" aria-pressed="${P.level === 'real'}">실전</button></div>
-    <div class="muted" style="font-size:12.5px;margin-top:-2px">${P.level === 'guide' ? '내 차례마다 할 말(한국어)과 패턴 힌트가 보여요.' : '할 말 대신 미션만 보여요. 막히면 힌트를 열 수 있어요.'}</div>`,
+  frame(`<section class="card rps-hero">
+      <div class="rps-tag"><span>${esc(cat ? cat.ko : "")} · 상황 롤플레이</span><span class="vtag" style="margin:0">샘플</span></div>
+      <h2>${esc(sc.title)}</h2><p>${esc(sc.desc)}</p>
+      <div class="rps-roles"><div class="me"><span>나</span><b>${esc(sc.me)}</b></div>${RPI.arrow}<div><span>상대</span><b>${esc(sc.partner)}</b></div></div>
+    </section>
+    <section class="card rps-block"><h3>미션 ${sc.missions.length}개</h3>
+      <ol class="rps-ms">${sc.missions.map((m, i) => `<li><i>${i + 1}</i>${esc(m.t)}</li>`).join("")}</ol></section>
+    <section class="card rps-block"><h3>쓰게 될 패턴</h3>
+      <div class="rp-pats">${sc.patterns.map(p => `<span class="en">${esc(p)}</span>`).join("")}</div></section>
+    <section class="card rps-block"><h3>진행 방식</h3>
+      <div class="rps-opt"><span>답하는 방식</span>
+        <div class="seg"><button data-rpin="speak" aria-pressed="${P.input === 'speak'}" ${rpCanSpeak() ? '' : 'disabled'}>${ICON.mic}말하기</button><button data-rpin="type" aria-pressed="${P.input === 'type'}">${RPI.key}타이핑</button></div>
+        <p>${P.input === 'speak' ? '내 차례에 마이크 버튼을 누르고 영어로 말해요. 조용한 곳에서 해 주세요.' : '내 차례에 영어로 입력해요. 소리를 낼 수 없는 곳에서 좋아요.'}${rpCanSpeak() ? '' : ' 이 브라우저는 음성 인식을 지원하지 않아 타이핑만 가능해요.'}</p></div>
+      <div class="rps-opt"><span>난이도</span>
+        <div class="seg"><button data-rplv="guide" aria-pressed="${P.level === 'guide'}">가이드</button><button data-rplv="real" aria-pressed="${P.level === 'real'}">실전</button></div>
+        <p>${P.level === 'guide' ? '내 차례마다 할 말(한국어)과 패턴이 보이고, 상대 대사의 해석도 나와요.' : '미션만 보여요. 막히면 힌트를 하나씩 열 수 있어요.'}</p></div>
+    </section>`,
     `<button class="btn block" data-rpgo>시작하기</button>`);
 }
 function rpFlatten(steps){ return steps.flatMap(st => st.branch ? rpFlatten(st.branch[Math.floor(Math.random() * st.branch.length)]) : [st]); }
@@ -1415,35 +1465,42 @@ function rpRun(){
 }
 const rpTurn = () => X.rp.steps[X.rp.i].me;
 function rpBubbles(){
-  const sc = X.rpSc;
+  const sc = X.rpSc, guide = X.rp.level === 'guide';
   return X.rp.log.map(l => l.n ? `<div class="rp-n">${esc(l.n)}</div>`
-    : l.p ? `<div class="tk"><span class="tkw">${esc(sc.partner)}</span><div><div class="en">${esc(l.p)}</div>${X.rp.level === 'guide' ? `<div class="tkko">${esc(l.pk || '')}</div>` : ''}</div><button class="tkplay" data-rpsay="${esc(l.p)}" aria-label="듣기">${ICON.play}</button></div>`
-    : `<div class="tk me ${l.ok ? '' : 'miss'}"><span class="tkw">나</span><div><div class="en">${esc(l.me)}</div>${l.fix ? `<div class="tkko">더 자연스럽게: <span class="en">${esc(l.fix)}</span></div>` : ''}</div></div>`).join("");
+    : l.p ? `<div class="rp-b"><span class="rp-av">${RPI.person}</span><div class="rp-bb"><span class="who">${esc(sc.partner)}</span><div class="en">${esc(l.p)}</div>${guide && l.pk ? `<div class="ko">${esc(l.pk)}</div>` : ''}</div><button class="tkplay" data-rpsay="${esc(l.p)}" aria-label="듣기">${ICON.play}</button></div>`
+    : `<div class="rp-b me ${l.ok ? '' : 'miss'}"><div class="rp-bb"><div class="en">${esc(l.me)}</div>${l.fix ? `<div class="ko">더 자연스럽게: <span class="en">${esc(l.fix)}</span></div>` : ''}${l.shown ? '<div class="ko">모범 답을 보고 넘어갔어요</div>' : ''}</div></div>`).join("");
+}
+// 위: 미션 단계 / 가운데: 대화 / 아래 고정: 내 차례 목표 + 입력
+function rpStepsHTML(curId){
+  const sc = X.rpSc, R = X.rp;
+  return `<div class="rp-steps" aria-label="미션 진행">${sc.missions.map((m, i) => {
+    const on = R.done.has(m.id), cur = !on && m.id === curId;
+    return `<div class="rp-step ${on ? 'on' : cur ? 'cur' : ''}"><i>${on ? '✓' : i + 1}</i><span>${esc(m.t)}</span></div>`; }).join("")}</div>`;
 }
 function drawRp(){
   const R = X.rp, sc = X.rpSc, t = R.i < R.steps.length ? rpTurn() : null;
-  const ms = sc.missions.map(m => `<span class="${R.done.has(m.id) ? 'on' : ''}">${R.done.has(m.id) ? '✓' : '○'} ${esc(m.t)}</span>`).join("");
-  let ask = "", foot = "";
+  const curId = t && t.mission ? t.mission : (sc.missions.find(m => !R.done.has(m.id)) || {}).id;
+  let foot = "";
   if (t) {
-    const mis = t.mission ? sc.missions.find(m => m.id === t.mission) : null;
+    const mi = t.mission ? sc.missions.findIndex(m => m.id === t.mission) : -1;
     const first = t.models[0].split(" ").slice(0, 3).join(" ") + " …";
-    const hints = [];
-    if (R.level === "guide" || R.hint >= 1) hints.push(`<div class="rp-ko">${esc(t.ko)}</div>`);
-    if (R.level === "guide" || R.hint >= 2) hints.push(`<div class="rp-pat">패턴 · <span class="en">${esc(t.pat)}</span></div>`);
-    if (R.hint >= 3) hints.push(`<div class="rp-pat">첫마디 · <span class="en">${esc(first)}</span></div>`);
-    ask = `<div class="rp-ask">${mis ? `<div class="rp-mis">🎯 미션: ${esc(mis.t)}</div>` : `<div class="rp-mis">💬 내 차례</div>`}${hints.join("")}
-      ${R.hint < 3 ? `<button class="rp-hintbtn" data-rphint>힌트 ${R.hint + 1} 보기</button>` : ''}${R.fails >= 2 ? `<button class="rp-hintbtn" data-rpskip>모범 답 보고 넘어가기</button>` : ''}</div>`;
-    if (R.input === "speak") {
-      foot = `<div class="rp-in"><div class="rp-live ${R.live ? '' : 'muted'}">${R.listening ? (esc(R.live) || '듣고 있어요… 말해 주세요') : (R.live ? esc(R.live) : '마이크를 누르고 말하세요')}</div>
-        ${R.listening ? '<div class="lvl" aria-hidden="true"><i id="pronlvl"></i></div>' : ''}
-        <div class="rp-btns"><button class="rp-mic ${R.listening ? 'on' : ''}" data-rpmic aria-label="${R.listening ? '멈추기' : '말하기'}">${ICON.mic}</button></div>
-        <button class="rp-sw" data-rpswitch>⌨️ 타이핑으로 답하기</button></div>`;
-    } else {
-      foot = `<div class="rp-in"><div class="row" style="gap:8px;width:100%"><textarea id="rpin" class="input" rows="1" placeholder="영어로 입력하세요" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;margin:0"></textarea><button class="btn" data-rpsend>보내기</button></div>
-        ${rpCanSpeak() ? '<button class="rp-sw" data-rpswitch>🎤 말하기로 답하기</button>' : ''}</div>`;
-    }
+    const showKo = R.level === "guide" || R.hint >= 1, showPat = R.level === "guide" || R.hint >= 2, showFirst = R.hint >= 3;
+    const target = `<div class="rp-target">
+      <div class="rp-ttag">${mi >= 0 ? RPI.target + `미션 ${mi + 1} · ${esc(sc.missions[mi].t)}` : RPI.chat + '내 차례'}</div>
+      ${showKo ? `<div class="rp-ko">${esc(t.ko)}</div>` : `<div class="rp-ko dim">상대에게 할 말을 영어로 떠올려 보세요</div>`}
+      ${showPat || showFirst ? `<div class="rp-chips">${showPat ? `<span class="rp-chip en"><small>패턴</small>${esc(t.pat)}</span>` : ''}${showFirst ? `<span class="rp-chip en"><small>첫마디</small>${esc(first)}</span>` : ''}</div>` : ''}
+      ${R.hint < 3 || R.fails >= 2 ? `<div class="rp-tact">${R.hint < 3 ? `<button class="rp-hintbtn" data-rphint>힌트 보기</button>` : ''}${R.fails >= 2 ? `<button class="rp-hintbtn" data-rpskip>모범 답 보고 넘어가기</button>` : ''}</div>` : ''}
+    </div>`;
+    const input = R.input === "speak"
+      ? `<div class="rp-in"><div class="rp-live ${R.live ? '' : 'muted'}">${R.listening ? (esc(R.live) || '듣고 있어요… 말해 주세요') : (R.live ? esc(R.live) : '마이크를 누르고 영어로 말하세요')}</div>
+          ${R.listening ? '<div class="lvl" aria-hidden="true"><i id="pronlvl"></i></div>' : ''}
+          <button class="rp-mic ${R.listening ? 'on' : ''}" data-rpmic aria-label="${R.listening ? '멈추기' : '말하기'}">${ICON.mic}</button>
+          <button class="rp-sw" data-rpswitch>타이핑으로 답하기</button></div>`
+      : `<div class="rp-in"><div class="rp-type"><textarea id="rpin" class="input" rows="1" placeholder="영어로 입력하세요" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button class="btn" data-rpsend>보내기</button></div>
+          ${rpCanSpeak() ? '<button class="rp-sw" data-rpswitch>말하기로 답하기</button>' : ''}</div>`;
+    foot = `<div class="rp-dock">${target}${input}</div>`;
   } else foot = `<div class="muted" style="text-align:center;width:100%">대화가 끝났어요…</div>`;
-  frame(`<div class="rp-msbar">${ms}</div><div class="talk rp-chat">${rpBubbles()}</div>${ask}`, foot);
+  frame(`${rpStepsHTML(curId)}<div class="rp-chat">${rpBubbles()}</div>`, foot);
   const c = dr().querySelector(".dr-body"); if (c) c.scrollTop = c.scrollHeight;
   if (t && R.input === "type") setTimeout(() => $("#rpin")?.focus(), 60);
 }
@@ -1459,7 +1516,7 @@ function rpAnswer(text){
   const j = rpJudge(text, t);
   if (j.ok) {
     R.rts.push(Math.round((performance.now() - R.qT) / 100) / 10);
-    R.log.push({ me: text, ok: true, fix: j.best.score < .6 ? j.best.m : "" });   // 모범 답과 많이 다를 때만 더 자연스러운 표현 제안
+    R.log.push({ me: text, ok: true, fix: j.best.score < .45 ? j.best.m : "" });   // 모범 답과 많이 다를 때만 더 자연스러운 표현 제안
     if (t.mission) R.done.add(t.mission);
     R.i++; rpRun();
   } else {
@@ -1546,11 +1603,11 @@ function drawRpEnd(){
   (S.rpLog = S.rpLog || []).push({ id: sc.id, d: today(), m: R.done.size, of: sc.missions.length, input: R.input, level: R.level }); S.rpLog = S.rpLog.slice(-50); save(); logActivity(1);
   const fixes = R.log.filter(l => l.me && (l.fix || !l.ok));
   frame(`<div class="done-hero"><div class="stamp"><span>MISSION</span><b>${R.done.size}</b><span>/ ${sc.missions.length}</span></div>
-      <h2 style="font-size:20px;margin-top:10px">${R.done.size === sc.missions.length ? '미션 완료! 잘했어요' : '조금만 더 연습해 볼까요?'}</h2>
-      <div class="muted">${R.input === 'speak' ? '🎤 말하기' : '⌨️ 타이핑'} · ${R.level === 'guide' ? '가이드' : '실전'}${avg != null ? ` · 평균 ${avg}초` : ''} · 한 번에 통과 ${okN}/${mine.length}</div></div>
-    <div class="rp-ms">${sc.missions.map((m, i) => `<div class="${R.done.has(m.id) ? 'on' : ''}"><i>${R.done.has(m.id) ? '✓' : i + 1}</i>${esc(m.t)}</div>`).join("")}</div>
-    ${fixes.length ? `<div class="sec-title" style="margin:8px 0 0">고쳐 보면 좋은 표현</div><div class="llist">${fixes.map(l => `<div class="lrow" style="grid-template-columns:1fr"><div>${l.shown ? '<div class="tkko">모범 답을 보고 넘어갔어요</div>' : `<div class="en" style="${l.ok ? '' : 'text-decoration:line-through;color:var(--muted)'}">${esc(l.me)}</div>`}${l.fix ? `<div class="en" style="color:var(--good)">→ ${esc(l.fix)}</div>` : ''}</div></div>`).join("")}</div>` : ''}
-    <div class="sec-title" style="margin:8px 0 0">대화 스크립트</div><div class="talk rp-chat">${rpBubbles()}</div>`,
+      <h2 style="font-size:22px;margin-top:10px">${R.done.size === sc.missions.length ? '미션 완료! 잘했어요' : '조금만 더 연습해 볼까요?'}</h2>
+      <div class="muted">${R.input === 'speak' ? '말하기' : '타이핑'} · ${R.level === 'guide' ? '가이드' : '실전'}${avg != null ? ` · 평균 ${avg}초` : ''} · 한 번에 통과 ${okN}/${mine.length}</div></div>
+    <section class="card rps-block"><h3>미션</h3><ol class="rps-ms">${sc.missions.map((m, i) => `<li class="${R.done.has(m.id) ? 'on' : ''}"><i>${R.done.has(m.id) ? '✓' : i + 1}</i>${esc(m.t)}</li>`).join("")}</ol></section>
+    ${fixes.length ? `<section class="card rps-block rpe-fix"><h3>고쳐 보면 좋은 표현</h3><div class="llist">${fixes.map(l => `<div class="lrow"><div>${l.shown ? '<div class="tkko">모범 답을 보고 넘어갔어요</div>' : `<div class="en" style="${l.ok ? '' : 'text-decoration:line-through;color:var(--muted)'}">${esc(l.me)}</div>`}${l.fix ? `<div class="en" style="color:var(--good);font-weight:600">→ ${esc(l.fix)}</div>` : ''}</div></div>`).join("")}</div></section>` : ''}
+    <section class="card rps-block"><h3>대화 스크립트</h3><div class="rp-chat">${rpBubbles()}</div></section>`,
     `<button class="btn ghost" data-close>닫기</button><button class="btn" data-rpagain>다시 하기</button>`);
   dr().querySelector(".dr-body").scrollTop = 0;
 }
@@ -2626,7 +2683,7 @@ function headerHTML(){
     return topRow("Day 마무리", `${W.i+1} / ${W.items.length}`) + `<div class="bar goal" style="height:5px"><i style="width:${W.i/W.items.length*100}%"></i></div>`;
   }
   if (X.mode === "rp")
-    return topRow(X.rpSc.title, X.rp ? `${X.rp.input === 'speak' ? '🎤 말하기' : '⌨️ 타이핑'} · ${X.rp.level === 'guide' ? '가이드' : '실전'}` : "롤플레이 샘플");
+    return topRow(X.rpSc.title, X.rp ? `${X.rp.input === 'speak' ? '말하기' : '타이핑'} · ${X.rp.level === 'guide' ? '가이드' : '실전'}` : "롤플레이 샘플");
   if (X.mode === "mp")
     return topRow("발음 구별 연습", X.mp ? `${X.mp.i + 1} / ${X.mp.items.length} · 맞힌 ${X.mp.ok}` : "소리를 골라 시작하세요");
   if (X.mode === "skip")
