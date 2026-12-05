@@ -1,0 +1,87 @@
+# 면접·커리어 롤플레이
+=== car-intro | 면접 자기소개 | 영어 면접이 시작됐어요. 간단히 자신을 소개하세요. | 지원자 | 면접관
+M 이름과 직업 말하기 | 경력 말하기 | 전공 말하기
+P My name is ~ and I'm a ~ ; I've been working as ~ for ~ ; I majored in ~
+N 면접실에 들어와 자리에 앉았어요.
+> Thanks for coming in today. Could you introduce yourself? | 오늘 와 주셔서 감사해요. 자기소개 부탁드려요.
+< 이름이 민지이고 마케팅 전문가라고 소개하세요. | My name is ~ and I'm a ~ | 1 | minji|my name ;; marketing|marketer|specialist | My name is Minji, and I'm a marketing specialist. || I'm Minji. I work in marketing. | Could you tell me your name? = 성함을 말씀해 주시겠어요?
+> Nice to meet you, Minji. How long have you worked in marketing? | 반가워요, 민지 씨. 마케팅 일은 얼마나 하셨어요?
+< 5년째 일하고 있다고 말하세요. | I've been working as ~ for ~ | 2 | five|5 ;; year | I've been working in marketing for five years. || For five years now. | How long have you been in this field? = 이 분야에 얼마나 계셨어요?
+{
+> And what did you study in college? | 대학에서는 뭘 공부하셨어요?
+< 경영학을 전공했다고 말하세요. | I majored in ~ | 3 | business|management|administration ;; major|studied|degree | I majored in business administration. || I studied business management. | What was your major? = 전공이 뭐였어요?
+|
+> Do you have a degree related to marketing? | 마케팅 관련 학위가 있으세요?
+< 아니요, 심리학을 전공했는데 도움이 많이 됐다고 말하세요. | I majored in ~ | 3 | psychology ;; major|studied|degree | No, I majored in psychology, but it really helps. || Actually, I studied psychology. It helps me understand customers. | What did you study? = 무엇을 공부하셨어요?
+}
+> Interesting. Thank you. | 흥미롭네요. 감사합니다.
+
+=== car-strength | 강점과 약점 답하기 | 면접관이 강점과 약점을 물어봐요. 예시와 함께 답하세요. | 지원자 | 면접관
+M 강점 말하기 | 예시 들기 | 약점과 개선 노력 말하기
+P One of my strengths is ~ ; For example, ~ ; My weakness is ~, but ~
+N 면접 중반, 질문이 이어집니다.
+> What would you say is your biggest strength? | 가장 큰 강점이 뭐라고 생각하세요?
+< 꼼꼼함이 강점 중 하나라고 말하세요. | One of my strengths is ~ | 1 | detail|careful|organized|thorough ;; strength|i'm|i am|good at | One of my strengths is my attention to detail. || I'm very detail-oriented. | What are you good at? = 무엇을 잘하세요?
+> Can you give me an example? | 예를 들어 주시겠어요?
+< 예를 들어, 보고서 오류를 찾아 큰 실수를 막았다고 말하세요. | For example, ~ | 2 | example|once|last year ;; error|mistake|problem|found|caught | For example, I found an error in a report and prevented a big mistake. || Once, I caught a mistake in our budget report. | Could you tell me more? = 조금 더 말씀해 주시겠어요?
+{
+> Great. And what about your weaknesses? | 좋아요. 그럼 약점은요?
+< 발표가 약점이지만 수업을 듣고 있다고 말하세요. | My weakness is ~, but ~ | 3 | public speaking|presentation|speaking ;; but|however|class|course|practic|working on | My weakness is public speaking, but I'm taking a class. || I'm not great at presentations, but I'm practicing every week. | Is there anything you'd like to improve? = 개선하고 싶은 점이 있으세요?
+|
+> What do your coworkers say you could improve? | 동료들은 어떤 점을 개선하면 좋다고 하나요?
+< 일을 너무 많이 맡는 편이지만 거절하는 법을 배우고 있다고 말하세요. | My weakness is ~, but ~ | 3 | too much|too many|take on|say no|many things ;; but|learning|working on|now|try | I tend to take on too much, but I'm learning to say no. || I sometimes take on too many tasks, but now I prioritize better. | What could you improve? = 무엇을 개선할 수 있을까요?
+}
+> That's a good answer. | 좋은 답변이네요.
+
+=== car-motivation | 지원 동기와 역질문 | 지원 동기를 말하고, 마지막에 면접관에게 질문하세요. | 지원자 | 면접관
+M 지원 동기 말하기 | 맞는 인재인 이유 말하기 | 면접관에게 질문하기
+P The reason I applied is ~ ; I'd be a good fit because ~ ; Could you tell me more about ~?
+N 면접이 거의 끝나 가요.
+> Why did you apply for this position? | 이 자리에 왜 지원하셨어요?
+< 회사의 친환경 제품이 좋아서 지원했다고 말하세요. | The reason I applied is ~ | 1 | reason|applied|apply|because ;; eco|green|environment|sustainab|product | The reason I applied is your eco-friendly products. || I applied because I love your green products. | What made you apply? = 지원한 계기가 뭐예요?
+> And why should we hire you? | 왜 당신을 뽑아야 할까요?
+< 이 업계를 잘 알아서 잘 맞을 거라고 말하세요. | I'd be a good fit because ~ | 2 | fit|right person|match|because|experience ;; industry|market|field|experience|know | I'd be a good fit because I know this industry well. || I have the right experience, and I know the market well. | What makes you a good fit? = 어떤 점이 잘 맞나요?
+{
+> Do you have any questions for us? | 저희에게 궁금한 점 있으세요?
+< 팀에 대해 더 말해 줄 수 있는지 물어보세요. | Could you tell me more about ~? | 3 | tell me|more about|what is|what's|how ;; team | Could you tell me more about the team? || What is the team like? | Any questions? = 질문 있으세요?
+|
+> We're almost out of time. Anything you'd like to ask? | 시간이 거의 다 됐어요. 물어보고 싶은 거 있으세요?
+< 다음 채용 절차가 무엇인지 물어보세요. | What's the next step ~? | 3 | next step|next stage|what happens|process|hear back ;; what|when | What's the next step in the process? || When can I expect to hear back? | Do you have any questions? = 질문 있으세요?
+}
+> Good question. We'll contact you by Friday. | 좋은 질문이에요. 금요일까지 연락드릴게요.
+< 시간 내 줘서 고맙다고 말하세요. | Thank you for ~ | - | thank|thanks|appreciate ;; time|opportunity|today | Thank you for your time today. || Thanks for the opportunity. | Anything else? = 더 하실 말씀 있으세요?
+
+=== car-salary | 연봉 협상하기 | 합격 연락을 받았어요. 정중하게 연봉을 협상하세요. | 합격자 | 인사 담당자
+M 제안에 감사하기 | 희망 연봉 말하기 | 조정 요청하기
+P I appreciate the offer, but ~ ; I'm looking for a salary of ~ ; Would it be possible to ~?
+N 인사 담당자에게서 전화가 왔어요.
+> We'd like to offer you the job! The salary is fifty million won. | 합격을 알려 드려요! 연봉은 5천만 원입니다.
+< 제안은 감사하지만 조금 더 기대했다고 말하세요. | I appreciate the offer, but ~ | 1 | appreciate|thank|thanks ;; but|however|hoping|expected|expecting | I appreciate the offer, but I was hoping for a bit more. || Thank you for the offer. However, I expected a little more. | What do you think of the offer? = 제안 어떻게 생각하세요?
+> I see. What were you expecting? | 그렇군요. 얼마를 생각하셨어요?
+< 6천만 원 정도를 원한다고 말하세요. | I'm looking for a salary of ~ | 2 | sixty|60 ;; million|salary|around|about | I'm looking for a salary of around sixty million won. || Around sixty million won. | What salary did you have in mind? = 어느 정도 생각하셨어요?
+{
+> That's a bit high. We could do fifty-five. | 조금 높네요. 5천 5백까지는 가능해요.
+< 대신 6개월 후에 연봉을 다시 검토할 수 있는지 물어보세요. | Would it be possible to ~? | 3 | six months|6 months|review|revisit ;; possible|could|can|would | Would it be possible to review it again in six months? || Could we revisit the salary in six months? | Is that okay with you? = 괜찮으시겠어요?
+|
+> Our budget is fixed, I'm afraid. | 예산이 정해져 있어서요.
+< 그럼 입사 보너스를 받을 수 있는지 물어보세요. | Would it be possible to ~? | 3 | bonus|signing ;; possible|could|can|would | Then would it be possible to get a signing bonus? || Could you offer a signing bonus instead? | So what would you like to do? = 그럼 어떻게 하시겠어요?
+}
+> Let me check with my manager and call you back. | 팀장님과 확인하고 다시 전화드릴게요.
+< 고맙다고 하고 연락을 기다리겠다고 하세요. | I look forward to ~ | - | thank|thanks|look forward|wait|hear ;; | Thank you. I look forward to hearing from you. || Thanks, I'll wait for your call. | Is that all right? = 괜찮으세요?
+
+=== car-feedback | 상사에게 피드백·승진 상담 | 1:1 면담에서 피드백을 요청하고 승진 이야기를 꺼내세요. | 팀원 | 팀장 레이첼
+M 면담 주제 꺼내기 | 피드백 요청하기 | 승진 조건 묻기
+P I'd like to discuss ~ ; I'd like to get feedback on ~ ; What would I need to ~?
+N 월간 1:1 면담 시간이에요.
+> So, what would you like to talk about today? | 오늘은 무슨 이야기를 하고 싶어요?
+< 제 커리어 방향에 대해 이야기하고 싶다고 말하세요. | I'd like to discuss ~ | 1 | discuss|talk ;; career|future|growth|role | I'd like to discuss my career path. || I'd like to talk about my future here. | What's on your mind? = 무슨 생각 하고 있어요?
+> Sure. Where would you like to start? | 좋아요. 어디서부터 시작할까요?
+< 이번 분기 제 성과에 대한 피드백을 받고 싶다고 하세요. | I'd like to get feedback on ~ | 2 | feedback|how am i doing|how i'm doing|how i did ;; performance|quarter|work|project | I'd like to get feedback on my performance this quarter. || Could you give me some feedback on my work? | What do you want to know? = 뭐가 알고 싶어요?
+{
+> You've done great work, especially on the app launch. | 아주 잘했어요. 특히 앱 출시 때요.
+< 감사하다고 하고, 승진하려면 무엇을 해야 하는지 물어보세요. | What would I need to ~? | 3 | promot|next level|senior ;; what|how|need | Thank you. What would I need to do to get promoted? || Thanks. How can I move to the next level? | Do you have any questions? = 질문 있어요?
+|
+> Your work is good, but you could speak up more in meetings. | 일은 잘하는데 회의에서 의견을 더 말하면 좋겠어요.
+< 노력하겠다고 하고, 승진하려면 그 밖에 무엇이 필요한지 물어보세요. | What would I need to ~? | 3 | promot|next level|senior ;; what|how|need|else | I'll work on that. What else would I need to get promoted? || Got it. What would I need to do for a promotion? | Anything else you'd like to ask? = 또 묻고 싶은 거 있어요?
+}
+> Let's set some clear goals together for next quarter. | 다음 분기 목표를 같이 분명하게 세워 봐요.

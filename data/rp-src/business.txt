@@ -1,0 +1,87 @@
+# 비즈니스 영어 롤플레이
+=== biz-reschedule | 회의 일정 미루기 | 갑자기 일이 생겼어요. 팀장님에게 회의를 미룰 수 있는지 부탁하세요. | 팀원 | 팀장 데이비드
+M 잠깐 시간 요청하기 | 일정 변경 요청하기 | 새 시간 확정하기
+P Do you have a minute? ; Can we push ~ to ~? ; Does ~ work for you?
+N 회의 한 시간 전, 팀장님 자리로 갑니다.
+> Hi, what's up? | 안녕하세요, 무슨 일이에요?
+< 잠깐 시간 있는지 물어보세요. | Do you have a minute? | 1 | minute|second|moment|time ;; have|got|do you | Do you have a minute? || Hi, have you got a second? | Do you need something? = 뭐 필요한 거 있어요?
+> Sure. Go ahead. | 그럼요. 말해 봐요.
+< 고객 전화가 급하게 잡혔다고 하고, 오늘 회의를 목요일로 미룰 수 있는지 물어보세요. | Can we push ~ to ~? | 2 | push|move|reschedule|postpone|change ;; thursday|later|another|tomorrow | I have an urgent client call. Can we push today's meeting to Thursday? || Could we move the meeting to Thursday? | So what do you need? = 그래서 뭐가 필요해요?
+{
+> Thursday's fine. What time? | 목요일 좋아요. 몇 시요?
+< 오전 10시가 괜찮은지 물어보세요. | Does ~ work for you? | 3 | ten|10|eleven|11|nine|9|morning ;; work|okay|ok|good|fine|how about | Does ten a.m. work for you? || How about ten in the morning? | What time is good for you? = 몇 시가 좋아요?
+|
+> Thursday's busy for me. How about Friday? | 목요일은 바빠요. 금요일은 어때요?
+< 금요일 좋다고 하고, 오후 2시가 괜찮은지 물어보세요. | Does ~ work for you? | 3 | two|2|three|3|afternoon|one|1 ;; work|okay|ok|good|fine|how about | Friday's good. Does two p.m. work for you? || Friday works. How about two in the afternoon? | What time is good for you on Friday? = 금요일 몇 시가 좋아요?
+}
+> Perfect. I'll update the invite. | 좋아요. 초대 일정 바꿀게요.
+< 이해해 줘서 고맙다고 말하세요. | Thanks for ~ing | - | thank|thanks|appreciate | Thanks for understanding. || Thank you. I appreciate it. | Anything else? = 다른 건요?
+
+=== biz-request | 동료에게 업무 부탁하기 | 보고서 마감이 급해요. 옆자리 동료에게 자료를 부탁하세요. | 나 | 동료 사라
+M 상황 설명하기 | 부탁하기 | 기한 정하기
+P I'm working on ~ ; Could you ~ when you get a chance? ; by ~
+N 사라의 자리에 가서 말을 겁니다.
+> Hey, how's it going? | 안녕, 잘 돼 가요?
+< 지금 분기 보고서를 작성 중이라고 말하세요. | I'm working on ~ | 1 | report ;; working on|writing|doing|preparing|finishing | I'm working on the quarterly report. || I'm busy working on the sales report. | What are you up to these days? = 요즘 뭐 해요?
+> Oh, that sounds like a lot of work. | 아, 일이 많겠네요.
+< 시간 될 때 지난달 판매 자료를 보내 줄 수 있는지 부탁하세요. | Could you ~ when you get a chance? | 2 | send|share|give|forward|email ;; data|numbers|figures|file|report|sales | Could you send me last month's sales data when you get a chance? || Could you share the sales numbers with me? | Do you need anything from me? = 저한테 필요한 거 있어요?
+{
+> Sure. When do you need it? | 그럼요. 언제까지 필요해요?
+< 오늘 오후 3시까지 받을 수 있으면 좋겠다고 하세요. | It'd be great if you could ~ | 3 | three|3|today|afternoon|noon|end of the day|eod|four|4 ;; by|before|until | It'd be great if I could get it by three today. || Could you send it by 3 p.m.? | When should I send it? = 언제 보내 드려야 해요?
+|
+> I'm in meetings all morning. Is this afternoon okay? | 오전엔 회의가 계속 있어요. 오후도 괜찮아요?
+< 괜찮다고 하고, 5시 전까지만 보내 달라고 하세요. | by ~ | 3 | five|5|four|4|end of the day|eod|today ;; by|before|until | That's fine. Just send it before five. || Sure, by five is fine. | So when do you need it? = 그래서 언제 필요해요?
+}
+> No problem. I'll send it over. | 문제없어요. 보내 드릴게요.
+
+=== biz-mistake | 실수 보고하고 해결하기 | 고객에게 잘못된 파일을 보냈어요. 팀장님에게 솔직하게 보고하고 해결책을 말하세요. | 팀원 | 팀장 에밀리
+M 실수 인정하기 | 상황 설명하기 | 해결책 제시하기
+P I dropped the ball on ~ ; I accidentally ~ ; I'll take care of ~
+N 팀장님 자리로 가서 조심스럽게 말을 꺼냅니다.
+> You look worried. Is everything okay? | 걱정 있어 보이네요. 괜찮아요?
+< 실수를 했다고 솔직하게 말하세요. | I dropped the ball on ~ | 1 | mistake|dropped the ball|messed up|my fault|error|wrong ;; i|made|my | I'm afraid I made a mistake. || Sorry, I dropped the ball on something. | What's going on? = 무슨 일이에요?
+> Okay. What happened? | 그래요. 무슨 일인데요?
+< 실수로 고객에게 예전 파일을 보냈다고 설명하세요. | I accidentally ~ | 2 | sent|send|emailed ;; old|wrong|previous|draft ;; client|customer | I accidentally sent the old file to the client. || I sent the wrong version to the client by mistake. | Can you tell me exactly what happened? = 정확히 무슨 일이 있었는지 말해 줄래요?
+{
+> Hmm. Did they notice? | 음. 고객이 알아챘어요?
+< 아직은 아닌 것 같다고 하고, 지금 바로 맞는 파일을 보내겠다고 하세요. | I'll take care of ~ | 3 | send|resend|fix|correct|right|take care ;; now|right away|immediately|today|i'll|i will | I don't think so. I'll send the right file right away. || Not yet. I'll take care of it now and send the correct version. | What are you going to do about it? = 어떻게 할 거예요?
+|
+> Yes, they just emailed me about it. | 네, 방금 그 일로 저한테 메일이 왔어요.
+< 고객에게 직접 사과 메일과 맞는 파일을 보내겠다고 하세요. | I'll take care of ~ | 3 | apolog|sorry|email|call ;; send|right|correct|file|take care | I'll email them an apology and send the correct file. || I'll take care of it. I'll apologize and send the right version. | So how will you fix it? = 그럼 어떻게 해결할 거예요?
+}
+> Thanks for telling me quickly. Please double-check next time. | 빨리 말해 줘서 고마워요. 다음엔 꼭 다시 확인해 줘요.
+< 다음엔 꼭 다시 확인하겠다고 말하세요. | I'll make sure ~ | - | check|careful|sure|won't happen|not happen ;; i'll|i will|next time|again | I'll make sure to double-check next time. || It won't happen again. I'll be more careful. | Okay? = 알겠죠?
+
+=== biz-update | 진행 상황 공유하기 | 아침 회의에서 프로젝트 진행 상황을 보고하세요. | 팀원 | 팀장 마크
+M 진행 상황 말하기 | 문제 알리기 | 도움 요청하기
+P ~ is on track ; We're short on ~ ; Can we ~?
+N 주간 회의에서 내 차례가 됐어요.
+> Let's hear from you. How's the website project going? | 들어 볼게요. 웹사이트 프로젝트는 어떻게 돼 가요?
+< 일정대로 잘 진행되고 있다고 말하세요. | ~ is on track | 1 | on track|on schedule|going well|going fine|good|fine ;; it|project|we|it's | It's on track. We'll finish the design this week. || It's going well. Everything is on schedule. | How is it going? = 어떻게 돼 가요?
+> Great. Any problems? | 좋아요. 문제는 없어요?
+< 개발자가 부족하다고 말하세요. | We're short on ~ | 2 | short|need more|not enough|lack ;; developer|people|staff|engineer|hand | We're short on developers. || We need more people. We don't have enough developers. | Is anything slowing you down? = 늦어지게 하는 게 있어요?
+{
+> I see. What do you need? | 그렇군요. 뭐가 필요해요?
+< 다른 팀에서 개발자 한 명을 2주 동안 빌릴 수 있는지 물어보세요. | Can we ~? | 3 | borrow|get|bring|add|another|extra|one more ;; developer|person|engineer|someone|help | Can we borrow a developer from another team for two weeks? || Could we get one more developer for two weeks? | What can I do to help? = 제가 뭘 도와줄까요?
+|
+> Hiring will take months. | 채용하려면 몇 달 걸려요.
+< 그럼 마감을 1주일 늦출 수 있는지 물어보세요. | Can we ~? | 3 | deadline|launch|date ;; push|move|extend|delay|later|week | Then can we push the deadline by a week? || Could we extend the deadline by one week? | So what do you suggest? = 그럼 어떻게 하자는 거예요?
+}
+> Let me check and get back to you today. | 확인해 보고 오늘 다시 알려 줄게요.
+
+=== biz-opinion | 회의에서 의견 말하기 | 새 광고 아이디어 회의에서 동의하지 않는 의견을 부드럽게 말하세요. | 팀원 | 동료 제이크
+M 의견 묻기 | 부드럽게 반대하기 | 대안 제안하기
+P What's your take on ~? ; I see your point, but ~ ; How about we ~?
+N 마케팅 회의 중이에요. 제이크가 TV 광고를 제안했어요.
+> I think we should spend most of the budget on TV ads. | 예산 대부분을 TV 광고에 써야 한다고 생각해요.
+< 다른 팀원들은 어떻게 생각하는지 물어보세요. | What's your take on ~? | 1 | what|how ;; think|take|opinion|feel | Interesting. What's everyone's take on that? || What do you all think about that? | Does anyone have thoughts? = 다른 의견 있는 분?
+> Nobody said anything. Jake looks at you. "What do you think?" | 아무도 말이 없어요. 제이크가 당신을 봐요. "어떻게 생각해요?"
+< 무슨 말인지 알겠지만, 우리 고객은 대부분 20대라고 말하세요. | I see your point, but ~ | 2 | but|however ;; young|twenties|20s|online|social|customers|students | I see your point, but most of our customers are in their twenties. || That makes sense, but our customers are mostly young. | So, do you agree? = 그래서, 동의해요?
+{
+> So you think TV isn't the right choice? | 그럼 TV가 맞지 않다는 거예요?
+< SNS 광고를 먼저 해 보는 건 어떠냐고 제안하세요. | How about we ~? | 3 | social|instagram|online|youtube|sns|tiktok ;; how about|why don't|what if|maybe|could|should|let's | How about we try social media ads first? || Why don't we start with Instagram ads? | Then what do you suggest? = 그럼 뭘 제안해요?
+|
+> TV still works for big brands, though. | 그래도 큰 브랜드엔 TV가 아직 효과가 있어요.
+< 예산을 반반 나눠서 두 가지를 비교해 보자고 제안하세요. | How about we ~? | 3 | half|split|both|divide|50 ;; how about|why don't|what if|maybe|could|should|let's | How about we split the budget and compare both? || Why don't we spend half on TV and half online? | So what's your idea? = 그래서 아이디어가 뭐예요?
+}
+> That's a fair idea. Let's discuss it with the team lead. | 괜찮은 생각이네요. 팀장님과 이야기해 봐요.

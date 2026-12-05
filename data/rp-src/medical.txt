@@ -1,0 +1,88 @@
+# 병원·약국·응급 롤플레이
+=== med-reception | 병원 접수하기 | 처음 가는 병원 접수 창구에서 진료를 신청하세요. | 환자 | 접수 직원
+M 처음 왔다고 말하기 | 진료 요청하기 | 보험 확인하기
+P It's my first time here ; I'd like to see a doctor ~ ; Do you take ~?
+N 동네 병원 접수 창구 앞이에요.
+> Hi, have you been here before? | 안녕하세요, 전에 오신 적 있으세요?
+< 처음 왔다고 말하세요. | It's my first time here | 1 | first time|first visit|never been|new patient ;; | No, it's my first time here. || This is my first visit. | Is this your first visit? = 처음 오셨어요?
+> Okay. What brings you in today? | 네. 오늘 어떻게 오셨어요?
+< 목이 아파서 진료를 받고 싶다고 말하세요. | I'd like to see a doctor ~ | 2 | throat|cough|fever|cold ;; see|doctor|check|appointment | I'd like to see a doctor about my sore throat. || I have a sore throat. Can I see a doctor? | What seems to be the problem? = 어디가 불편하세요?
+{
+> Sure. Please fill out this form. | 네. 이 서류 작성해 주세요.
+< 서류를 받으며, 여행자 보험이 되는지 물어보세요. | Do you take ~? | 3 | insurance ;; take|accept|cover|use|work | Okay. Do you take travel insurance? || Sure. Can I use my travel insurance here? | Do you have any questions? = 궁금한 점 있으세요?
+|
+> The wait is about forty minutes. Is that okay? | 대기 시간이 40분쯤인데 괜찮으세요?
+< 괜찮다고 하고, 해외 보험이 되는지 물어보세요. | Do you take ~? | 3 | insurance ;; take|accept|cover|use|work | That's okay. Do you take international insurance? || Fine. Can I use my overseas insurance? | Anything else? = 다른 건요?
+}
+> Yes, we do. Please have a seat. | 네, 됩니다. 앉아서 기다려 주세요.
+
+=== med-symptoms | 증상 설명하기 | 진료실에서 의사에게 증상을 정확하게 설명하세요. | 환자 | 의사
+M 증상 말하기 | 기간 말하기 | 통증 정도 말하기
+P I have a ~ ; I've had ~ for ~ ; It's a ~ pain
+N 진료실에 들어왔어요.
+> Hello. What seems to be the problem? | 안녕하세요. 어디가 불편하세요?
+< 머리가 아프고 열이 있다고 말하세요. | I have a ~ | 1 | headache|head ;; fever|temperature|hot | I have a headache and a fever. || My head hurts, and I have a fever. | How are you feeling? = 몸이 어떠세요?
+> I see. How long have you had these symptoms? | 그렇군요. 증상이 얼마나 됐어요?
+< 3일 됐다고 말하세요. | I've had ~ for ~ | 2 | three|3|few ;; day | I've had them for three days. || For about three days. | When did it start? = 언제부터 그랬어요?
+{
+> What kind of headache is it? | 어떤 두통이에요?
+< 욱신거리는 통증이라고 말하세요. | It's a ~ pain | 3 | throbbing|pounding|sharp|dull|constant ;; pain|ache|it's|it is | It's a throbbing pain. || It's a pounding headache. | Can you describe the pain? = 통증을 설명해 주시겠어요?
+|
+> On a scale of one to ten, how bad is the pain? | 1에서 10이면 통증이 얼마나 심해요?
+< 7 정도라고 말하세요. | On a scale of 1 to 10, it's ~ | 3 | seven|7|six|6|eight|8 ;; about|it's|it is|maybe|around | It's about a seven. || Maybe a seven. | How bad is it? = 얼마나 심해요?
+}
+> Okay. Let me check your throat. | 네. 목 좀 볼게요.
+< 심각한 건지 물어보세요. | Is it serious? | - | serious|bad|worr|dangerous ;; is it|should i|is this | Is it serious? || Should I be worried? | Any questions? = 궁금한 점 있으세요?
+> Don't worry. It looks like the flu. | 걱정 마세요. 독감 같네요.
+
+=== med-pharmacy | 약국에서 약 사기 | 약국에서 감기약을 사고 복용법을 확인하세요. | 손님 | 약사
+M 필요한 약 말하기 | 복용법 묻기 | 주의사항 확인하기
+P I need something for ~ ; How often should I take ~? ; Is it okay to ~?
+N 약국에 들어왔어요.
+> Hi, how can I help you? | 안녕하세요, 무엇을 도와드릴까요?
+< 기침에 먹을 약이 필요하다고 말하세요. | I need something for ~ | 1 | cough|cold ;; need|something|medicine|looking for | I need something for a cough. || Do you have something for a cold? | What do you need? = 뭐가 필요하세요?
+> This cough syrup works well. | 이 기침 시럽이 잘 들어요.
+< 얼마나 자주 먹어야 하는지 물어보세요. | How often should I take ~? | 2 | how often|how many times|how much|when ;; take|drink|use | How often should I take it? || How many times a day should I take this? | Do you have any questions? = 궁금한 점 있으세요?
+{
+> Take it three times a day after meals. | 하루 세 번 식후에 드세요.
+< 먹고 운전해도 괜찮은지 물어보세요. | Is it okay to ~? | 3 | drive|driving ;; okay|ok|can i|safe|alright|all right | Is it okay to drive after taking it? || Can I drive after I take it? | Anything else? = 다른 건요?
+|
+> Every six hours, but no more than four times a day. | 6시간마다 드시는데 하루 네 번을 넘으면 안 돼요.
+< 술을 마셔도 괜찮은지 물어보세요. | Is it okay to ~? | 3 | drink|alcohol|beer|wine ;; okay|ok|can i|safe|alright|all right | Is it okay to drink alcohol with it? || Can I have a beer while I'm taking this? | Anything else? = 다른 건요?
+}
+> Better not. It can make you sleepy. | 안 하시는 게 좋아요. 졸릴 수 있어요.
+< 알겠다고 하고 고맙다고 말하세요. | Got it, thanks | - | thank|thanks|got it|okay|ok|see | Got it. Thank you! || Okay, thanks for telling me. | Is that clear? = 이해되셨어요?
+
+=== med-emergency | 응급 상황 신고하기 | 길에서 사람이 쓰러졌어요. 911에 전화해서 상황을 알리세요. | 신고자 | 911 상담원
+M 사고 알리기 | 상태 설명하기 | 위치 알리기
+P There's been ~ ; He's ~ ; I'm on ~ / near ~
+N 길에서 남자가 갑자기 쓰러졌어요. 911에 전화합니다.
+> 911, what's your emergency? | 911입니다. 무슨 일이세요?
+< 남자가 쓰러졌다고, 구급차가 필요하다고 말하세요. | There's been ~ | 1 | collapse|fell|fainted|passed out|down ;; man|someone|person|he|ambulance | A man just collapsed. We need an ambulance! || Someone fainted on the street. Please send an ambulance! | What happened? = 무슨 일이에요?
+> Okay. Is he breathing? | 알겠어요. 숨은 쉬고 있어요?
+{
+< 숨은 쉬는데 의식이 없다고 말하세요. | He's ~ | 2 | breathing ;; unconscious|not awake|not responding|won't wake|isn't awake|not moving | He's breathing, but he's unconscious. || He's breathing, but he's not responding. | Can you check on him? = 상태를 확인해 줄 수 있어요?
+|
+< 숨을 안 쉬는 것 같다고 말하세요. | He's ~ | 2 | not breathing|isn't breathing|no breath|stopped breathing|can't breathe|think he's breathing ;; | I don't think he's breathing! || He's not breathing! | Can you check his breathing? = 숨 쉬는지 확인해 줄래요?
+> Stay calm. I'll tell you how to do CPR. | 침착하세요. 심폐소생술 방법을 알려 드릴게요.
+}
+> Where are you right now? | 지금 어디세요?
+< 메인가 시청 앞이라고 말하세요. | I'm on ~ / near ~ | 3 | main|city hall ;; on|near|in front|at|by | I'm on Main Street, in front of City Hall. || We're near City Hall on Main Street. | What's your location? = 위치가 어디예요?
+> The ambulance is on the way. Stay with him. | 구급차가 가고 있어요. 곁에 있어 주세요.
+
+=== med-results | 검사 결과 듣고 질문하기 | 검사 결과를 듣고 궁금한 점을 의사에게 물어보세요. | 환자 | 의사
+M 결과 묻기 | 다음 단계 묻기 | 생활 주의사항 묻기
+P What do the results show? ; Do I need to ~? ; Should I ~?
+N 일주일 뒤, 검사 결과를 들으러 병원에 왔어요.
+> Hello again. Your test results are back. | 다시 오셨네요. 검사 결과가 나왔어요.
+< 결과가 어떻게 나왔는지 물어보세요. | What do the results show? | 1 | result ;; what|how|show|say|look | What do the results show? || How do the results look? | Would you like to hear the results? = 결과 들어 보시겠어요?
+> Your blood pressure is a little high. | 혈압이 조금 높아요.
+< 약을 먹어야 하는지 물어보세요. | Do I need to ~? | 2 | medicine|medication|pill|drug ;; need|have to|should|do i | Do I need to take medicine? || Should I take any medication? | Any questions about that? = 그 부분 궁금한 거 있으세요?
+{
+> Not yet. Let's try changing your diet first. | 아직은요. 먼저 식단부터 바꿔 봐요.
+< 소금을 줄여야 하는지 물어보세요. | Should I ~? | 3 | salt|salty|sodium ;; should|need|less|cut|reduce|avoid | Should I eat less salt? || Do I need to cut down on salt? | What would you like to know? = 뭐가 궁금하세요?
+|
+> Yes, I'll prescribe a mild one for now. | 네, 일단 약한 약을 처방해 드릴게요.
+< 운동을 해도 괜찮은지 물어보세요. | Is it okay to ~? | 3 | exercise|work out|working out|run|gym|walk ;; okay|ok|can i|should|safe | Is it okay to exercise? || Can I still work out? | What would you like to know? = 뭐가 궁금하세요?
+}
+> Yes. Walking thirty minutes a day is great. Come back in a month. | 네. 하루 30분 걷기가 좋아요. 한 달 뒤에 다시 오세요.

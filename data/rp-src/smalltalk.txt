@@ -1,0 +1,91 @@
+# 스몰토크·리액션 롤플레이
+=== st-party | 파티에서 처음 만난 사람 | 친구 생일 파티에서 처음 보는 사람과 대화를 시작하세요. | 나 | 처음 만난 알렉스
+M 인사하고 이름 말하기 | 공통점 찾기 | 대화 이어 가기
+P Nice to meet you ; How do you know ~? ; What about you?
+N 생일 파티, 음료를 들고 서 있는데 옆 사람과 눈이 마주쳤어요.
+> Hi! I don't think we've met. I'm Alex. | 안녕하세요! 처음 뵙는 것 같네요. 저는 알렉스예요.
+< 반갑다고 하고 이름이 민지라고 말하세요. | Nice to meet you | 1 | nice|good|great|pleasure ;; meet|minji|i'm|name | Nice to meet you, Alex. I'm Minji. || Hi Alex, I'm Minji. Nice to meet you. | And you are? = 성함이 어떻게 되세요?
+> So, how do you know Sarah? | 그런데 사라랑은 어떻게 아는 사이예요?
+< 대학 친구라고 하고, 알렉스는 어떻게 아는지 물어보세요. | What about you? | 2 | college|university|school|work|friend ;; what about you|how about you|and you|how do you know | We went to college together. What about you? || She's my friend from university. How do you know her? | And how do you know her? = 그쪽은 어떻게 알아요?
+{
+> We work together. We're both designers. | 같이 일해요. 둘 다 디자이너예요.
+< 멋지다고 하고, 어떤 디자인을 하는지 물어보세요. | What kind of ~? | 3 | what kind|what sort|what type|what do you design|which ;; design | Cool! What kind of design do you do? || That's great. What do you design? | Any questions? = 궁금한 거 있어요?
+|
+> We play tennis together on Sundays. | 일요일마다 같이 테니스를 쳐요.
+< 테니스 친 지 얼마나 됐는지 물어보세요. | How long have you ~? | 3 | how long ;; play|tennis|been | Oh nice! How long have you played tennis? || How long have you been playing? | Do you play any sports? = 운동하는 거 있어요?
+}
+> For about five years. It's been fun. | 5년쯤 됐어요. 재미있어요.
+< 재밌겠다고 맞장구치세요. | Sounds like ~ | - | sound|cool|great|fun|nice|awesome|interesting|amazing | That sounds like fun! || Sounds great! | What do you think? = 어떻게 생각해요?
+
+=== st-reunion | 오랜만에 만난 친구 | 길에서 오랜만에 대학 동기를 만났어요. 근황을 나누고 다음 약속을 잡으세요. | 나 | 대학 동기 준호
+M 반갑게 인사하기 | 근황 말하기 | 다음 만남 제안하기
+P Long time no see ; I've been ~ing lately ; Let's ~ sometime
+N 길을 걷다가 누가 이름을 불러요.
+> Hey! Is that you? Wow! | 어! 너 맞지? 와!
+< 오랜만이라고 반갑게 인사하세요. | Long time no see | 1 | long time|been a while|been ages|been forever|so good to see|great to see ;; | Long time no see! || Wow, it's been a while! | Don't you remember me? = 나 기억 안 나?
+> How have you been? | 어떻게 지냈어?
+< 요즘 새 일을 시작해서 바빴다고 말하세요. | I've been ~ing lately | 2 | busy|working|job|new ;; been|lately|these days|recently | I've been really busy lately. I started a new job. || I've been working a lot these days. | What have you been up to? = 요즘 뭐 하고 지냈어?
+{
+> Congrats! Where do you work now? | 축하해! 지금 어디서 일해?
+< 광고 회사에서 일한다고 하고, 준호는 어떻게 지냈는지 물어보세요. | What about you? | - | ad|advertising|marketing|company|work ;; what about you|how about you|and you|how have you been | At an advertising company. What about you? || I work in marketing. How about you? | And you? = 너는?
+|
+> Same here. Work is crazy. | 나도 그래. 일이 장난 아니야.
+< 무슨 말인지 안다고 공감하고, 요즘 뭐 하는지 물어보세요. | I know, right? | - | know|get it|same|totally|understand ;; what|how | I know, right? What are you working on these days? || I totally get it. How's your job going? | So how are things with you? = 너는 요즘 어때?
+}
+> Not bad. Hey, we should catch up properly. | 나쁘지 않아. 야, 제대로 한번 만나야겠다.
+< 다음 주에 저녁 같이 먹자고 제안하세요. | Let's ~ sometime | 3 | dinner|lunch|coffee|drink|eat ;; let's|how about|why don't|want to|should | Let's grab dinner next week! || How about dinner sometime next week? | So, what do you say? = 그래서 어때?
+> Sounds great. I'll text you! | 좋아. 문자할게!
+
+=== st-weekend | 월요일 아침 동료와 주말 이야기 | 월요일 아침 사무실에서 동료와 주말 이야기를 나누세요. | 나 | 동료 에이미
+M 주말 안부 묻기 | 내 주말 이야기하기 | 반응하기
+P How was your weekend? ; I went ~ ; Sounds like ~
+N 월요일 아침, 커피를 들고 자리에 앉았어요.
+> Good morning! | 좋은 아침이에요!
+< 인사하고 주말은 어땠는지 물어보세요. | How was your weekend? | 1 | weekend ;; how was|how's|how did|good|nice | Morning! How was your weekend? || Good morning! Did you have a good weekend? | Is everything okay? = 괜찮아요?
+> It was great. I went camping with my family. How about you? | 좋았어요. 가족이랑 캠핑 갔어요. 당신은요?
+< 친구들과 등산을 갔다고 말하세요. | I went ~ | 2 | went|go|did|had ;; hik|mountain|climb | I went hiking with my friends. || I went to the mountains with some friends. | What did you do? = 뭐 했어요?
+{
+> Nice! Which mountain? | 좋네요! 어느 산이요?
+< 북한산에 갔는데 경치가 정말 좋았다고 말하세요. | It was ~ | - | bukhansan|mountain|bukhan ;; view|beautiful|amazing|great|nice | Bukhansan. The view was amazing! || We went to Bukhansan. It was beautiful. | Where did you go? = 어디 갔어요?
+|
+> Wasn't it raining on Saturday? | 토요일에 비 오지 않았어요?
+< 일요일에 가서 날씨가 좋았다고 말하세요. | It was ~ | - | sunday ;; weather|sunny|nice|good|great|clear | We went on Sunday. The weather was great. || Yes, so we went on Sunday. It was sunny. | Did the weather hold up? = 날씨는 괜찮았어요?
+}
+> I fell asleep at seven last night. I'm so tired. | 어젯밤 7시에 잠들었어요. 너무 피곤해요.
+< 피곤하겠다고 반응해 주세요. | I bet ~ / You must be ~ | 3 | bet|must|sound|poor|oh no|wow ;; tired|exhausted|fun|busy|weekend | I bet you're exhausted! || You must be so tired. | What do you think? = 어떻게 생각해요?
+> Ha, I need more coffee. | 하하, 커피가 더 필요해요.
+
+=== st-compliment | 칭찬하고 받기 | 동료의 새 헤어스타일을 칭찬하고, 대화를 이어 가세요. | 나 | 동료 케빈
+M 칭찬하기 | 질문하기 | 칭찬에 답하기
+P I love your ~ ; Where did you ~? ; Thanks, ~
+N 동료 케빈이 머리를 짧게 자르고 출근했어요.
+> Morning. | 좋은 아침이에요.
+< 새 헤어스타일이 너무 좋다고 칭찬하세요. | I love your ~ | 1 | hair|haircut|look|style ;; love|like|great|nice|cool|looks good|suits | I love your new haircut! || Your new hairstyle looks great! | Do you notice anything different? = 뭔가 달라진 거 보여요?
+> Oh, thanks! I wasn't sure about it. | 아, 고마워요! 긴가민가했거든요.
+< 정말 잘 어울린다고 하고, 어디서 잘랐는지 물어보세요. | Where did you ~? | 2 | where ;; cut|get|go|do|salon | It really suits you. Where did you get it cut? || Where did you go? It looks great. | Any questions? = 궁금한 거 있어요?
+> At a small place near the station. By the way, nice jacket! | 역 근처 작은 가게에서요. 그런데 재킷 멋지네요!
+{
+< 고맙다고 하고, 세일할 때 샀다고 말하세요. | Thanks, ~ | 3 | thank|thanks|appreciate ;; sale|cheap|discount|deal|bought|got | Thanks! I got it on sale. || Thank you. I bought it at a discount. | Is it new? = 새 거예요?
+|
+< 고맙다고 하고, 언니가 선물해 줬다고 말하세요. | Thanks, ~ | 3 | thank|thanks|appreciate ;; sister|gift|present|gave | Thanks! It was a gift from my sister. || Thank you. My sister gave it to me. | Where did you get it? = 어디서 샀어요?
+}
+> Lucky you! | 좋겠다!
+
+=== st-leaving | 대화 마무리하고 자리 뜨기 | 모임에서 이야기하던 사람에게 자연스럽게 인사하고 먼저 떠나세요. | 나 | 지인 레이첼
+M 떠나야 한다고 말하기 | 다음을 기약하기 | 안부 전하기
+P I should get going ; Let's ~ sometime ; Say hi to ~ for me
+N 모임이 길어지고 있어요. 내일 일찍 일어나야 해요.
+> ...and that's how we ended up in Paris! | …그렇게 해서 파리까지 가게 됐지 뭐예요!
+< 재밌었다고 하고, 이제 가 봐야 한다고 말하세요. | I should get going | 1 | get going|go|leave|head|take off ;; should|have to|need to|gotta|better | That's amazing. I should get going, though. || What a story! I have to head out now. | Is everything okay? = 무슨 일 있어요?
+> Oh, already? | 아, 벌써요?
+< 내일 아침 일찍 일이 있다고 설명하세요. | I have to ~ | - | early|morning|tomorrow ;; work|meeting|up|have|get | I have to get up early tomorrow. || I have an early meeting tomorrow morning. | Why so early? = 왜 그렇게 일찍요?
+{
+> I understand. It was great talking with you. | 이해해요. 이야기 나눠서 즐거웠어요.
+< 나도 그렇다고 하고, 다음에 커피 한잔하자고 하세요. | Let's ~ sometime | 2 | coffee|lunch|dinner|drink|meet|catch up ;; let's|we should|sometime|soon|again | Me too. Let's grab coffee sometime. || You too. We should catch up again soon. | Should we meet again? = 다음에 또 볼까요?
+|
+> Do you want to share a taxi? | 택시 같이 탈래요?
+< 고맙지만 버스 타고 간다고 하고, 다음에 또 보자고 하세요. | Let's ~ sometime | 2 | bus|subway|walk|okay|fine ;; next time|again|sometime|soon|see you | Thanks, but I'll take the bus. Let's meet again sometime. || That's okay, I'll take the subway. See you next time! | So how are you getting home? = 집에는 어떻게 가요?
+}
+> Sure! Have a good night. | 그래요! 좋은 밤 보내요.
+< 남편분께 안부 전해 달라고 하세요. | Say hi to ~ for me | 3 | say hi|say hello|give my|tell|regards ;; husband|him|for me | Say hi to your husband for me. || Please give my regards to your husband. | Anything else? = 또 할 말 있어요?
+> I will. Bye! | 그럴게요. 안녕히 가세요!

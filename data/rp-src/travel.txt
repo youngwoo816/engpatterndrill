@@ -1,0 +1,102 @@
+# 여행 영어 롤플레이
+=== travel-hotel | 호텔 방 문제 해결 | 체크인 후 방에 문제가 생겼어요. 프런트 직원에게 문제를 설명하고 해결해 달라고 요청하세요. | 투숙객 | 호텔 직원
+M 예약 확인하기 | 방 문제 설명하기 | 해결 방법 요청하기
+P I have a reservation ~ ; Is ~ included? ; Sorry, but there's a problem with ~ ; Could I ~? ; Is there any way ~?
+N 호텔 프런트에 도착했어요.
+> Good evening! Welcome to the Grand Hotel. How can I help you? | 안녕하세요! 그랜드 호텔에 오신 걸 환영해요. 무엇을 도와드릴까요?
+< 김민지 이름으로 예약했다고 말하세요. | I have a reservation ~ | 1 | reservation|booking|booked|reserved | Hi, I have a reservation under Kim. || I have a reservation under Minji Kim. | Do you have a reservation with us? = 저희 호텔에 예약하셨나요? || Under what name is the reservation? = 어떤 이름으로 예약하셨어요?
+> Let me check... Yes, a double room for two nights. Here's your key. You're in room 805. | 확인해 볼게요… 네, 더블룸 2박이시네요. 열쇠 여기 있어요. 805호예요.
+< 고맙다고 하고, 조식이 포함인지 물어보세요. | Is ~ included? | - | breakfast ;; includ | Thank you. Is breakfast included? || Thanks. Is breakfast included in the price? | Is there anything you'd like to know about your stay? = 숙박 관련해서 궁금한 게 있으세요? || Do you have any questions about the room? = 방에 대해 궁금한 점 있으세요?
+> Yes, it is. Breakfast is served from seven to ten on the second floor. | 네, 포함이에요. 조식은 2층에서 7시부터 10시까지예요.
+N 방에 들어가 보니 에어컨이 작동하지 않아요. 다시 프런트로 갑니다.
+> Hello again. Is everything all right with your room? | 다시 오셨네요. 방은 괜찮으세요?
+< 죄송하지만 방에 문제가 있다고, 에어컨이 작동하지 않는다고 말하세요. | Sorry, but there's a problem with ~ | 2 | air ?con|\bac\b|a/c|air-con|cooling|cooler ;; not|n't|broken|doesn|stopped | Sorry, but there's a problem with my room. The air conditioner isn't working. || The AC in my room isn't working. | Oh, is something wrong with your room? = 아, 방에 무슨 문제가 있나요? || What seems to be the problem? = 어떤 문제가 있으세요?
+{
+> I'm so sorry. I can send someone to fix it, but it might take about an hour. | 정말 죄송해요. 수리할 사람을 보낼 수 있는데 한 시간쯤 걸릴 수 있어요.
+< 그렇게 오래 기다릴 수 없으니, 다른 방으로 바꿀 수 있는지 물어보세요. | Could I ~? | 3 | change|switch|move|another|different|new ;; room | I can't wait that long. Could I change to a different room? || Could I move to another room? | What would you like me to do? = 어떻게 해 드릴까요? || Would you prefer something else? = 다른 방법을 원하세요?
+> Of course. I can move you to room 1203. It has a nice city view. | 물론이죠. 1203호로 옮겨 드릴게요. 시내 전망이 좋아요.
+< 고맙다고 하고, 짐 옮기는 걸 도와줄 수 있는지 물어보세요. | Could you ~? | - | bag|luggage|suitcase|things | Thank you! Could you help me with my luggage? || Great, thanks. Could someone help me with my bags? | Is there anything else I can help you with? = 더 도와드릴 게 있을까요?
+> Sure, someone will be up in a few minutes. Enjoy your stay! | 그럼요, 몇 분 안에 올라갈 거예요. 즐거운 시간 되세요!
+|
+> I'm sorry about that. Unfortunately, we're fully booked tonight, so I can't give you another room. | 죄송해요. 안타깝게도 오늘 밤은 만실이라 다른 방을 드릴 수가 없어요.
+< 혹시 다른 방법이 있는지 물어보세요. | Is there any way ~? | 3 | any ?way|anything|other option|something|what (else )?can | Is there any way you could help me out? || Is there anything else you can do? | I'm sorry. What would you like me to do? = 죄송해요. 어떻게 해 드리면 될까요?
+> Let me see... I can bring you a fan right now and give you a free breakfast tomorrow. Would that be okay? | 음… 지금 선풍기를 갖다드리고 내일 조식을 무료로 드릴게요. 괜찮으시겠어요?
+< 그거면 괜찮다고 하고, 고맙다고 말하세요. | That works | - | okay|ok|fine|great|good|works|sounds|perfect|sure | That's fine. Thank you so much. || That works for me. Thanks a lot. | So, would that be okay with you? = 그럼 괜찮으시겠어요?
+> You're welcome. I'll send the fan up right away. Have a good night! | 별말씀을요. 선풍기 바로 올려 보낼게요. 좋은 밤 되세요!
+}
+
+=== travel-checkin | 공항 체크인과 좌석 변경 | 공항 카운터에서 체크인하고, 원하는 좌석으로 바꿔 달라고 요청하세요. | 승객 | 항공사 직원
+M 체크인하기 | 좌석 요청하기 | 수하물 확인하기
+P I'd like to ~ ; Could I get ~? ; Do I need to ~?
+N 인천공항 출국 카운터 앞이에요.
+> Good morning. Where are you flying today? | 안녕하세요. 오늘 어디로 가세요?
+< 런던행 비행기 체크인하고 싶다고 말하세요. | I'd like to ~ | 1 | check ?in|checking in ;; london|flight | I'd like to check in for my flight to London. || Hi, I'd like to check in, please. I'm flying to London. | Are you checking in today? = 오늘 체크인하시나요? || Where are you headed? = 어디로 가세요?
+> May I see your passport, please? ... Thank you. You have a middle seat. | 여권 보여 주시겠어요? … 감사합니다. 가운데 좌석이네요.
+< 통로 쪽 좌석으로 받을 수 있는지 물어보세요. | Could I get ~? | 2 | aisle|window ;; seat|could|can|possible | Could I get an aisle seat, please? || Is it possible to get an aisle seat? | Is there anything you'd like to change? = 바꾸고 싶은 게 있으세요?
+{
+> Sure, I can give you 32C. That's an aisle seat. | 네, 32C로 드릴게요. 통로 쪽이에요.
+< 고맙다고 하고, 가방 두 개를 부쳐야 한다고 말하세요. | I need to ~ | 3 | bag|luggage|suitcase ;; two|2|check|need | Thank you. I need to check two bags. || Great. I have two bags to check. | Do you have any bags to check? = 부치실 짐 있으세요?
+|
+> I'm sorry, all the aisle seats are taken. | 죄송해요, 통로 쪽 좌석이 다 찼어요.
+< 그럼 창가 좌석은 있는지 묻고, 가방 하나를 부친다고 말하세요. | Is there ~? | 3 | window ;; bag|luggage|suitcase|check | Is there a window seat, then? I have one bag to check. || Then could I get a window seat? And I'd like to check one bag. | Do you have any bags to check? = 부치실 짐 있으세요?
+}
+> Okay. Please put your bags on the scale. | 네. 가방을 저울 위에 올려 주세요.
+< 기내에 노트북을 들고 타도 되는지 물어보세요. | Do I need to ~? | - | laptop|computer ;; carry|take|bring|cabin|on board|with me | Can I take my laptop on board? || Do I need to check my laptop, or can I carry it? | Any other questions? = 다른 질문 있으세요?
+> Yes, keep it in your carry-on. Here's your boarding pass. Gate 23. | 네, 기내 가방에 넣어 가세요. 탑승권 여기 있어요. 23번 게이트예요.
+
+=== travel-restaurant | 식당에서 주문하기 | 식당에서 알레르기를 알리고 원하는 대로 주문하세요. | 손님 | 종업원
+M 추천 묻기 | 알레르기 알리기 | 주문하기
+P What do you recommend? ; I'm allergic to ~ ; I'll have ~ ; Could I get it without ~?
+N 레스토랑에 자리를 잡았어요.
+> Hi there! Are you ready to order? | 안녕하세요! 주문하시겠어요?
+< 아직이라고 하고, 뭘 추천하는지 물어보세요. | What do you recommend? | 1 | recommend|suggest|popular|best|good ;; what|any | Not yet. What do you recommend? || Hmm, what would you suggest? | Do you need a few more minutes? = 시간이 좀 더 필요하세요?
+> Our seafood pasta is very popular. | 해산물 파스타가 인기가 많아요.
+< 새우 알레르기가 있다고 말하세요. | I'm allergic to ~ | 2 | allerg|can't eat|cannot eat ;; shrimp|seafood|prawn|shellfish | Oh, I'm allergic to shrimp. || Sorry, I'm allergic to seafood. | Is there anything I should know? = 제가 알아야 할 게 있을까요?
+{
+> No problem. The chicken salad is great, too. It comes with nuts. | 괜찮아요. 치킨 샐러드도 맛있어요. 견과류가 들어가요.
+< 치킨 샐러드로 하되 견과류는 빼 달라고 주문하세요. | Could I get it without ~? | 3 | chicken|salad ;; without|no nuts|no |take out|leave out|have|get | I'll have the chicken salad. Could I get it without nuts? || Could I get the chicken salad without nuts? | So what would you like? = 그럼 뭘로 하시겠어요?
+|
+> Then how about our steak? It comes with fries. | 그럼 스테이크는 어떠세요? 감자튀김이 같이 나와요.
+< 스테이크로 하고 미디엄으로 해 달라고 주문하세요. | I'll have ~ | 3 | steak ;; medium|rare|well | I'll have the steak, medium, please. || The steak sounds good. Medium, please. | So what would you like? = 그럼 뭘로 하시겠어요?
+}
+> Great choice. Anything to drink? | 좋은 선택이에요. 음료는요?
+< 탄산수 한 병 달라고 하세요. | Can I get ~? | - | sparkling|soda|water|coke|juice ;; can i|could i|i'll|i will|please | Can I get a sparkling water, please? || I'll have a sparkling water. | Would you like anything to drink? = 음료는 뭘로 하시겠어요?
+> Coming right up! | 바로 가져다드릴게요!
+
+=== travel-directions | 길 묻고 버스 타기 | 처음 온 도시에서 박물관 가는 길을 묻고 버스를 확인하세요. | 여행자 | 현지인
+M 길 묻기 | 교통편 확인하기 | 소요 시간 묻기
+P How do I get to ~? ; Which bus goes to ~? ; How long does it take?
+N 낯선 거리에서 지나가는 사람에게 말을 겁니다.
+> Hi, you look a little lost. Can I help? | 안녕하세요, 길을 잃으신 것 같네요. 도와드릴까요?
+< 시립 박물관에 어떻게 가는지 물어보세요. | How do I get to ~? | 1 | museum ;; get to|go to|how|where|way | Yes, please. How do I get to the City Museum? || How can I get to the museum? | Where are you trying to go? = 어디 가시려고요?
+> It's a bit far to walk. You should take a bus. | 걸어가기엔 좀 멀어요. 버스를 타세요.
+< 어느 버스가 박물관에 가는지 물어보세요. | Which bus goes to ~? | 2 | bus|number ;; which|what | Which bus goes to the museum? || What bus should I take? | Do you know which bus to take? = 어느 버스 타는지 아세요?
+{
+> Take the number 12 from that stop across the street. | 길 건너 정류장에서 12번을 타세요.
+< 거기까지 얼마나 걸리는지 물어보세요. | How long does it take? | 3 | how long|how many minutes|take ;; take|get|there|ride | How long does it take to get there? || How long is the ride? | Anything else? = 또 궁금한 거 있으세요?
+|
+> The number 5, but it only comes every thirty minutes. Or you can take a taxi. | 5번인데 30분마다 와요. 아니면 택시를 타셔도 돼요.
+< 택시로는 얼마나 걸리는지 물어보세요. | How long does it take? | 3 | how long|how many minutes ;; taxi|cab|car | How long does it take by taxi? || By taxi, how long would it take? | Anything else? = 또 궁금한 거 있으세요?
+}
+> About fifteen minutes. | 15분쯤이요.
+< 도와줘서 고맙다고 말하세요. | Thanks for ~ing | - | thank|thanks|appreciate | Thank you so much for your help! || Thanks for helping me. | Is there anything else? = 더 필요한 거 있으세요?
+> You're welcome. Enjoy the museum! | 천만에요. 박물관 즐겁게 구경하세요!
+
+=== travel-return | 옷 교환·환불하기 | 어제 산 재킷이 작아요. 가게에서 교환이나 환불을 요청하세요. | 손님 | 점원
+M 용건 말하기 | 문제 설명하기 | 해결 방법 고르기
+P I'd like to return ~ ; It's too ~ ; Do you have this in ~?
+N 영수증을 들고 옷 가게에 갔어요.
+> Hi! What can I do for you today? | 안녕하세요! 무엇을 도와드릴까요?
+< 어제 산 이 재킷을 반품하고 싶다고 말하세요. | I'd like to return ~ | 1 | return|exchange|refund|bring back ;; jacket|this | I'd like to return this jacket. I bought it yesterday. || Hi, I'd like to return this jacket, please. | How can I help you? = 어떻게 도와드릴까요?
+> Sure. Is there something wrong with it? | 네. 뭔가 문제가 있나요?
+< 너무 작다고 설명하세요. | It's too ~ | 2 | small|tight|big|large|short ;; too|doesn't fit|does not fit|not fit | It's too small for me. || It doesn't fit. It's too tight. | What's wrong with it? = 뭐가 문제인가요?
+{
+> I see. Would you like to exchange it for a bigger size? | 그렇군요. 더 큰 사이즈로 교환하시겠어요?
+< 라지 사이즈가 있는지 물어보세요. | Do you have this in ~? | 3 | large|bigger|medium|size|\bl\b ;; have|got|is there|available | Yes. Do you have this in a large? || Do you have it in a bigger size? | Which size would you like? = 어떤 사이즈로 드릴까요?
+|
+> Do you have the receipt? We can give you a full refund. | 영수증 있으세요? 전액 환불해 드릴 수 있어요.
+< 영수증이 여기 있다고 하고, 카드로 환불해 달라고 하세요. | Could I ~? | 3 | receipt|here ;; refund|card|money|back | Yes, here's the receipt. Could I get a refund to my card? || Here it is. Can you put the refund on my card? | How would you like your refund? = 환불은 어떻게 해 드릴까요?
+}
+> All done! Is there anything else? | 다 됐어요! 더 필요한 거 있으세요?
+< 괜찮다고 하고 고맙다고 말하세요. | That's all | - | no|that's all|that's it|nothing|thank|thanks | No, that's all. Thank you! || That's it. Thanks for your help. | Anything else today? = 오늘 다른 건요?
+> Have a nice day! | 좋은 하루 되세요!

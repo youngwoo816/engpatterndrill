@@ -1,0 +1,86 @@
+# 일상 대화 롤플레이 (형식은 tools/rp_build.py 참고)
+=== daily-weekend | 주말 약속 잡기 | 친구와 이번 주말에 만날 약속을 잡아 보세요. | 나 | 친구 민
+M 함께 할 일 제안하기 | 시간 정하기 | 기대감 표현하기
+P How about ~ing? ; Why don't we ~? ; I can't wait to ~
+N 금요일 저녁, 친구 민에게서 전화가 왔어요.
+> Hey! Are you free this weekend? | 안녕! 이번 주말에 시간 돼?
+< 응, 토요일에 영화 보러 가는 거 어떠냐고 제안하세요. | How about ~ing? | 1 | movie|film|cinema ;; how about|what about|why don't|let's | Yeah! How about going to a movie on Saturday? || How about watching a movie on Saturday? | So what do you want to do? = 그래서 뭐 하고 싶어?
+{
+> Sounds good, but I'm busy until three. | 좋아, 근데 나 3시까지 바빠.
+< 그럼 5시에 만나는 게 어떠냐고 제안하세요. | Why don't we ~? | 2 | five|5|six|6|seven|7|four|4 ;; meet|see|how about|why don't|let's | Then why don't we meet at five? || How about meeting at five, then? | What time works for you? = 몇 시가 좋아?
+|
+> Saturday's tough for me. I have a family dinner. | 토요일은 좀 어려워. 가족 저녁 식사가 있어.
+< 그럼 일요일 오후 2시는 어떠냐고 물어보세요. | How about ~? | 2 | sunday ;; two|2|three|3|afternoon|noon|one|1 | How about Sunday at two, then? || Why don't we meet on Sunday afternoon at two? | When are you free, then? = 그럼 언제 시간 돼?
+}
+> Perfect. I'll book the tickets. | 좋아. 내가 표 예매할게.
+< 고맙다고 하고, 빨리 보고 싶다고 말하세요. | I can't wait to ~ | 3 | wait|excited|looking forward ;; see|watch|movie|it|you | Thanks! I can't wait to see it. || Great, thanks. I can't wait to see you. | So, are you excited? = 그래서, 기대돼?
+> Me too. See you then! | 나도. 그때 봐!
+
+=== daily-late | 약속에 늦을 때 | 친구와의 약속에 늦게 생겼어요. 미리 연락해서 사과하고 상황을 설명하세요. | 나 | 친구 지나
+M 늦는다고 알리기 | 이유 설명하기 | 대안 제안하기
+P I'm running late ; I was going to ~ ; Why don't you ~?
+N 약속 시간 10분 전, 버스가 오지 않아요. 친구에게 전화를 겁니다.
+> Hi! I'm already here. Where are you? | 안녕! 나 벌써 도착했어. 어디야?
+< 미안하다고 하고, 좀 늦을 것 같다고 말하세요. | I'm running late | 1 | late|delayed|behind ;; sorry|i'm|i am | Sorry, I'm running late. || I'm so sorry, I'm going to be late. | Wait, are you coming? = 잠깐, 오고 있는 거야?
+> Oh no. What happened? | 저런. 무슨 일이야?
+< 버스를 타려고 했는데 버스가 안 온다고 설명하세요. | I was going to ~ | 2 | bus ;; going to|was gonna|didn't come|never came|hasn't come|isn't coming|not coming|missed|late|delayed | I was going to take the bus, but it never came. || I missed the bus, and the next one hasn't come yet. | Did something happen on the way? = 오는 길에 무슨 일 있었어?
+{
+> How long will it take you? | 얼마나 걸릴 것 같아?
+< 20분쯤 걸리니 먼저 커피를 주문하라고 하세요. | Why don't you ~? | 3 | coffee|order|drink|inside|start|first ;; why don't you|you can|go ahead|please|you could|maybe | About twenty minutes. Why don't you order a coffee first? || Why don't you go ahead and order? I'll be there in twenty minutes. | So what should I do while I wait? = 그럼 기다리는 동안 뭐 하지?
+|
+> It's really cold out here. | 여기 밖이 너무 추워.
+< 카페 안에 들어가서 기다리라고 하세요. | Why don't you ~? | 3 | inside|in the|cafe|café|coffee shop|go in|warm ;; why don't you|you should|go|please|maybe | Why don't you wait inside the café? || Why don't you go into the coffee shop and wait? | So where should I wait? = 그럼 어디서 기다릴까?
+}
+> Okay, no problem. See you soon! | 응, 괜찮아. 이따 봐!
+
+=== daily-neighbor | 이웃에게 소음 부탁하기 | 밤늦게 윗집 음악 소리가 너무 커요. 정중하게 줄여 달라고 부탁하세요. | 아랫집 주민 | 윗집 이웃
+M 정중하게 말 꺼내기 | 문제 설명하기 | 부탁하기
+P Sorry to bother you, but ~ ; It's a little ~ ; Could you ~ a little?
+N 밤 11시, 윗집 문을 두드립니다.
+> Oh, hi. Can I help you? | 아, 안녕하세요. 무슨 일이세요?
+< 방해해서 미안하다고 하고, 아랫집에 산다고 말하세요. | Sorry to bother you, but ~ | 1 | sorry|excuse me ;; downstairs|below|live|neighbor|neighbour | Sorry to bother you, but I live downstairs. || Hi, sorry to bother you. I'm your neighbor from downstairs. | Sorry, who are you? = 죄송한데 누구세요?
+> Oh, nice to meet you. Is something wrong? | 아, 반가워요. 무슨 문제 있으세요?
+< 음악 소리가 좀 커서 잠을 못 자겠다고 설명하세요. | It's a little ~ | 2 | music|noise|sound|loud ;; sleep|loud|hear | The music is a little loud, and I can't sleep. || It's a bit loud, and I have to sleep early tonight. | Is there a problem? = 문제가 있나요?
+{
+> Oh, I'm so sorry! I didn't realize. | 어머, 정말 죄송해요! 몰랐어요.
+< 소리를 조금만 줄여 줄 수 있는지 부탁하세요. | Could you ~ a little? | 3 | turn|keep|lower|quiet ;; down|quiet|lower|little | Could you turn it down a little? || Could you keep it down a little, please? | So, what would you like me to do? = 그럼 어떻게 해 드릴까요?
+|
+> We're having a small party. It'll end soon. | 작은 파티 중이에요. 곧 끝나요.
+< 몇 시에 끝나는지 묻고, 그 전까지 조금만 줄여 달라고 하세요. | Could you ~ a little? | 3 | turn|keep|lower|quiet ;; down|quiet|lower|little | Could you turn it down a little until then? || What time will it end? Could you keep it down a little? | What would you like me to do? = 어떻게 해 드릴까요?
+}
+> Of course. Sorry again, and good night! | 물론이죠. 다시 한번 죄송해요. 안녕히 주무세요!
+
+=== daily-housewarming | 집들이 초대받기 | 친구가 새집으로 초대했어요. 초대에 답하고, 도울 일을 제안하세요. | 나 | 친구 수진
+M 초대에 응하기 | 도움 제안하기 | 고마움 표현하기
+P I'd love to ~ ; Do you want me to ~? ; Thanks for ~ing
+N 친구 수진이 메시지를 보냈어요.
+> I just moved into my new place! Would you like to come over on Friday? | 나 새집으로 이사했어! 금요일에 놀러 올래?
+< 좋다고, 꼭 가고 싶다고 말하세요. | I'd love to ~ | 1 | love to|i'd like to|of course|sure|definitely|yes|count me in ;; come|go|be there|visit | I'd love to come! || Of course, I'd love to come over. | So, can you come? = 그래서, 올 수 있어?
+> Great! It's at seven. | 잘됐다! 7시야.
+< 뭐 좀 가져갈지 물어보세요. | Do you want me to ~? | 2 | bring|get|buy|take ;; want me|should i|can i|shall i|need | Do you want me to bring anything? || Should I bring some drinks or snacks? | Is there anything you'd like to ask? = 물어볼 거 있어?
+{
+> Maybe some dessert? | 디저트 좀 가져올래?
+< 좋다고, 케이크를 가져가겠다고 하세요. | I'll ~ | - | cake|dessert|pie|cookies|ice cream ;; i'll|i will|bring|get|sure | Sure, I'll bring a cake. || No problem. I'll get some dessert. | What will you bring? = 뭐 가져올 거야?
+|
+> No need. Just bring yourself! | 필요 없어. 몸만 와!
+< 알겠다고 하고, 주소를 문자로 보내 달라고 하세요. | Could you ~? | - | address|location ;; text|send|message | Okay! Could you text me the address? || Got it. Can you send me the address? | Do you need anything else? = 더 필요한 거 있어?
+}
+> See you on Friday! | 금요일에 봐!
+< 초대해 줘서 고맙다고 말하세요. | Thanks for ~ing | 3 | thank|thanks ;; invit|asking|having | Thanks for inviting me! || Thank you for having me. | Anything else? = 또 할 말 있어?
+
+=== daily-lost | 잃어버린 물건 찾기 | 카페에서 휴대폰이 안 보여요. 친구에게 도움을 요청하세요. | 나 | 친구 태오
+M 문제 알리기 | 도움 요청하기 | 마지막 기억 말하기
+P I can't find my ~ ; Can you help me ~? ; I think I ~
+N 카페에서 나가려는데 주머니가 비어 있어요.
+> Ready to go? | 갈 준비 됐어?
+< 잠깐만, 휴대폰을 못 찾겠다고 말하세요. | I can't find my ~ | 1 | phone|cell|mobile ;; can't find|cannot find|lost|missing|where is|don't know where | Wait, I can't find my phone. || Hold on. I can't find my phone anywhere. | What's wrong? = 왜 그래?
+> Oh no. Are you sure? | 저런. 확실해?
+< 찾는 것 좀 도와 달라고 부탁하세요. | Can you help me ~? | 2 | help ;; find|look|search | Can you help me find it? || Could you help me look for it? | What do you want me to do? = 내가 뭘 해 줄까?
+{
+> Sure. When did you last use it? | 그럼. 마지막으로 언제 썼어?
+< 계산할 때 테이블에 둔 것 같다고 말하세요. | I think I ~ | 3 | think|maybe|probably ;; table|counter|pay|paid|left|put | I think I left it on the table when I paid. || I think I put it on the counter. | Do you remember where you put it? = 어디 뒀는지 기억나?
+|
+> Let me call it. ... I hear it ringing! | 내가 전화해 볼게. … 벨 소리 들린다!
+< 화장실에 두고 온 것 같다고 말하세요. | I think I ~ | 3 | think|maybe|probably|must ;; bathroom|restroom|toilet|left|put | I think I left it in the restroom. || It must be in the bathroom. I think I left it there. | Where do you think it is? = 어디 있는 것 같아?
+}
+> Found it! Here you go. | 찾았다! 여기 있어.
