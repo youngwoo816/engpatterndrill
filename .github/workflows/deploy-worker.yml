@@ -1,0 +1,76 @@
+# 서버(Cloudflare 워커 rep-english) 자동 배포
+# push/worker.js가 main에 올라오면 자동 배포. Actions 탭에서 수동 실행(Run workflow)도 가능.
+# 필요한 저장소 비밀(Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  : Cloudflare API 토큰 ("Edit Cloudflare Workers" 템플릿)
+#   CLOUDFLARE_ACCOUNT_ID : Cloudflare 계정 ID
+#   CF_KV_ID              : KV(rep-english-push)의 ID
+# 워커의 비밀(ADMIN_KEY, AZURE_*)과 대시보드에서 넣은 변수는 그대로 유지됨 (keep_vars)
+name: Deploy worker
+
+on:
+  push:
+    branches: [main]
+    paths: ["push/worker.js"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 설정 확인
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KV: ${{ secrets.CF_KV_ID }}
+        run: |
+          miss=""
+          [ -n "$TOKEN" ] || miss="$miss CLOUDFLARE_API_TOKEN"
+          [ -n "$ACCOUNT" ] || miss="$miss CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$KV" ] || miss="$miss CF_KV_ID"
+          if [ -n "$miss" ]; then echo "::error::저장소 비밀이 없어요:$miss (push/DEPLOY.md 참고)"; exit 1; fi
+          echo "$KV" | grep -Eq '^[0-9a-f]{32}$' || { echo "::error::CF_KV_ID 형식이 달라요 (32자리 영문·숫자 ID)"; exit 1; }
+
+      - name: 배포 설정 파일 만들기
+        env:
+          KV: ${{ secrets.CF_KV_ID }}
+        run: |
+          cat > wrangler.toml <<TOML
+          name = "rep-english"
+          main = "push/worker.js"
+          compatibility_date = "2025-01-01"
+          workers_dev = true
+          keep_vars = true
+
+          [[kv_namespaces]]
+          binding = "SUBS"
+          id = "$KV"
+
+          [triggers]
+          crons = ["*/5 * * * *"]
+          TOML
+          sed -i 's/^ *//' wrangler.toml
+
+      - name: 문법 검사
+        run: node --input-type=module -e "await import('./push/worker.js'); console.log('ok')"
+
+      - name: 배포
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: 동작 확인
+        run: |
+          sleep 5
+          v=$(grep -o 'version: [0-9]*' push/worker.js | head -1 | grep -o '[0-9]*')
+          r=$(curl -s https://rep-english.youngwoo816.workers.dev/)
+          echo "$r"
+          echo "$r" | grep -q "\"version\":$v" || { echo "::error::배포 후 버전이 $v이 아니에요"; exit 1; }
