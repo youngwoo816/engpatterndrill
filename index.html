@@ -1465,10 +1465,31 @@ function rpAnswer(text){
   } else {
     R.fails++; R.live = text;
     R.log.push({ me: text, ok: false });
-    R.log.push({ p: R.fails === 1 ? "Sorry, I didn't quite get that. Could you say it again?" : "Hmm, I'm not sure what you mean.", pk: R.fails === 1 ? "죄송한데 잘 못 알아들었어요. 다시 말씀해 주시겠어요?" : "음, 무슨 말씀인지 잘 모르겠어요." });
+    R.log.push(rpAgainLine(R.fails));
     R.hint = Math.min(3, Math.max(R.hint, R.fails));
     drawRp(); speak(R.log[R.log.length - 1].p);
   }
+}
+// 못 알아들었을 때 상대가 하는 말: 첫 번째는 되묻기, 두 번째부터는 다시 설명해 달라는 말. 직전과 같은 말은 피함
+const RP_AGAIN = [
+  [["Sorry, I didn't quite get that. Could you say it again?", "죄송한데 잘 못 알아들었어요. 다시 말씀해 주시겠어요?"],
+   ["Sorry, could you repeat that?", "죄송한데 다시 한번 말씀해 주시겠어요?"],
+   ["I'm sorry, I didn't catch that.", "죄송해요, 잘 못 들었어요."],
+   ["Pardon me?", "네? 뭐라고 하셨죠?"],
+   ["Sorry, what was that?", "죄송해요, 뭐라고 하셨어요?"],
+   ["Excuse me, could you say that one more time?", "실례지만 한 번만 더 말씀해 주시겠어요?"]],
+  [["Hmm, I'm not sure what you mean.", "음, 무슨 말씀인지 잘 모르겠어요."],
+   ["Sorry, I'm not following. Could you put it another way?", "죄송한데 잘 이해가 안 돼요. 다르게 말씀해 주시겠어요?"],
+   ["I'm sorry, could you explain that a little more?", "죄송한데 조금 더 설명해 주시겠어요?"],
+   ["Sorry, I still didn't get that. What do you need?", "죄송한데 아직 잘 모르겠어요. 무엇이 필요하세요?"],
+   ["Could you say that more slowly, please?", "조금 천천히 말씀해 주시겠어요?"],
+   ["I'm not sure I understand. Do you mean something else?", "제가 이해한 건지 모르겠어요. 다른 뜻이세요?"]]
+];
+let rpLastAgain = "";
+function rpAgainLine(fails){
+  const pool = RP_AGAIN[fails <= 1 ? 0 : 1].filter(x => x[0] !== rpLastAgain);
+  const [p, pk] = pool[Math.floor(Math.random() * pool.length)]; rpLastAgain = p;
+  return { p, pk };
 }
 function rpSkip(){
   const R = X.rp, t = rpTurn();
