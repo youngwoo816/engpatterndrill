@@ -158,7 +158,7 @@ I'd like to book a table for tonight. | 오늘 저녁 자리 예약하고 싶어
 I have a reservation at seven. | 7시에 예약했어요.
 Can we sit outside? | 밖에 앉아도 될까요?
 Can we sit by the window? | 창가에 앉아도 될까요?
-How long is the wait? | 대기 시간이 얼마나 돼요?
+How long is the wait for a table? | 자리 나려면 얼마나 기다려야 해요?
 We're waiting on one more. | 한 명 더 와요.
 
 ## I'll have ~ | ~로 할게요 | 주문
