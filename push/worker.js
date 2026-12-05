@@ -5,7 +5,8 @@
  *   - 백업과 연결된 사용자에게는 "복습 12문장 · 연속 5일째" 같은 맞춤 문구를 암호화해서 보냄 (RFC 8291)
  *   - 밤 10시 알림(선택): 오늘 학습 기록이 없고 연속 학습일이 끊기기 직전이면 한 번 더 알림
  * [자동 백업]  앱이 학습 기록 전체를 저장(/sync)하고, 복구 코드로 다른 기기에서 불러옴(/restore)
- * [관리자]     /admin?key=관리자키 → "선생님께 진도 보내기"에 동의한 학습자 목록 (admin.html이 사용)
+ * [관리자]     /admin?key=관리자키 → "선생님께 진도 보내기"에 동의한 학습자 목록 + 푸시 구독 현황 (admin.html이 사용)
+ *              POST /admin/push → 관리자가 쓴 공지 알림을 전체 또는 선택한 학습자에게 발송 (40대씩 나눠 보냄)
  * [발음 평가]  /speech-token → Azure 음성 임시 토큰(10분) 발급. 백업이 등록된 학습자에게만 (무료 한도 보호)
  * [계정]       /account/claim(닉네임+PIN 등록) · /account/login(닉네임+PIN으로 기록 불러오기) · /account/check(닉네임 사용 가능 여부)
  *              PIN은 KV의 비밀값(pepper)과 HMAC으로 저장. 5번 틀리면 15분 잠금
@@ -35,7 +36,7 @@ export default {
     const path = url.pathname.replace(/\/+$/, "") || "/";
     try {
       if (!env.SUBS) return json({ error: "KV 바인딩(SUBS)이 없어요. 워커 설정 → 바인딩에서 변수 이름 SUBS로 KV를 연결하세요" }, 500);
-      if (req.method === "GET" && path === "/") return json({ ok: true, service: "rep-english", version: 4, account: true, speech: !!(env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) });
+      if (req.method === "GET" && path === "/") return json({ ok: true, service: "rep-english", version: 5, account: true, adminPush: true, speech: !!(env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) });
       if (req.method === "GET" && path === "/vapid") return json({ publicKey: (await vapid(env)).pub });
       if (req.method === "GET" && path === "/admin") return json(await admin(env, url.searchParams));
       if (req.method !== "POST") return json({ error: "not found" }, 404);
@@ -43,6 +44,12 @@ export default {
       const text = await req.text();
       if (text.length > MAX_BODY) return json({ error: "too large" }, 413);
       let b = {}; try { b = JSON.parse(text); } catch (_) {}
+
+      // ---------- 관리자 공지 알림 ----------
+      if (path === "/admin/push") {
+        if (!env.ADMIN_KEY || !safeEq(String(b.key || ""), env.ADMIN_KEY)) return json({ ok: false, error: "unauthorized" }, 401);
+        return json(await adminPush(env, b));
+      }
 
       // ---------- 자동 백업 ----------
       if (path === "/sync") {
@@ -179,6 +186,19 @@ async function admin(env, q) {
   }
   const rows = [];
   let cursor;
+  // 푸시 구독 현황: 기기 수, 학습자별 기기 수, 공지 발송 기록
+  const push = { total: 0, noKey: 0, byId: {} };
+  do {
+    const page = await env.SUBS.list({ prefix: "s:", cursor });
+    for (const k of page.keys) {
+      const m = k.metadata; if (!m || !m.e) continue;
+      if (!m.k) { push.noKey++; continue; }
+      push.total++;
+      if (m.u) push.byId[m.u] = (push.byId[m.u] || 0) + 1;
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  push.log = (await env.SUBS.get("pushlog", "json")) || [];
   do {
     const page = await env.SUBS.list({ prefix: "u:", cursor });
     const recs = await Promise.all(page.keys.map(k => env.SUBS.get(k.name, "json")));
@@ -188,7 +208,41 @@ async function admin(env, q) {
     });
     cursor = page.list_complete ? null : page.cursor;
   } while (cursor);
-  return { ok: true, rows };
+  return { ok: true, rows, push };
+}
+
+// 공지 알림 발송. 무료 플랜은 요청 1번에 외부 호출 50번까지라 한 번에 구독 40개씩만 처리하고,
+// 남은 게 있으면 cursor를 돌려줌 → 관리자 페이지가 cursor로 이어서 다시 호출
+// 발송 기록은 마지막 묶음(done)에서 b.total(관리자 페이지가 합산한 결과)로 저장
+async function adminPush(env, b) {
+  const title = String(b.title || "").trim().slice(0, 60);
+  const body = String(b.body || "").trim().slice(0, 200);
+  if (!title || !body) return { ok: false, error: "제목과 내용을 입력하세요" };
+  const ids = Array.isArray(b.ids) ? b.ids.filter(validId).slice(0, 500) : null;   // null = 전체
+  if (ids && !ids.length) return { ok: false, error: "받을 학습자를 고르세요" };
+  const msg = { title, body, tag: "rep-notice" };
+  const jwtCache = new Map();
+  const page = await env.SUBS.list({ prefix: "s:", cursor: b.cursor || undefined, limit: 40 });
+  let sent = 0, failed = 0, removed = 0, skipped = 0;
+  for (const k of page.keys) {
+    const m = k.metadata; if (!m || !m.e) continue;
+    if (ids && !ids.includes(m.u)) continue;
+    if (!m.k) { skipped++; continue; }                       // 예전 앱 버전 구독: 문구를 담아 보낼 수 없음
+    try {
+      const r = await push(env, m, msg, jwtCache);
+      if (r.status === 404 || r.status === 410) { await env.SUBS.delete(k.name); removed++; }
+      else if (r.ok) sent++; else failed++;
+    } catch (_) { failed++; }
+  }
+  const done = page.list_complete;
+  if (done && b.total && typeof b.total === "object") {
+    const t = b.total, n = x => Math.max(0, Number(x) || 0);
+    const log = (await env.SUBS.get("pushlog", "json")) || [];
+    log.unshift({ at: new Date().toISOString(), title, body, to: ids ? ids.length : "all",
+      sent: n(t.sent) + sent, failed: n(t.failed) + failed, removed: n(t.removed) + removed, skipped: n(t.skipped) + skipped });
+    await env.SUBS.put("pushlog", JSON.stringify(log.slice(0, 30)));
+  }
+  return { ok: true, sent, failed, removed, skipped, cursor: done ? null : page.cursor };
 }
 
 // ---------- 알림 발송 ----------

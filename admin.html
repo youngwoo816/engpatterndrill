@@ -34,7 +34,7 @@
 *{box-sizing:border-box}
 html,body{min-height:100%}
 body{margin:0;background:var(--wash),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.5;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
-button,input,select{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
@@ -162,6 +162,22 @@ label{font-size:13px;font-weight:600;color:var(--muted)}
 .lcard-form h2{margin:0;font-size:20px}
 .msg{font-size:13px;padding:11px 14px;border-radius:12px}
 .msg.err{background:var(--bad-soft);color:var(--bad)}
+.msg.okm{background:var(--good-soft);color:var(--good);font-weight:600}
+textarea.inp{resize:vertical;line-height:1.5}
+.seg{display:inline-flex;background:var(--sunken);border-radius:12px;padding:4px;gap:4px;align-self:flex-start}
+.seg button{padding:8px 14px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--navy);box-shadow:var(--shadow)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:999px;background:var(--navy-soft);color:var(--navy);font-weight:700;font-size:12.5px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-height:260px;overflow:auto}
+.pick{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--sunken);cursor:pointer;min-width:0}
+.pick > span:not(.av){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.pick input{width:16px;height:16px;accent-color:var(--navy);flex:none}
+.pick .av{width:28px;height:28px;font-size:12px}
+.noti{display:flex;gap:10px;padding:12px;border-radius:16px;background:var(--sunken);align-items:flex-start}
+.noti img{width:36px;height:36px;border-radius:9px;flex:none}
+.nt{display:flex;justify-content:space-between;gap:8px}.nt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt small{color:var(--muted);flex:none}
+.nb{font-size:13px;color:var(--muted);white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .empty{text-align:center;color:var(--muted);padding:28px 8px}
 
 /* 반응형 */
@@ -170,7 +186,7 @@ label{font-size:13px;font-weight:600;color:var(--muted)}
   .app{grid-template-columns:1fr;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(96px + env(safe-area-inset-bottom,0px));gap:14px}
   .side{display:none}
   .c4,.c5,.c7,.c8,.c3,.c12{grid-column:span 12}
-  .mtab{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-radius:24px;box-shadow:var(--shadow),0 12px 30px -12px rgba(23,26,35,.25);padding:5px}
+  .mtab{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-radius:24px;box-shadow:var(--shadow),0 12px 30px -12px rgba(23,26,35,.25);padding:5px}
   .mtab a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;border-radius:19px;font-size:11px;font-weight:700;color:var(--muted)}
   .mtab a[aria-current="page"]{background:var(--navy-soft);color:var(--navy)}
   .hello h1{font-size:21px}
@@ -210,19 +226,29 @@ const P = { // 아이콘 (선 아이콘)
   alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
   left:'<path d="m15 18-6-6 6-6"/>',
   key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
-  check:'<path d="m5 12 4.5 4.5L19 7"/>'
+  check:'<path d="m5 12 4.5 4.5L19 7"/>',
+  bell:'<path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
+  send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>'
 };
 const I = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 const HUES = ["navy","violet","amber","good","sky"];
 const hue = s => HUES[[...String(s||"?")].reduce((a,c) => a + c.charCodeAt(0), 0) % HUES.length];
 
-let cfg = load(), rows = [], st = { q:"", sort:"recent", filter:"all", loading:false, err:"", fetchedAt:"" };
+let cfg = load(), rows = [], pushInfo = null, st = { q:"", sort:"recent", filter:"all", loading:false, err:"", fetchedAt:"" };
 function load(){ try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch(e){ return {}; } }
 function store(){ try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch(e){} }
 const SERVER = ((window.REP_CONFIG||{}).serverUrl || "").trim().replace(/\/+$/, "");
 const url = () => (cfg.url || (SERVER ? SERVER + "/admin" : "")).trim();
 const connected = () => !!url() && !!cfg.key;
-const route = () => { const h = location.hash.slice(1); return h.startsWith("l/") ? ["learner", decodeURIComponent(h.slice(2))] : [["dash","learners","settings"].includes(h) ? h : "dash"]; };
+const route = () => { const h = location.hash.slice(1); return h.startsWith("l/") ? ["learner", decodeURIComponent(h.slice(2))] : [["dash","learners","push","settings"].includes(h) ? h : "dash"]; };
+const pushUrl = () => url().replace(/\/admin\/?$/, "") + "/admin/push";
+const PS = { to:"all", sel:new Set(), title:"Rep English", body:"", sending:false, prog:"", result:null, err:"", armed:false };
+const TEMPLATES = [
+  ["새 콘텐츠", "새 학습 콘텐츠가 추가됐어요 ✨", "새 문장과 롤플레이가 추가됐어요. 앱을 열어 확인해 보세요!"],
+  ["복습 독려", "복습할 문장이 기다려요", "오늘 10분만 복습해도 기억이 훨씬 오래가요. 지금 시작해 볼까요?"],
+  ["주말 응원", "이번 주도 수고했어요 👏", "주말에 한 Day만 해도 연속 기록이 이어져요. 가볍게 시작해 봐요!"],
+  ["점검 안내", "서비스 점검 안내", "오늘 밤 잠시 백업과 알림이 멈출 수 있어요. 학습 기록은 기기에 안전하게 남아요."]
+];
 
 async function fetchRows(){
   st.loading = true; st.err = ""; render();
@@ -231,7 +257,7 @@ async function fetchRows(){
     const j = await r.json();
     if (!j.ok && j.error === "unauthorized") { cfg.key = ""; store(); rows = []; throw new Error("관리자 키가 맞지 않아요. 워커의 ADMIN_KEY와 같은 값인지 확인하세요."); }   // 로그인 화면으로
     if (!j.ok) throw new Error(j.error || "알 수 없는 오류");
-    rows = j.rows || []; st.fetchedAt = new Date().toLocaleTimeString("ko-KR", { hour:"numeric", minute:"2-digit" });
+    rows = j.rows || []; pushInfo = j.push || null; st.fetchedAt = new Date().toLocaleTimeString("ko-KR", { hour:"numeric", minute:"2-digit" });
   } catch(e){
     st.err = e.message && !/Failed to fetch|NetworkError|JSON/.test(e.message) ? e.message : "데이터를 불러오지 못했어요. 서버 주소와 워커 배포 상태를 확인하세요.";
   }
@@ -243,6 +269,29 @@ async function del(id, name){
     const j = await r.json(); if (!j.ok) throw 0;
     rows = rows.filter(x => x.id !== id); location.hash = "#learners"; render();
   } catch(e){ st.err = `${name} 삭제에 실패했어요.`; render(); }
+}
+
+async function sendPush(){
+  const ids = PS.to === "sel" ? [...PS.sel] : null;
+  const total = { sent:0, failed:0, removed:0, skipped:0 };
+  PS.sending = true; PS.result = null; PS.err = ""; PS.armed = false; PS.prog = "보내는 중…"; render();
+  let cursor = null, guard = 0;
+  try {
+    do {
+      const r = await fetch(pushUrl(), { method:"POST", body: new Blob([JSON.stringify({ key: cfg.key, title: PS.title.trim(), body: PS.body.trim(), ids, cursor, total })], { type:"text/plain;charset=utf-8" }) });
+      if (r.status === 404) throw new Error("워커가 예전 버전이에요. push/worker.js 최신 코드를 Cloudflare에 붙여 넣고 배포하세요.");
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error === "unauthorized" ? "관리자 키가 맞지 않아요." : (j.error || "발송 실패"));
+      for (const k in total) total[k] += j[k] || 0;
+      cursor = j.cursor; PS.prog = `보내는 중… 성공 ${total.sent}건`; render();
+    } while (cursor && ++guard < 200);
+    PS.result = total;
+  } catch(e){
+    PS.err = e.message && !/Failed to fetch|NetworkError|JSON/.test(e.message) ? e.message : "서버에 연결하지 못했어요. 워커 주소와 배포 상태를 확인하세요.";
+    if (total.sent) PS.err += ` (중단 전까지 ${total.sent}건 발송됨)`;
+  }
+  PS.sending = false; PS.prog = ""; render();
+  fetchRows();   // 구독 수·발송 기록 새로 고침
 }
 
 function status(r){
@@ -403,12 +452,56 @@ function viewLearner(id){
         <div class="bar"><i class="l" style="width:${(x.learned||0)/tt*100}%"></i><i class="m" style="width:${(x.mastered||0)/tt*100}%"></i></div></div>`; }).join("")}</div>
     <div class="card c5"><div class="card-h"><b>${I("gear")}설정 · 기기</b></div>
       ${kv("하루 분량", `${s.daily ?? "-"}문장`)}${kv("학습 모드", s.mode === "quick" ? "빠른 모드" : "기본")}${kv("발음", s.accent === "gb" ? "영국" : "미국")}
-      ${kv("홈 화면 앱", r.standalone == null ? "-" : r.standalone ? "사용" : "브라우저")}${kv("푸시 알림", r.push == null ? "-" : r.push ? "켜짐" : "꺼짐")}</div>
+      ${kv("홈 화면 앱", r.standalone == null ? "-" : r.standalone ? "사용" : "브라우저")}${kv("푸시 알림", r.push == null ? "-" : r.push ? "켜짐" : "꺼짐")}
+      ${pushInfo && (pushInfo.byId||{})[r.id] ? `<button class="btn soft" style="margin-top:12px;width:100%" data-pone="${esc(r.id)}">${I("bell")}이 학습자에게 알림 보내기</button>` : ''}</div>
     <div class="card c7"><div class="card-h"><b>${I("alert")}최근 오류</b><span class="sub">${(r.errs||[]).length}건</span></div>
       ${(r.errs || []).length ? r.errs.slice().reverse().map(e => kv(esc(String(e.t||"").slice(5,16).replace("T"," ")), `<span style="font-weight:500;word-break:break-all">${esc(e.m)}</span>`)).join("") : `<div class="empty">오류 기록이 없어요.</div>`}
       <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <span class="sub">목록에서만 숨겨요. 학습자 기기의 기록과 백업은 지워지지 않아요.</span>
         <button class="btn danger" data-del="${esc(r.id)}" data-name="${esc(r.name)}">이 학습자 숨기기</button></div></div>
+  </div>`;
+}
+function viewPush(){
+  const p = pushInfo, byId = (p && p.byId) || {};
+  const subs = rows.filter(r => byId[r.id]);
+  const named = Object.values(byId).reduce((a,b) => a + b, 0);
+  const target = PS.to === "all" ? (p ? p.total : 0) : [...PS.sel].reduce((a,id) => a + (byId[id] || 0), 0);
+  const ok = PS.title.trim() && PS.body.trim() && target > 0 && !PS.sending;
+  const fmt = iso => { const d = new Date(iso); return isNaN(d) ? "-" : d.toLocaleString("ko-KR", { month:"numeric", day:"numeric", hour:"numeric", minute:"2-digit" }); };
+  if (!p) return `<div class="card empty">${st.loading ? '불러오는 중…' : '푸시 구독 정보를 받지 못했어요. push/worker.js 최신 코드(버전 5)를 Cloudflare에 배포한 뒤 새로고침하세요.'}</div>`;
+  return `<div class="stats">
+    <div class="card stat"><div><div class="l">알림 받는 기기</div><div class="n">${p.total}<small>대</small></div><div class="s">앱에서 학습 알림을 켠 기기</div></div><span class="ico navy">${I("bell")}</span></div>
+    <div class="card stat"><div><div class="l">이름이 보이는 학습자</div><div class="n">${subs.length}<small>명</small></div><div class="s">진도 공유 + 알림 켠 학습자 (${named}대)</div></div><span class="ico violet">${I("users")}</span></div>
+    <div class="card stat"><div><div class="l">보낼 대상</div><div class="n">${target}<small>대</small></div><div class="s">${PS.to === "all" ? "전체 기기" : `선택한 학습자 ${PS.sel.size}명`}</div></div><span class="ico good">${I("send")}</span></div>
+  </div>
+  <div class="grid">
+    <div class="card c7"><div class="card-h"><b>${I("send")}공지 알림 보내기</b></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="seg" role="radiogroup" aria-label="받는 사람">
+          <button class="${PS.to==='all'?'on':''}" data-pto="all" role="radio" aria-checked="${PS.to==='all'}">전체 (${p.total}대)</button>
+          <button class="${PS.to==='sel'?'on':''}" data-pto="sel" role="radio" aria-checked="${PS.to==='sel'}">학습자 선택</button></div>
+        ${PS.to === "sel" ? (subs.length ? `<div class="picks">${subs.map(r => `<label class="pick"><input type="checkbox" data-psel="${esc(r.id)}" ${PS.sel.has(r.id)?'checked':''}>${avatar(r)}<span>${esc(r.name||"(이름 없음)")}</span><small class="muted">${byId[r.id]}대</small></label>`).join("")}</div>
+          <div class="sub">진도 공유에 동의하고 알림을 켠 학습자만 고를 수 있어요. 나머지 기기는 '전체'로만 받아요.</div>`
+          : `<div class="empty">고를 수 있는 학습자가 없어요. 진도 공유에 동의하고 알림을 켠 학습자가 없어요.</div>`) : ''}
+        <div class="chips">${TEMPLATES.map((t,i) => `<button class="chip" data-ptpl="${i}">${t[0]}</button>`).join("")}</div>
+        <label for="p-title">제목 <small class="muted" id="p-tc">${PS.title.length}/60</small></label>
+        <input id="p-title" class="inp" maxlength="60" value="${esc(PS.title)}" placeholder="예: 새 학습 콘텐츠가 추가됐어요">
+        <label for="p-body">내용 <small class="muted" id="p-bc">${PS.body.length}/200</small></label>
+        <textarea id="p-body" class="inp" maxlength="200" rows="4" placeholder="학습자 휴대폰 알림에 보일 내용 (2~3줄 권장)">${esc(PS.body)}</textarea>
+        ${PS.err ? `<div class="msg err">${esc(PS.err)}</div>` : ''}
+        ${PS.result ? `<div class="msg okm">발송 완료: 성공 ${PS.result.sent}건${PS.result.failed ? ` · 실패 ${PS.result.failed}건` : ''}${PS.result.removed ? ` · 만료된 구독 ${PS.result.removed}건 정리` : ''}${PS.result.skipped ? ` · 예전 앱 버전 ${PS.result.skipped}건 제외` : ''}</div>` : ''}
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn" data-psend ${ok?'':'disabled'}>${I("send")}${PS.sending ? esc(PS.prog) : PS.armed ? `한 번 더 누르면 ${target}대에 보내요` : `${target}대에 보내기`}</button>
+          <span class="sub">보낸 알림은 취소할 수 없어요. 두 번 눌러야 발송돼요.</span></div>
+      </div></div>
+    <div class="c5" style="display:flex;flex-direction:column;gap:18px">
+      <div class="card"><div class="card-h"><b>${I("bell")}미리 보기</b><span class="sub">휴대폰 알림 모양</span></div>
+        <div class="noti"><img src="icons/icon-192.png?v=3" alt=""><div style="min-width:0"><div class="nt"><b id="pv-t">${esc(PS.title || "제목")}</b><small>지금</small></div><div id="pv-b" class="nb">${esc(PS.body || "내용이 여기에 보여요.")}</div></div></div>
+        <div class="sub" style="margin-top:10px">알림을 누르면 앱이 열려요. iPhone은 홈 화면에 추가한 앱에서 알림을 켠 학습자만 받아요.${p.noKey ? ` 예전 앱 버전 구독 ${p.noKey}대는 학습자가 앱을 다시 열면 자동으로 포함돼요.` : ''}</div></div>
+      <div class="card"><div class="card-h"><b>${I("today")}최근 발송 기록</b></div>
+        ${(p.log||[]).length ? p.log.slice(0, 8).map(l => `<div class="kv" style="align-items:flex-start"><div style="min-width:0"><div style="font-weight:700">${esc(l.title)}</div><div class="sub" style="word-break:break-all">${esc(l.body)}</div></div><div style="text-align:right;flex:none"><div class="sub">${fmt(l.at)}</div><span class="pill ${l.failed ? 'mid' : 'ok'}">${l.to === "all" ? "전체" : `${l.to}명`} · ${l.sent}건</span></div></div>`).join("")
+          : `<div class="empty">아직 보낸 공지가 없어요.</div>`}</div>
+    </div>
   </div>`;
 }
 function viewSettings(){
@@ -423,13 +516,13 @@ function viewSettings(){
 function render(){
   if (!connected()) { $("#root").innerHTML = viewLogin(); bindInputs(); return; }
   const [r, arg] = route();
-  const title = { dash:"대시보드", learners:"학습자", settings:"설정", learner:"학습자 상세" }[r];
+  const title = { dash:"대시보드", learners:"학습자", push:"알림 보내기", settings:"설정", learner:"학습자 상세" }[r];
   const now = new Date(), hh = now.getHours();
   const greet = hh < 12 ? "좋은 아침이에요" : hh < 18 ? "좋은 오후예요" : "좋은 저녁이에요";
-  const navs = [["dash","대시보드","home"],["learners","학습자","users"],["settings","설정","gear"]];
+  const navs = [["dash","대시보드","home"],["learners","학습자","users"],["push","알림","bell"],["settings","설정","gear"]];
   const cur = r === "learner" ? "learners" : r;
   const idleN = rows.filter(x => { const a = daysAgo(x.lastStudy); return a >= 4 && a !== Infinity; }).length;
-  let body = r === "dash" ? viewDash() : r === "learners" ? viewLearners() : r === "learner" ? viewLearner(arg) : viewSettings();
+  let body = r === "dash" ? viewDash() : r === "learners" ? viewLearners() : r === "learner" ? viewLearner(arg) : r === "push" ? viewPush() : viewSettings();
   $("#root").innerHTML = `<div class="app">
     <aside class="side"><div class="logo"><img src="icons/icon-192.png?v=3" alt=""><div><b>Rep<i>.</i>English</b><span>관리자</span></div></div>
       ${navs.map(([k,l,ic]) => `<a class="nav" href="#${k}" ${k===cur?'aria-current="page"':''}>${I(ic)}${l}${k==="learners" && idleN ? `<span class="cnt" title="4일 이상 쉰 학습자">${idleN}</span>` : ''}</a>`).join("")}
@@ -448,6 +541,12 @@ function bindInputs(){
   const q = $("#a-q"); if (q) q.oninput = () => { st.q = q.value; const p = q.selectionStart; render(); const n = $("#a-q"); n.focus(); n.setSelectionRange(p,p); };
   const f = $("#a-filter"); if (f) f.onchange = () => { st.filter = f.value; render(); };
   const so = $("#a-sort"); if (so) so.onchange = () => { st.sort = so.value; render(); };
+  const pt = $("#p-title"), pb = $("#p-body");
+  const upd = () => { $("#pv-t").textContent = PS.title || "제목"; $("#pv-b").textContent = PS.body || "내용이 여기에 보여요."; $("#p-tc").textContent = PS.title.length + "/60"; $("#p-bc").textContent = PS.body.length + "/200";
+    const b = $("[data-psend]"); if (b) { PS.armed = false; b.disabled = !(PS.title.trim() && PS.body.trim()) || b.dataset.zero === "1"; } };
+  if (pt) pt.oninput = () => { PS.title = pt.value; upd(); };
+  if (pb) pb.oninput = () => { PS.body = pb.value; upd(); };
+  const sb = $("[data-psend]"); if (sb && route()[0] === "push") { const p = pushInfo || {}, byId = p.byId || {}; const t = PS.to === "all" ? (p.total||0) : [...PS.sel].reduce((a,id) => a + (byId[id]||0), 0); sb.dataset.zero = t ? "0" : "1"; }
   const k = $("#a-key"); if (k) k.onkeydown = e => { if (e.key === "Enter") $("[data-connect]").click(); };
 }
 function csv(){
@@ -460,9 +559,15 @@ function csv(){
 }
 document.addEventListener("click", e => {
   const fl = e.target.closest("[data-filter]"); if (fl) { st.filter = fl.dataset.filter; }
+  const cb = e.target.closest("[data-psel]");
+  if (cb) { cb.checked ? PS.sel.add(cb.dataset.psel) : PS.sel.delete(cb.dataset.psel); PS.armed = false; render(); return; }
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
   if ("connect" in d) { const u = $("#a-url"); if (u && u.value.trim() && u.value.trim() !== (SERVER ? SERVER + "/admin" : "")) cfg.url = u.value.trim(); else if (u && !u.value.trim()) delete cfg.url; cfg.key = $("#a-key").value.trim(); store(); st.err = ""; if (connected()) { if (route()[0] === "settings") location.hash = "#dash"; fetchRows(); } else { st.err = "관리자 키를 입력하세요."; render(); } }
+  else if (d.pto) { PS.to = d.pto; PS.armed = false; render(); }
+  else if (d.ptpl) { const t = TEMPLATES[+d.ptpl]; PS.title = t[1]; PS.body = t[2]; PS.armed = false; PS.result = null; render(); }
+  else if (d.pone) { PS.to = "sel"; PS.sel = new Set([d.pone]); PS.armed = false; PS.result = null; location.hash = "#push"; }
+  else if ("psend" in d) { if (PS.sending) return; if (PS.armed) sendPush(); else { PS.armed = true; PS.result = null; render(); } }
   else if ("refresh" in d) fetchRows();
   else if ("csv" in d) csv();
   else if ("logout" in d) { cfg.key = ""; store(); rows = []; st.err = ""; location.hash = ""; render(); }

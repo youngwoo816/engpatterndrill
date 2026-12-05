@@ -1,5 +1,5 @@
 /* Rep English 오프라인 캐시: 항상 네트워크를 먼저 쓰고(최신 반영), 실패할 때만 저장본 사용 */
-const CACHE = "rep-english-v53";
+const CACHE = "rep-english-v54";
 const CORE = [
   "./", "./index.html", "./config.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png",
@@ -33,13 +33,13 @@ self.addEventListener("fetch", e => {
   );
 });
 
-/* 학습 알림 푸시: 서버는 빈 본문만 보내고, 문구는 여기서 정함 */
+/* 학습 알림·관리자 공지 푸시: 서버가 보낸 제목·내용을 표시 (본문이 없으면 기본 문구). 공지는 학습 알림을 덮어쓰지 않게 태그를 따로 씀 */
 self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) {}
   e.waitUntil(self.registration.showNotification(d.title || "Rep English", {
     body: d.body || "오늘의 영어 문장 연습할 시간이에요. 10분이면 충분해요!",
-    icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "rep-remind", renotify: true,
+    icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: d.tag === "rep-notice" ? "rep-notice" : "rep-remind", renotify: true,
     data: { url: d.url || self.registration.scope }
   }));
 });

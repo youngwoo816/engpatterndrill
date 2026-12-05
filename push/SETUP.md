@@ -35,7 +35,7 @@
 
 ## 5. 동작 확인
 1. 워커 주소(예: `https://rep-english.youngwoo816.workers.dev`)를 브라우저로 열기
-   → `"version":4`, `"account":true`, `"speech":true` 가 보이면 정상 (speech가 false면 Azure 비밀값 확인)
+   → `"version":5`, `"adminPush":true`, `"account":true`, `"speech":true` 가 보이면 정상 (speech가 false면 Azure 비밀값 확인)
 2. 주소 뒤에 `/vapid` 를 붙여 열기 → `{"publicKey":"B..."}` 가 보이면 정상 (첫 호출 때 키가 자동 생성됨)
 
 ## 6. 앱에 연결
