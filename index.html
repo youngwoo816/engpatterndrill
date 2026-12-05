@@ -399,7 +399,8 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 .rp-in{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .rp-live{font-size:15px;min-height:21px;text-align:center;width:100%}.rp-in .lvl{width:60%}
 .rp-mic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--navy-2);color:#fff;box-shadow:0 10px 22px -8px rgba(28,43,79,.6)}
-.rp-mic svg{width:26px;height:26px}.rp-mic.on{background:#D9534F;animation:rppulse 1.2s ease-in-out infinite}
+.rp-mic svg{width:26px;height:26px}.rp-mic.wait{background:color-mix(in srgb,var(--navy-2) 55%,var(--sunken))}
+.rp-cd{font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}.rp-mic.on{background:#D9534F;animation:rppulse 1.2s ease-in-out infinite}
 @keyframes rppulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,#D9534F 25%,transparent)}}
 @media (prefers-reduced-motion:reduce){.rp-mic.on{animation:none}}
 .rp-sw{font-size:12.5px;color:var(--muted);text-decoration:underline}
@@ -1512,9 +1513,9 @@ function drawRp(){
       ${R.hint < 3 || R.fails >= 2 ? `<div class="rp-tact">${R.hint < 3 ? `<button class="rp-hintbtn" data-rphint>힌트 보기</button>` : ''}${R.fails >= 2 ? `<button class="rp-hintbtn" data-rpskip>모범 답 보고 넘어가기</button>` : ''}</div>` : ''}
     </div>`;
     const input = R.input === "speak"
-      ? `<div class="rp-in"><div class="rp-live ${R.live ? '' : 'muted'}">${R.listening ? (esc(R.live) || '듣고 있어요… 말해 주세요') : (R.live ? esc(R.live) : '마이크를 누르고 영어로 말하세요')}</div>
+      ? `<div class="rp-in"><div class="rp-live ${R.live || R.cd ? '' : 'muted'}">${R.cd ? `<b class="rp-cd">${R.cd}</b> 초 뒤에 말하세요` : R.listening ? (esc(R.live) || '지금 말하세요') : (R.live ? esc(R.live) : '마이크를 누르면 3초 뒤에 시작해요')}</div>
           ${R.listening ? '<div class="lvl" aria-hidden="true"><i id="pronlvl"></i></div>' : ''}
-          <button class="rp-mic ${R.listening ? 'on' : ''}" data-rpmic aria-label="${R.listening ? '멈추기' : '말하기'}">${ICON.mic}</button>
+          <button class="rp-mic ${R.listening ? 'on' : R.cd ? 'wait' : ''}" data-rpmic aria-label="${R.listening ? '멈추기' : R.cd ? '취소' : '말하기'}">${ICON.mic}</button>
           <button class="rp-sw" data-rpswitch>타이핑으로 답하기</button></div>`
       : `<div class="rp-in"><div class="rp-type"><textarea id="rpin" class="input" rows="1" placeholder="영어로 입력하세요" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button class="btn" data-rpsend>보내기</button></div>
           ${rpCanSpeak() ? '<button class="rp-sw" data-rpswitch>말하기로 답하기</button>' : ''}</div>`;
@@ -1575,13 +1576,27 @@ function rpSkip(){
 }
 // 음성 인식: Azure(발음 평가와 같은 연결) → 안 되면 브라우저 음성 인식
 const RPM = { stop: null };
+// 마이크 버튼 → 3초 카운트다운 → 듣기 시작. 카운트다운 중에 다시 누르면 취소
 function rpMic(){
   const R = X.rp;
+  if (R.cd) { clearInterval(R.cdT); R.cd = 0; drawRp(); return; }
   if (R.listening) { RPM.stop && RPM.stop(); return; }
-  stopSpeech(); R.listening = true; R.live = ""; drawRp();
+  stopSpeech();
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (azPossible() && AC && !PR.actx) { PR.actx = new AC(); if (PR.actx.state === "suspended") PR.actx.resume().catch(() => {}); } } catch(e){}   // 오디오 준비는 누른 순간에 (iOS 제한)
+  R.cd = 3; drawRp();
+  R.cdT = setInterval(() => {
+    if (X.mode !== "rp" || !X.rp) return clearInterval(R.cdT);
+    R.cd--;
+    if (R.cd > 0) { const el = dr().querySelector(".rp-cd"); if (el) el.textContent = R.cd; return; }
+    clearInterval(R.cdT); rpListen();
+  }, 1000);
+}
+function rpListen(){
+  const R = X.rp;
+  R.listening = true; R.live = ""; drawRp();
   const done = text => { R.listening = false; RPM.stop = null; if (text) { R.live = text; rpAnswer(text); } else { drawRp(); toast("말소리를 알아듣지 못했어요. 다시 눌러 말해 보세요"); } };
   if (azPossible()) {
-    try { const AC = window.AudioContext || window.webkitAudioContext; PR.actx = AC ? new AC() : null; if (PR.actx && PR.actx.state === "suspended") PR.actx.resume().catch(() => {}); } catch(e){ PR.actx = null; }
+    if (!PR.actx) { try { const AC = window.AudioContext || window.webkitAudioContext; PR.actx = AC ? new AC() : null; } catch(e){ PR.actx = null; } }
     PR.lvMax = 0;
     rpListenAz(p => { R.live = p; const el = dr().querySelector(".rp-live"); if (el) { el.textContent = p; el.classList.remove("muted"); } })
       .then(done).catch(() => { if (SR) rpListenSR(done); else done(""); });
@@ -3036,7 +3051,7 @@ dr().addEventListener("click", e => {
     if (d.rpsay) return speak(d.rpsay);
     if ("rphint" in d) { X.rp.hint = Math.min(3, X.rp.hint + 1); return drawRp(); }
     if ("rpskip" in d) return rpSkip();
-    if ("rpswitch" in d) { if (RPM.stop) RPM.stop(); X.rp.listening = false; X.rp.input = X.rp.input === "speak" ? "type" : "speak"; return drawRp(); }
+    if ("rpswitch" in d) { clearInterval(X.rp.cdT); X.rp.cd = 0; if (RPM.stop) RPM.stop(); X.rp.listening = false; X.rp.input = X.rp.input === "speak" ? "type" : "speak"; return drawRp(); }
     if ("rpmic" in d) return rpMic();
     if ("rpsend" in d) return rpAnswer(($("#rpin") || {}).value);
     if ("accflip" in d) { S.settings.accent = S.settings.accent === "gb" ? "us" : "gb"; save(); b.innerHTML = accBtn(); return; }
