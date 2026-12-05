@@ -1456,12 +1456,32 @@ function rpStart(){
   rpRun();
 }
 // 상대 대사·안내는 쌓고, 내 차례에서 멈춤
+// 상대 대사가 여러 개 이어지면(답변 → 장면 전환 → 새 질문) 빠짐없이 순서대로 읽음
 function rpRun(){
-  const R = X.rp; let lastP = null;
-  while (R.i < R.steps.length && !R.steps[R.i].me) { const st = R.steps[R.i++]; R.log.push(st.n ? { n: st.n } : { p: st.p, pk: st.pk }); if (st.p) lastP = st.p; }
-  if (R.i >= R.steps.length) { drawRp(); if (lastP) speak(lastP); setTimeout(drawRpEnd, lastP ? 1800 : 300); return; }
-  R.hint = R.level === "guide" ? 2 : 0; R.fails = 0; R.live = ""; R.qT = performance.now();   // 가이드는 한국어·패턴이 이미 보이므로 다음 힌트는 첫마디
-  drawRp(); if (lastP) speak(lastP);
+  const R = X.rp, said = [];
+  while (R.i < R.steps.length && !R.steps[R.i].me) { const st = R.steps[R.i++]; R.log.push(st.n ? { n: st.n } : { p: st.p, pk: st.pk }); if (st.p) said.push(st.p); }
+  const end = R.i >= R.steps.length;
+  if (!end) { R.hint = R.level === "guide" ? 2 : 0; R.fails = 0; R.live = ""; R.qT = performance.now(); }   // 가이드는 한국어·패턴이 이미 보이므로 다음 힌트는 첫마디
+  drawRp();
+  const fin = () => { if (end) setTimeout(drawRpEnd, 500); else R.qT = performance.now(); };   // 응답 시간은 상대 말이 끝난 뒤부터
+  if (said.length && TTS.ok) rpSay(said, fin); else fin();
+}
+// 한 문장씩 차례로 읽기: 문장 사이 0.3초 쉼, iOS에서 시작이 무시되면 한 번 더, 끝 신호가 안 와도 시간이 지나면 다음으로
+function rpSay(list, done){
+  const my = ++speakSeq; let i = 0;
+  try { speechSynthesis.cancel(); speechSynthesis.resume(); } catch(e){}
+  const next = () => {
+    if (my !== speakSeq) return;                 // 마이크를 누르는 등 다른 소리가 시작되면 중단
+    if (i >= list.length) return done && done();
+    const text = list[i], u = mkUtter(text); let started = false, ended = false;
+    const go = () => { if (my !== speakSeq || ended) return; ended = true; i++; setTimeout(next, 300); };
+    u.onstart = () => { started = true; };
+    u.onend = go; u.onerror = go;
+    speechSynthesis.speak(u);
+    setTimeout(() => { if (my === speakSeq && !started && !ended) { try { speechSynthesis.cancel(); speechSynthesis.resume(); } catch(e){} setTimeout(() => { if (my === speakSeq && !ended) speechSynthesis.speak(u); }, 60); } }, 1500);
+    setTimeout(go, 4000 + text.length * 110);   // 안전장치
+  };
+  setTimeout(next, 80);
 }
 const rpTurn = () => X.rp.steps[X.rp.i].me;
 function rpBubbles(){
