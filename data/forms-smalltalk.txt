@@ -486,7 +486,7 @@
 @45 It could be worse
 위로 | Cheer up! | 힘내!
 위로 | Tomorrow's a new day. | 내일은 새로운 날이야.
-위로 | Look at it this way, now you know. | 이렇게 생각해 봐, 이제 알았잖아.
+위로 | Look at it this way: now you know. | 이렇게 생각해 봐, 이제 알았잖아.
 위로 | It'll all work out. | 다 잘될 거야.
 위로 | This too shall pass. | 이것 또한 지나가리라.
 위로 | You'll laugh about it later. | 나중엔 웃으면서 얘기할 거야.
@@ -497,7 +497,7 @@
 @46 I'm a big fan of ~
 취향 | I'm a huge fan of hers. | 나 그 사람 완전 팬이야.
 취향 | I love anything with chocolate. | 초콜릿 들어간 건 다 좋아.
-취향 | I'm really into jazz lately. | 요즘 재즈에 푹 빠졌어.
+취향 | I've been really into jazz lately. | 요즘 재즈에 푹 빠졌어.
 취향 | I'm hooked on this show. | 이 드라마에 완전 빠졌어.
 취향 | It's one of my favorites. | 내가 제일 좋아하는 것 중 하나야.
 취향 | I'm not crazy about it. | 그렇게 좋아하진 않아.
@@ -612,7 +612,7 @@
 실수 | I was only joking. | 그냥 농담이었어.
 실수 | I didn't realize. | 몰랐어.
 실수 | I should've asked first. | 먼저 물어봤어야 했는데.
-실수 | My mistake, I'm sorry. | 내 실수야, 미안해.
+실수 | My mistake. I'm sorry. | 내 실수야, 미안해.
 실수 | Let me try that again. | 다시 말해 볼게.
 실수 | No hard feelings? | 기분 나쁜 거 없지?
 @57 That's awkward

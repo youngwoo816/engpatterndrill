@@ -37,7 +37,7 @@ I'm calling about the apartment for rent. | 집 내놓으신 거 보고 전화�
 I'm calling to check on my delivery. | 배송 확인하려고 전화드렸어요.
 I'm calling to confirm my appointment. | 예약 확인하려고 전화드렸어요.
 I'm just calling to say thanks. | 그냥 고맙다고 하려고 전화했어.
-I'm calling because I got a missed call from this number. | 이 번호로 부재중 전화가 와 있어서 전화드렸어요.
+I'm calling about a missed call from this number. | 이 번호로 부재중 전화가 와 있어서 전화드렸어요.
 
 ## Speaking. / This is ~ | 전데요 / ~입니다 | 전화 받으며 본인이라고 하기
 Speaking. | 전데요.
@@ -47,7 +47,7 @@ Yes, this is Mark. | 네, 마크입니다.
 You've got him. | 바로 저예요.
 That's me. How can I help? | 전데요, 무슨 일이세요?
 Yep, it's me. What's up? | 응, 나야. 무슨 일이야?
-Hello, Seoul Dental, how can I help you? | 네, 서울치과입니다. 무엇을 도와드릴까요?
+Seoul Dental. How can I help you? | 서울치과입니다. 무엇을 도와드릴까요?
 
 ## Who's calling, please? | 누구신가요? | 상대 확인하기
 Who's calling, please? | 누구신가요?
@@ -64,7 +64,7 @@ Hold on a second. | 잠시만요.
 Hang on, let me check. | 잠깐만요, 확인해 볼게요.
 Can you hold for a minute? | 잠시만 기다려 주시겠어요?
 One moment, please. | 잠시만 기다려 주세요.
-Just a sec, I'm grabbing a pen. | 잠깐만, 펜 좀 가져올게.
+Just a sec while I grab a pen. | 잠깐만, 펜 좀 가져올게.
 Hold on, someone's at the door. | 잠깐, 누가 왔어.
 Sorry to keep you waiting. | 기다리게 해서 죄송해요.
 Thanks for holding. | 기다려 주셔서 감사해요.
@@ -168,7 +168,7 @@ Let me look into that for you. | 그거 확인해 드릴게요.
 Let me see what I can do. | 제가 뭘 해 드릴 수 있는지 볼게요.
 Give me a second to find it. | 찾는 동안 잠깐만요.
 I'm checking the system now. | 지금 시스템 확인하고 있어요.
-Bear with me, it's loading. | 잠시만요, 로딩 중이에요.
+Bear with me while it loads. | 로딩될 때까지 잠시만요.
 
 ## I'm sorry, I didn't catch ~ | 죄송한데 ~를 못 들었어요 | 놓친 부분 말하기
 I'm sorry, I didn't catch your name. | 죄송한데 성함을 못 들었어요.
@@ -316,9 +316,9 @@ That works for me. | 저는 좋아요.
 I need to reschedule my appointment. | 예약 날짜를 바꿔야 해요.
 I need to push our meeting back a bit. | 미팅을 조금 미뤄야 할 것 같아요.
 Can we move it to Thursday? | 목요일로 옮길 수 있을까요?
-Something came up, can we do another day? | 일이 생겨서 다른 날 할 수 있을까요?
+Something came up. Could we find another day? | 일이 생겼어요. 다른 날로 잡을 수 있을까요?
 Could we make it a bit earlier? | 조금 더 일찍 할 수 있을까요?
-I'm running late, can we start at 3:30? | 늦어서 그런데 3시 반에 시작해도 될까요?
+I'm running late. Can we start at 3:30 instead? | 늦어서 그런데 대신 3시 반에 시작해도 될까요?
 Sorry for the short notice. | 갑자기 말씀드려서 죄송해요.
 Is it too late to change the time? | 시간 바꾸기엔 너무 늦었나요?
 

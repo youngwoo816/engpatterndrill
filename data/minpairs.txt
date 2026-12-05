@@ -27,7 +27,7 @@ ban | van
 best | vest
 boat | vote
 bet | vet
-base | vase
+bale | veil
 curb | curve
 bend | vend
 bolt | volt

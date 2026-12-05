@@ -312,7 +312,7 @@
 처방 | I'll give you a week's worth of medicine. | 일주일 치 약 드릴게요.
 처방 | I'll give you a prescription for eye drops. | 안약 처방해 드릴게요.
 처방 | This medicine might make you drowsy. | 이 약 먹으면 졸릴 수 있어요.
-처방 | Take it until it's all gone. | 다 떨어질 때까지 드세요.
+처방 | Take it for as long as your doctor tells you to. | 의사가 정해 준 기간 동안 계속 드세요.
 처방 | You can buy this over the counter. | 이건 처방 없이 살 수 있어요.
 처방 | I'll give you a stronger dose. | 더 센 용량으로 드릴게요.
 처방 | Let's try a different medicine. | 다른 약으로 바꿔 보죠.
@@ -404,8 +404,8 @@
 안내 | Let it dissolve under your tongue. | 혀 밑에서 녹여 드세요.
 안내 | Rub a small amount on the rash. | 발진 부위에 조금 바르세요.
 안내 | Use one spray in each nostril. | 양쪽 콧구멍에 한 번씩 뿌리세요.
-안내 | Take half a tablet for children. | 아이는 반 알 먹이세요.
-안내 | Stop when you feel better. | 나아지면 그만 드세요.
+안내 | Ask your pharmacist how much a child should take. | 아이가 얼마나 먹어야 하는지는 약사에게 물어보세요.
+안내 | Take it as directed, even if you start to feel better. | 좀 나아지더라도 안내받은 대로 드세요.
 @38 Is it okay to ~?
 주의 | Is it okay to take this with coffee? | 이거 커피랑 먹어도 괜찮아요?
 주의 | Can I take it if I have high blood pressure? | 고혈압 있어도 먹어도 돼요?
@@ -466,7 +466,7 @@
 보험 | Do I need pre-approval? | 사전 승인 필요해요?
 보험 | Can you check my coverage? | 보장 범위 확인해 주시겠어요?
 보험 | What's my copay? | 본인 부담금이 얼마예요?
-보험 | I'll pay now and claim it later. | 지금 내고 나중에 청구할게요.
+보험 | I'll pay now and file a claim with my insurance later. | 지금 내고 나중에 보험사에 청구할게요.
 보험 | Can I get the documents in English? | 서류 영어로 받을 수 있어요?
 보험 | My insurance card is in my bag. | 보험증은 가방에 있어요.
 보험 | I bought travel insurance before I came. | 오기 전에 여행자 보험 들었어요.
@@ -495,7 +495,7 @@
 보호자 | When can she go back to daycare? | 어린이집은 언제 다시 보내도 돼요?
 보호자 | I'm here with my elderly father. | 연세 드신 아버지랑 왔어요.
 @46 Can I get a ~ for my trip?
-여행 | What vaccines do I need for Africa? | 아프리카 가려면 어떤 예방접종 해야 해요?
+여행 | What vaccines do I need for the countries I'm visiting? | 제가 가는 나라들에 필요한 예방접종이 뭐예요?
 여행 | Can I get malaria pills? | 말라리아 약 받을 수 있을까요?
 여행 | How early should I get vaccinated? | 예방접종은 얼마나 일찍 맞아야 해요?
 여행 | Can I bring this medicine through customs? | 이 약 세관 통과할 수 있어요?
@@ -556,7 +556,7 @@
 안내 | You're going to be okay. | 괜찮아질 거예요.
 안내 | Tell me your name. | 이름 말해 보세요.
 안내 | Don't give her any water. | 물 주지 마세요.
-안내 | Turn him on his side. | 옆으로 눕혀 주세요.
+안내 | Stay on the line and follow the dispatcher's instructions. | 전화 끊지 말고 상담원 안내를 따르세요.
 안내 | Press here and don't let go. | 여기 누르고 놓지 마세요.
 안내 | The ambulance is almost here. | 구급차 거의 다 왔어요.
 안내 | Stay awake for me. | 정신 놓지 마세요.
@@ -596,7 +596,7 @@
 @55 I've been waiting for ~
 대기불만 | It's been over an hour. | 한 시간이 넘었어요.
 대기불만 | When is it my turn? | 제 차례 언제예요?
-대기불만 | People who came after me already went in. | 저보다 늦게 온 사람들이 먼저 들어갔어요.
+대기불만 | People who got here after me have already been seen. | 저보다 늦게 온 사람들이 먼저 들어갔어요.
 대기불만 | Is the doctor running late? | 선생님 진료가 밀렸나요?
 대기불만 | I need to leave soon. | 곧 가 봐야 해요.
 대기불만 | Can I come back another day? | 다른 날 다시 와도 될까요?
@@ -607,7 +607,7 @@
 @56 I don't understand ~
 소통 | I don't understand the medical terms. | 의학 용어를 모르겠어요.
 소통 | Could you explain it again slowly? | 천천히 다시 설명해 주실래요?
-소통 | Can you show me on this picture? | 이 그림으로 보여 주실래요?
+소통 | Can you point it out in this picture? | 이 그림에서 짚어 주실래요?
 소통 | What does this mean in plain English? | 쉬운 말로 무슨 뜻이에요?
 소통 | Can I record what you're saying? | 말씀하시는 거 녹음해도 될까요?
 소통 | Is there a translated version? | 번역된 거 있어요?
@@ -629,7 +629,7 @@
 @58 I think there's a mistake ~
 오류 | This amount doesn't look right. | 이 금액이 이상해요.
 오류 | I already paid for this. | 이건 이미 냈어요.
-오류 | This isn't the dose the doctor said. | 의사 선생님이 말한 용량이 아니에요.
+오류 | This isn't the dose my doctor prescribed. | 의사 선생님이 처방한 용량이 아니에요.
 오류 | My birthday is wrong on the form. | 서류에 생일이 잘못돼 있어요.
 오류 | I think you gave me someone else's results. | 다른 사람 결과를 주신 것 같아요.
 오류 | The doctor said I'd get a refund. | 의사 선생님이 환불된다고 하셨어요.
@@ -639,8 +639,8 @@
 오류 | Thanks for fixing it. | 고쳐 주셔서 감사해요.
 @59 I feel worse after ~
 부작용 | I feel sick after taking it. | 먹고 나면 속이 안 좋아요.
-부작용 | My skin got itchy after the cream. | 연고 바르고 가려워졌어요.
-부작용 | I can't sleep since I started it. | 먹기 시작하고 잠을 못 자요.
+부작용 | My skin got itchy after I put on the cream. | 연고 바르고 가려워졌어요.
+부작용 | I haven't been able to sleep since I started taking it. | 먹기 시작한 뒤로 잠을 못 자고 있어요.
 부작용 | My heart is racing. | 심장이 빨리 뛰어요.
 부작용 | I feel really sleepy all day. | 하루 종일 너무 졸려요.
 부작용 | My mouth is very dry. | 입이 너무 말라요.
@@ -656,6 +656,6 @@
 선택 | I don't want to stay in the hospital. | 입원하고 싶지 않아요.
 선택 | Is it okay if I refuse? | 거절해도 괜찮아요?
 선택 | I'd like to talk it over with my family. | 가족이랑 상의해 보고 싶어요.
-선택 | Can I sign out early? | 일찍 퇴원해도 될까요?
+선택 | Can I be discharged early? | 일찍 퇴원할 수 있을까요?
 선택 | Please explain what happens if I wait. | 기다리면 어떻게 되는지 설명해 주세요.
 선택 | Okay, let's do it. | 네, 할게요.

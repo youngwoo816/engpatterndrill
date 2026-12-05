@@ -88,7 +88,7 @@ I'm good at building relationships with clients. | 고객과 관계를 쌓는 �
 I'm skilled in Python and SQL. | 파이썬과 SQL을 잘 다뤄요.
 I'm fluent in Korean and English. | 한국어와 영어가 유창해요.
 I'm comfortable speaking in front of large groups. | 많은 사람 앞에서 말하는 게 편해요.
-I'm strong at prioritizing tasks. | 업무 우선순위를 잘 정해요.
+I'm good at prioritizing tasks. | 업무 우선순위를 잘 정해요.
 
 ## One of my strengths is ~ | 제 강점 중 하나는 ~예요 | 강점 강조
 One of my strengths is my attention to detail. | 제 강점 중 하나는 꼼꼼함이에요.
@@ -182,7 +182,7 @@ I've gotten much better at it over time. | 시간이 지나면서 훨씬 나아�
 
 # 면접 질문 답변
 ## The reason I applied is ~ | 지원한 이유는 ~예요 | 지원 동기
-The reason I applied is your focus on innovation. | 지원한 이유는 귀사의 혁신 중심 문화 때문이에요.
+The reason I applied is that I admire your focus on innovation. | 지원한 이유는 귀사의 혁신 중심 문화 때문이에요.
 I applied because I love your products. | 귀사 제품을 정말 좋아해서 지원했어요.
 I've admired your company for a long time. | 오랫동안 귀사를 동경해 왔어요.
 Your mission really resonates with me. | 귀사의 미션에 크게 공감해요.
@@ -307,7 +307,7 @@ Are there opportunities for professional development? | 직무 역량을 키울 
 Are there opportunities for promotion? | 승진 기회가 있나요?
 Do you offer training programs? | 교육 프로그램이 있나요?
 Is there a mentorship program? | 멘토링 프로그램이 있나요?
-Can I work on projects in other teams? | 다른 팀 프로젝트에도 참여할 수 있나요?
+Can I work on projects with other teams? | 다른 팀과 함께 프로젝트를 할 수 있나요?
 Do employees get to work abroad? | 직원들이 해외 근무를 할 기회가 있나요?
 Is there a budget for conferences? | 컨퍼런스 참석 예산이 있나요?
 How have people grown in this role before? | 이전에 이 자리에 있던 분들은 어떻게 성장했나요?
@@ -537,7 +537,7 @@ Many of my skills carry over. | 제 역량 상당 부분이 그대로 활용돼�
 ## I'm hoping to ~ | ~하고 싶어요 | 커리어 목표 공유
 I'm hoping to get promoted this year. | 올해 승진하고 싶어요.
 I'm hoping to work overseas someday. | 언젠가 해외에서 일하고 싶어요.
-I'd like to take on more leadership. | 리더 역할을 더 맡고 싶어요.
+I'm hoping to take on more leadership responsibilities. | 리더 역할을 더 맡고 싶어요.
 I want to be more involved in decision-making. | 의사결정에 더 참여하고 싶어요.
 My goal is to become a specialist. | 제 목표는 전문가가 되는 거예요.
 I'd love to give a talk at a conference. | 컨퍼런스에서 발표해 보고 싶어요.

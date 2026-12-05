@@ -214,7 +214,7 @@ I'm so tired of being sick. | 아픈 거 정말 지긋지긋해.
 ## I'm into ~ | 요즘 ~에 빠져 있어 | 관심·취미 표현
 I'm into yoga these days. | 요즘 요가에 빠져 있어.
 I'm really into Korean dramas. | 한국 드라마에 완전 빠졌어.
-I'm into cooking lately. | 요즘 요리에 빠졌어.
+I'm really into cooking these days. | 요즘 요리에 푹 빠졌어.
 I'm not really into sports. | 난 스포츠는 별로야.
 He's into old cars. | 그는 오래된 차를 좋아해.
 What kind of music are you into? | 어떤 음악 좋아해?
@@ -517,7 +517,7 @@ How long ago was that? | 그게 언제 적 얘기야?
 It takes like twenty minutes to get there. | 거기 가는 데 20분쯤 걸려.
 It takes time. | 시간이 걸려.
 It took me two hours to finish. | 끝내는 데 두 시간 걸렸어.
-It takes a while to get used to. | 익숙해지는 데 시간이 좀 걸려.
+It takes a while to get used to the noise. | 그 소음에 익숙해지는 데 시간이 좀 걸려.
 It only takes five minutes. | 5분밖에 안 걸려.
 It took forever. | 엄청 오래 걸렸어.
 It takes about an hour by bus. | 버스로 한 시간 정도 걸려.
@@ -531,7 +531,7 @@ I'm in the middle of a meeting. | 지금 회의 중이야.
 I'm in the middle of cleaning. | 한창 청소 중이야.
 I'm in the middle of moving. | 한창 이사 중이야.
 We're in the middle of a movie. | 우리 영화 보는 중이야.
-Can I call you back? I'm in the middle of work. | 나중에 다시 전화해도 돼? 지금 일하는 중이라.
+Can I call you back? I'm in the middle of something at work. | 나중에 다시 전화해도 돼? 지금 회사에서 뭐 하는 중이라.
 I'm kind of in the middle of something. | 내가 지금 좀 뭐 하는 중이라서.
 
 ## Don't forget to ~ | ~하는 거 잊지 마 | 상기시키기
@@ -619,7 +619,7 @@ My screen just cracked. | 화면이 방금 깨졌어.
 I'm running late. Be there in ten. | 나 좀 늦어. 10분 뒤에 도착해.
 Sorry, I'm running a bit behind. | 미안, 좀 늦어지고 있어.
 I got held up at work. | 회사에서 일이 생겨서 늦었어.
-Traffic's crazy. I'm gonna be late. | 차가 엄청 막혀. 늦을 것 같아.
+Traffic's crazy. I'm running late. | 차가 엄청 막혀. 늦을 것 같아.
 Go ahead and start without me. | 나 없이 먼저 시작해.
 Can we push it back half an hour? | 30분만 미룰 수 있을까?
 I overslept. I'm so sorry. | 늦잠 잤어. 정말 미안.
@@ -659,7 +659,7 @@ Sorry, but I was here first. | 죄송한데 제가 먼저 왔어요.
 My package never showed up. | 택배가 아직도 안 왔어.
 They sent me the wrong size. | 사이즈를 잘못 보냈어.
 My order came damaged. | 주문한 게 망가져서 왔어.
-It says delivered, but it's not here. | 배송 완료라는데 안 왔어.
+My order shows as delivered, but it isn't here. | 주문한 게 배송 완료로 나오는데 안 왔어.
 I want to return this. | 이거 반품하고 싶어.
 I've been on hold for twenty minutes. | 20분째 상담 대기 중이야.
 I'll just ask for a refund. | 그냥 환불해 달라고 할래.

@@ -4,7 +4,7 @@ M 인사하고 이름 말하기 | 공통점 찾기 | 대화 이어 가기
 P Nice to meet you ; How do you know ~? ; What about you?
 N 생일 파티, 음료를 들고 서 있는데 옆 사람과 눈이 마주쳤어요.
 > Hi! I don't think we've met. I'm Alex. | 안녕하세요! 처음 뵙는 것 같네요. 저는 알렉스예요.
-< 반갑다고 하고 이름이 민지라고 말하세요. | Nice to meet you | 1 | nice|good|great|pleasure ;; meet|minji|i'm|name | Nice to meet you, Alex. I'm Minji. || Hi Alex, I'm Minji. Nice to meet you. | And you are? = 성함이 어떻게 되세요?
+< 반갑다고 하고 이름이 민지라고 말하세요. | Nice to meet you | 1 | nice|good|great|pleasure ;; meet|minji|i'm|name | Nice to meet you, Alex. I'm Minji. || Hi, Alex. I'm Minji. Nice to meet you. | And you are? = 성함이 어떻게 되세요?
 > So, how do you know Sarah? | 그런데 사라랑은 어떻게 아는 사이예요?
 < 대학 친구라고 하고, 알렉스는 어떻게 아는지 물어보세요. | What about you? | 2 | college|university|school|work|friend ;; what about you|how about you|and you|how do you know | We went to college together. What about you? || She's my friend from university. How do you know her? | And how do you know her? = 그쪽은 어떻게 알아요?
 {
@@ -24,10 +24,10 @@ N 길을 걷다가 누가 이름을 불러요.
 > Hey! Is that you? Wow! | 어! 너 맞지? 와!
 < 오랜만이라고 반갑게 인사하세요. | Long time no see | 1 | long time|been a while|been ages|been forever|so good to see|great to see ;; | Long time no see! || Wow, it's been a while! | Don't you remember me? = 나 기억 안 나?
 > How have you been? | 어떻게 지냈어?
-< 요즘 새 일을 시작해서 바빴다고 말하세요. | I've been ~ing lately | 2 | busy|working|job|new ;; been|lately|these days|recently | I've been really busy lately. I started a new job. || I've been working a lot these days. | What have you been up to? = 요즘 뭐 하고 지냈어?
+< 요즘 새 일을 시작해서 바빴다고 말하세요. | I've been ~ing lately | 2 | busy|working|job|new ;; been|lately|these days|recently | I've been really busy lately. I started a new job. || I've been pretty busy lately. I just started a new job. | What have you been up to? = 요즘 뭐 하고 지냈어?
 {
 > Congrats! Where do you work now? | 축하해! 지금 어디서 일해?
-< 광고 회사에서 일한다고 하고, 준호는 어떻게 지냈는지 물어보세요. | What about you? | - | ad|advertising|marketing|company|work ;; what about you|how about you|and you|how have you been | At an advertising company. What about you? || I work in marketing. How about you? | And you? = 너는?
+< 광고 회사에서 일한다고 하고, 준호는 어떻게 지냈는지 물어보세요. | What about you? | - | ad|advertising|marketing|company|work ;; what about you|how about you|and you|how have you been | I work at an ad agency. What about you? How have you been? || I work in marketing. How about you? | And you? = 너는?
 |
 > Same here. Work is crazy. | 나도 그래. 일이 장난 아니야.
 < 무슨 말인지 안다고 공감하고, 요즘 뭐 하는지 물어보세요. | I know, right? | - | know|get it|same|totally|understand ;; what|how | I know, right? What are you working on these days? || I totally get it. How's your job going? | So how are things with you? = 너는 요즘 어때?
@@ -65,7 +65,7 @@ N 동료 케빈이 머리를 짧게 자르고 출근했어요.
 < 정말 잘 어울린다고 하고, 어디서 잘랐는지 물어보세요. | Where did you ~? | 2 | where ;; cut|get|go|do|salon | It really suits you. Where did you get it cut? || Where did you go? It looks great. | Any questions? = 궁금한 거 있어요?
 > At a small place near the station. By the way, nice jacket! | 역 근처 작은 가게에서요. 그런데 재킷 멋지네요!
 {
-< 고맙다고 하고, 세일할 때 샀다고 말하세요. | Thanks, ~ | 3 | thank|thanks|appreciate ;; sale|cheap|discount|deal|bought|got | Thanks! I got it on sale. || Thank you. I bought it at a discount. | Is it new? = 새 거예요?
+< 고맙다고 하고, 세일할 때 샀다고 말하세요. | Thanks, ~ | 3 | thank|thanks|appreciate ;; sale|cheap|discount|deal|bought|got | Thanks! I got it on sale. || Thank you! It was on sale. | Is it new? = 새 거예요?
 |
 < 고맙다고 하고, 언니가 선물해 줬다고 말하세요. | Thanks, ~ | 3 | thank|thanks|appreciate ;; sister|gift|present|gave | Thanks! It was a gift from my sister. || Thank you. My sister gave it to me. | Where did you get it? = 어디서 샀어요?
 }
@@ -84,7 +84,7 @@ N 모임이 길어지고 있어요. 내일 일찍 일어나야 해요.
 < 나도 그렇다고 하고, 다음에 커피 한잔하자고 하세요. | Let's ~ sometime | 2 | coffee|lunch|dinner|drink|meet|catch up ;; let's|we should|sometime|soon|again | Me too. Let's grab coffee sometime. || You too. We should catch up again soon. | Should we meet again? = 다음에 또 볼까요?
 |
 > Do you want to share a taxi? | 택시 같이 탈래요?
-< 고맙지만 버스 타고 간다고 하고, 다음에 또 보자고 하세요. | Let's ~ sometime | 2 | bus|subway|walk|okay|fine ;; next time|again|sometime|soon|see you | Thanks, but I'll take the bus. Let's meet again sometime. || That's okay, I'll take the subway. See you next time! | So how are you getting home? = 집에는 어떻게 가요?
+< 고맙지만 버스 타고 간다고 하고, 다음에 또 보자고 하세요. | Let's ~ sometime | 2 | bus|subway|walk|okay|fine ;; next time|again|sometime|soon|see you | Thanks, but I'll take the bus. Let's get together again sometime. || That's okay, I'll take the subway. See you next time! | So how are you getting home? = 집에는 어떻게 가요?
 }
 > Sure! Have a good night. | 그래요! 좋은 밤 보내요.
 < 남편분께 안부 전해 달라고 하세요. | Say hi to ~ for me | 3 | say hi|say hello|give my|tell|regards ;; husband|him|for me | Say hi to your husband for me. || Please give my regards to your husband. | Anything else? = 또 할 말 있어요?

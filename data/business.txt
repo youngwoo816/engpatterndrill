@@ -237,7 +237,7 @@ Quick reminder about tomorrow's event. | 내일 행사 다시 한번 알려 드�
 Just a reminder to send in your timesheet. | 근무 시간표 내는 거 잊지 마세요.
 Just a quick reminder about the payment. | 결제 건 다시 한번 말씀드려요.
 Don't forget to RSVP by Wednesday. | 수요일까지 참석 여부 알려 주는 거 잊지 마세요.
-Heads up, the server's down tonight. | 미리 말씀드리면 오늘 밤 서버 멈춰요.
+Heads up, the server will be down tonight. | 미리 말씀드리면 오늘 밤 서버가 멈출 거예요.
 Just so you know, the office closes early today. | 참고로 오늘 사무실 일찍 닫아요.
 
 ## Unfortunately, ~ | 아쉽게도 ~ | 안 좋은 소식 전하기
@@ -316,7 +316,7 @@ I'm in charge of marketing. | 저는 마케팅 담당이에요.
 I'm in charge of this project. | 이 프로젝트 제가 맡고 있어요.
 I handle customer support. | 고객 지원 담당이에요.
 I take care of the overseas accounts. | 해외 거래처 담당이에요.
-I'm in the finance team. | 재무팀이에요.
+I'm on the finance team. | 재무팀이에요.
 I report to the head of sales. | 영업 본부장님 밑에서 일해요.
 Who's in charge of this? | 이거 누가 담당해요?
 Who should I talk to about this? | 이건 누구랑 얘기하면 돼요?
@@ -374,7 +374,7 @@ There might be a slight delay. | 조금 늦어질 수도 있어요.
 ## We're short on ~ | ~가 부족해요 | 자원 부족
 We're short on time. | 시간이 부족해요.
 We're short-staffed this week. | 이번 주 사람이 부족해요.
-We're running out of budget. | 예산이 바닥나고 있어요.
+We're short on funds for this project. | 이 프로젝트 자금이 부족해요.
 We're running low on supplies. | 비품이 거의 다 떨어졌어요.
 We don't have enough people for this. | 이거 할 사람이 부족해요.
 We need more hands. | 일손이 더 필요해요.

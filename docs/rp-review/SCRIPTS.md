@@ -64,7 +64,7 @@
   ↳ 저런. 무슨 일이야?
 - **나 (나)** — 지시: 버스를 타려고 했는데 버스가 안 온다고 설명하세요.  `미션: 이유 설명하기`  `패턴: I was going to ~`
   - 모범답: I was going to take the bus, but it never came.
-  - 모범답: I missed the bus, and the next one hasn't come yet.
+  - 모범답: I was going to catch the bus, but it still hasn't shown up.
   - 필수표현(정규식): `bus` / `going to|was gonna|didn't come|never came|hasn't come|isn't coming|not coming|missed|late|delayed`
   - 못 알아들었을 때: Did something happen on the way? ↳ 오는 길에 무슨 일 있었어?
 - **[갈림길 A]**
@@ -105,7 +105,7 @@
   ↳ 아, 반가워요. 무슨 문제 있으세요?
 - **나 (아랫집 주민)** — 지시: 음악 소리가 좀 커서 잠을 못 자겠다고 설명하세요.  `미션: 문제 설명하기`  `패턴: It's a little ~`
   - 모범답: The music is a little loud, and I can't sleep.
-  - 모범답: It's a bit loud, and I have to sleep early tonight.
+  - 모범답: It's a bit loud, and I can't fall asleep.
   - 필수표현(정규식): `music|noise|sound|loud` / `sleep|loud|hear`
   - 못 알아들었을 때: Is there a problem? ↳ 문제가 있나요?
 - **[갈림길 A]**
@@ -120,7 +120,7 @@
   - **윗집 이웃:** We're having a small party. It'll end soon.  
     ↳ 작은 파티 중이에요. 곧 끝나요.
   - **나 (아랫집 주민)** — 지시: 몇 시에 끝나는지 묻고, 그 전까지 조금만 줄여 달라고 하세요.  `미션: 부탁하기`  `패턴: Could you ~ a little?`
-    - 모범답: Could you turn it down a little until then?
+    - 모범답: What time will the party end? Could you turn it down a little until then?
     - 모범답: What time will it end? Could you keep it down a little?
     - 필수표현(정규식): `turn|keep|lower|quiet` / `down|quiet|lower|little`
     - 못 알아들었을 때: What would you like me to do? ↳ 어떻게 해 드릴까요?
@@ -154,7 +154,7 @@
     ↳ 디저트 좀 가져올래?
   - **나 (나)** — 지시: 좋다고, 케이크를 가져가겠다고 하세요.  `패턴: I'll ~`
     - 모범답: Sure, I'll bring a cake.
-    - 모범답: No problem. I'll get some dessert.
+    - 모범답: No problem. I'll bring a cake.
     - 필수표현(정규식): `cake|dessert|pie|cookies|ice cream` / `i'll|i will|bring|get|sure`
     - 못 알아들었을 때: What will you bring? ↳ 뭐 가져올 거야?
 - **[갈림길 B]**
@@ -169,7 +169,7 @@
   ↳ 금요일에 봐!
 - **나 (나)** — 지시: 초대해 줘서 고맙다고 말하세요.  `미션: 고마움 표현하기`  `패턴: Thanks for ~ing`
   - 모범답: Thanks for inviting me!
-  - 모범답: Thank you for having me.
+  - 모범답: Thanks for asking me to come over!
   - 필수표현(정규식): `thank|thanks` / `invit|asking|having`
   - 못 알아들었을 때: Anything else? ↳ 또 할 말 있어?
 
@@ -200,7 +200,7 @@
     ↳ 그럼. 마지막으로 언제 썼어?
   - **나 (나)** — 지시: 계산할 때 테이블에 둔 것 같다고 말하세요.  `미션: 마지막 기억 말하기`  `패턴: I think I ~`
     - 모범답: I think I left it on the table when I paid.
-    - 모범답: I think I put it on the counter.
+    - 모범답: I think I put it on the table when I paid.
     - 필수표현(정규식): `think|maybe|probably` / `table|counter|pay|paid|left|put`
     - 못 알아들었을 때: Do you remember where you put it? ↳ 어디 뒀는지 기억나?
 - **[갈림길 B]**
@@ -208,7 +208,7 @@
     ↳ 내가 전화해 볼게. … 벨 소리 들린다!
   - **나 (나)** — 지시: 화장실에 두고 온 것 같다고 말하세요.  `미션: 마지막 기억 말하기`  `패턴: I think I ~`
     - 모범답: I think I left it in the restroom.
-    - 모범답: It must be in the bathroom. I think I left it there.
+    - 모범답: I think I left my phone in the bathroom.
     - 필수표현(정규식): `think|maybe|probably|must` / `bathroom|restroom|toilet|left|put`
     - 못 알아들었을 때: Where do you think it is? ↳ 어디 있는 것 같아?
 - **친구 태오:** Found it! Here you go.  
@@ -330,7 +330,7 @@
   ↳ 네. 가방을 저울 위에 올려 주세요.
 - **나 (승객)** — 지시: 기내에 노트북을 들고 타도 되는지 물어보세요.  `패턴: Do I need to ~?`
   - 모범답: Can I take my laptop on board?
-  - 모범답: Do I need to check my laptop, or can I carry it?
+  - 모범답: Do I need to check my laptop, or can I take it on board?
   - 필수표현(정규식): `laptop|computer` / `carry|take|bring|cabin|on board|with me`
   - 못 알아들었을 때: Any other questions? ↳ 다른 질문 있으세요?
 - **항공사 직원:** Yes, keep it in your carry-on. Here's your boarding pass. Gate 23.  
@@ -355,7 +355,7 @@
   ↳ 해산물 파스타가 인기가 많아요.
 - **나 (손님)** — 지시: 새우 알레르기가 있다고 말하세요.  `미션: 알레르기 알리기`  `패턴: I'm allergic to ~`
   - 모범답: Oh, I'm allergic to shrimp.
-  - 모범답: Sorry, I'm allergic to seafood.
+  - 모범답: Sorry, I'm allergic to shrimp. Is there shrimp in the pasta?
   - 필수표현(정규식): `allerg|can't eat|cannot eat` / `shrimp|seafood|prawn|shellfish`
   - 못 알아들었을 때: Is there anything I should know? ↳ 제가 알아야 할 게 있을까요?
 - **[갈림길 A]**
@@ -444,7 +444,7 @@
   ↳ 안녕하세요! 무엇을 도와드릴까요?
 - **나 (손님)** — 지시: 어제 산 이 재킷을 반품하고 싶다고 말하세요.  `미션: 용건 말하기`  `패턴: I'd like to return ~`
   - 모범답: I'd like to return this jacket. I bought it yesterday.
-  - 모범답: Hi, I'd like to return this jacket, please.
+  - 모범답: Hi, I'd like to return this jacket. I bought it here yesterday.
   - 필수표현(정규식): `return|exchange|refund|bring back` / `jacket|this`
   - 못 알아들었을 때: How can I help you? ↳ 어떻게 도와드릴까요?
 - **점원:** Sure. Is there something wrong with it?  
@@ -459,7 +459,7 @@
     ↳ 그렇군요. 더 큰 사이즈로 교환하시겠어요?
   - **나 (손님)** — 지시: 라지 사이즈가 있는지 물어보세요.  `미션: 해결 방법 고르기`  `패턴: Do you have this in ~?`
     - 모범답: Yes. Do you have this in a large?
-    - 모범답: Do you have it in a bigger size?
+    - 모범답: Do you have it in a large?
     - 필수표현(정규식): `large|bigger|medium|size|\bl\b` / `have|got|is there|available`
     - 못 알아들었을 때: Which size would you like? ↳ 어떤 사이즈로 드릴까요?
 - **[갈림길 B]**
@@ -540,14 +540,14 @@
   ↳ 안녕, 잘 돼 가요?
 - **나 (나)** — 지시: 지금 분기 보고서를 작성 중이라고 말하세요.  `미션: 상황 설명하기`  `패턴: I'm working on ~`
   - 모범답: I'm working on the quarterly report.
-  - 모범답: I'm busy working on the sales report.
+  - 모범답: I'm working on the quarterly report right now.
   - 필수표현(정규식): `report` / `working on|writing|doing|preparing|finishing`
   - 못 알아들었을 때: What are you up to these days? ↳ 요즘 뭐 해요?
 - **동료 사라:** Oh, that sounds like a lot of work.  
   ↳ 아, 일이 많겠네요.
 - **나 (나)** — 지시: 시간 될 때 지난달 판매 자료를 보내 줄 수 있는지 부탁하세요.  `미션: 부탁하기`  `패턴: Could you ~ when you get a chance?`
   - 모범답: Could you send me last month's sales data when you get a chance?
-  - 모범답: Could you share the sales numbers with me?
+  - 모범답: Could you send me last month's sales numbers when you get a chance?
   - 필수표현(정규식): `send|share|give|forward|email` / `data|numbers|figures|file|report|sales`
   - 못 알아들었을 때: Do you need anything from me? ↳ 저한테 필요한 거 있어요?
 - **[갈림길 A]**
@@ -604,14 +604,14 @@
     ↳ 네, 방금 그 일로 저한테 메일이 왔어요.
   - **나 (팀원)** — 지시: 고객에게 직접 사과 메일과 맞는 파일을 보내겠다고 하세요.  `미션: 해결책 제시하기`  `패턴: I'll take care of ~`
     - 모범답: I'll email them an apology and send the correct file.
-    - 모범답: I'll take care of it. I'll apologize and send the right version.
+    - 모범답: I'll take care of it. I'll email the client an apology and attach the correct file.
     - 필수표현(정규식): `apolog|sorry|email|call` / `send|right|correct|file|take care`
     - 못 알아들었을 때: So how will you fix it? ↳ 그럼 어떻게 해결할 거예요?
 - **팀장 에밀리:** Thanks for telling me quickly. Please double-check next time.  
   ↳ 빨리 말해 줘서 고마워요. 다음엔 꼭 다시 확인해 줘요.
 - **나 (팀원)** — 지시: 다음엔 꼭 다시 확인하겠다고 말하세요.  `패턴: I'll make sure ~`
   - 모범답: I'll make sure to double-check next time.
-  - 모범답: It won't happen again. I'll be more careful.
+  - 모범답: I'll make sure I check the attachment next time.
   - 필수표현(정규식): `check|careful|sure|won't happen|not happen` / `i'll|i will|next time|again`
   - 못 알아들었을 때: Okay? ↳ 알겠죠?
 
@@ -649,7 +649,7 @@
   - **팀장 마크:** Hiring will take months.  
     ↳ 채용하려면 몇 달 걸려요.
   - **나 (팀원)** — 지시: 그럼 마감을 1주일 늦출 수 있는지 물어보세요.  `미션: 도움 요청하기`  `패턴: Can we ~?`
-    - 모범답: Then can we push the deadline by a week?
+    - 모범답: Then can we push the deadline back a week?
     - 모범답: Could we extend the deadline by one week?
     - 필수표현(정규식): `deadline|launch|date` / `push|move|extend|delay|later|week`
     - 못 알아들었을 때: So what do you suggest? ↳ 그럼 어떻게 하자는 거예요?
@@ -671,11 +671,11 @@
   - 모범답: What do you all think about that?
   - 필수표현(정규식): `what|how` / `think|take|opinion|feel`
   - 못 알아들었을 때: Does anyone have thoughts? ↳ 다른 의견 있는 분?
-- **동료 제이크:** Nobody said anything. Jake looks at you. "What do you think?"  
-  ↳ 아무도 말이 없어요. 제이크가 당신을 봐요. "어떻게 생각해요?"
+- **동료 제이크:** Let's start with you. What do you think?  
+  ↳ 당신부터 들어 볼게요. 어떻게 생각해요?
 - **나 (팀원)** — 지시: 무슨 말인지 알겠지만, 우리 고객은 대부분 20대라고 말하세요.  `미션: 부드럽게 반대하기`  `패턴: I see your point, but ~`
   - 모범답: I see your point, but most of our customers are in their twenties.
-  - 모범답: That makes sense, but our customers are mostly young.
+  - 모범답: I see what you mean, but most of our customers are in their twenties.
   - 필수표현(정규식): `but|however` / `young|twenties|20s|online|social|customers|students`
   - 못 알아들었을 때: So, do you agree? ↳ 그래서, 동의해요?
 - **[갈림길 A]**
@@ -691,7 +691,7 @@
     ↳ 그래도 큰 브랜드엔 TV가 아직 효과가 있어요.
   - **나 (팀원)** — 지시: 예산을 반반 나눠서 두 가지를 비교해 보자고 제안하세요.  `미션: 대안 제안하기`  `패턴: How about we ~?`
     - 모범답: How about we split the budget and compare both?
-    - 모범답: Why don't we spend half on TV and half online?
+    - 모범답: How about we spend half on TV ads and half on social media ads and see which works better?
     - 필수표현(정규식): `half|split|both|divide|50` / `how about|why don't|what if|maybe|could|should|let's`
     - 못 알아들었을 때: So what's your idea? ↳ 그래서 아이디어가 뭐예요?
 - **동료 제이크:** That's a fair idea. Let's discuss it with the team lead.  
@@ -766,7 +766,7 @@
   ↳ 안녕하세요, 브라이트 디자인입니다.
 - **나 (나)** — 지시: 박 선생님과 통화할 수 있는지 물어보세요.  `미션: 통화 요청하기`  `패턴: Can I speak to ~?`
   - 모범답: Hi, can I speak to Ms. Park, please?
-  - 모범답: Could I talk to Mr. Park?
+  - 모범답: Could I talk to Ms. Park, please?
   - 필수표현(정규식): `speak|talk` / `park|ms\.|mr\.|with`
   - 못 알아들었을 때: Who would you like to speak to? ↳ 누구와 통화하시겠어요?
 - **거래처 직원:** I'm sorry, she's in a meeting right now.  
@@ -779,7 +779,7 @@
 - **거래처 직원:** Sure. Go ahead.  
   ↳ 네. 말씀하세요.
 - **나 (나)** — 지시: 디자인 시안 건으로 전화했다고 전해 달라고 하세요.  `미션: 메시지 남기기`  `패턴: I'm calling about ~`
-  - 모범답: I'm calling about the new design draft.
+  - 모범답: Could you tell her I'm calling about the new design draft?
   - 모범답: Please tell her I called about the design project.
   - 필수표현(정규식): `calling about|about|regarding` / `design|draft|proposal|project`
   - 못 알아들었을 때: What is it regarding? ↳ 어떤 일 때문이세요?
@@ -871,12 +871,12 @@
     ↳ 7시에 자리가 있어요. 다른 요청 있으세요?
   - **나 (손님)** — 지시: 창가 자리로 해 줄 수 있는지 물어보세요.  `미션: 특별 요청하기`  `패턴: Could we ~?`
     - 모범답: Could we have a table by the window?
-    - 모범답: Is it possible to get a window seat?
+    - 모범답: Could we sit at a table by the window?
     - 필수표현(정규식): `window` / `could|can|possible|would|seat|table`
     - 못 알아들었을 때: Do you have any requests? ↳ 요청 사항 있으세요?
 - **[갈림길 B]**
-  - **식당 직원:** Seven is full, but we have seven thirty.  
-    ↳ 7시는 찼는데 7시 반은 있어요.
+  - **식당 직원:** We're fully booked at seven, but we have a table at seven thirty.  
+    ↳ 7시는 예약이 다 찼는데, 7시 반에는 자리가 있어요.
   - **나 (손님)** — 지시: 괜찮다고 하고, 생일이라 케이크를 가져가도 되는지 물어보세요.  `미션: 특별 요청하기`  `패턴: Could we ~?`
     - 모범답: That's fine. It's a birthday. Could we bring a cake?
     - 모범답: Seven thirty is okay. Can we bring a birthday cake?
@@ -886,7 +886,7 @@
   ↳ 그럼요. 성함이 어떻게 되세요?
 - **나 (손님)** — 지시: 이수진이라고 이름을 알려 주세요.  `패턴: It's ~`
   - 모범답: It's Sujin Lee.
-  - 모범답: The reservation is under Lee.
+  - 모범답: My name is Sujin Lee.
   - 필수표현(정규식): `lee|sujin|su-jin` / `it's|it is|name|under|my`
   - 못 알아들었을 때: May I have your name? ↳ 성함이 어떻게 되세요?
 - **식당 직원:** Thank you, Ms. Lee. See you on Saturday!  
@@ -947,7 +947,7 @@
   ↳ 안녕하세요! 처음 뵙는 것 같네요. 저는 알렉스예요.
 - **나 (나)** — 지시: 반갑다고 하고 이름이 민지라고 말하세요.  `미션: 인사하고 이름 말하기`  `패턴: Nice to meet you`
   - 모범답: Nice to meet you, Alex. I'm Minji.
-  - 모범답: Hi Alex, I'm Minji. Nice to meet you.
+  - 모범답: Hi, Alex. I'm Minji. Nice to meet you.
   - 필수표현(정규식): `nice|good|great|pleasure` / `meet|minji|i'm|name`
   - 못 알아들었을 때: And you are? ↳ 성함이 어떻게 되세요?
 - **처음 만난 알렉스:** So, how do you know Sarah?  
@@ -1000,14 +1000,14 @@
   ↳ 어떻게 지냈어?
 - **나 (나)** — 지시: 요즘 새 일을 시작해서 바빴다고 말하세요.  `미션: 근황 말하기`  `패턴: I've been ~ing lately`
   - 모범답: I've been really busy lately. I started a new job.
-  - 모범답: I've been working a lot these days.
+  - 모범답: I've been pretty busy lately. I just started a new job.
   - 필수표현(정규식): `busy|working|job|new` / `been|lately|these days|recently`
   - 못 알아들었을 때: What have you been up to? ↳ 요즘 뭐 하고 지냈어?
 - **[갈림길 A]**
   - **대학 동기 준호:** Congrats! Where do you work now?  
     ↳ 축하해! 지금 어디서 일해?
   - **나 (나)** — 지시: 광고 회사에서 일한다고 하고, 준호는 어떻게 지냈는지 물어보세요.  `패턴: What about you?`
-    - 모범답: At an advertising company. What about you?
+    - 모범답: I work at an ad agency. What about you? How have you been?
     - 모범답: I work in marketing. How about you?
     - 필수표현(정규식): `ad|advertising|marketing|company|work` / `what about you|how about you|and you|how have you been`
     - 못 알아들었을 때: And you? ↳ 너는?
@@ -1104,7 +1104,7 @@
 - **[갈림길 A]**
   - **나 (나)** — 지시: 고맙다고 하고, 세일할 때 샀다고 말하세요.  `미션: 칭찬에 답하기`  `패턴: Thanks, ~`
     - 모범답: Thanks! I got it on sale.
-    - 모범답: Thank you. I bought it at a discount.
+    - 모범답: Thank you! It was on sale.
     - 필수표현(정규식): `thank|thanks|appreciate` / `sale|cheap|discount|deal|bought|got`
     - 못 알아들었을 때: Is it new? ↳ 새 거예요?
 - **[갈림길 B]**
@@ -1150,7 +1150,7 @@
   - **지인 레이첼:** Do you want to share a taxi?  
     ↳ 택시 같이 탈래요?
   - **나 (나)** — 지시: 고맙지만 버스 타고 간다고 하고, 다음에 또 보자고 하세요.  `미션: 다음을 기약하기`  `패턴: Let's ~ sometime`
-    - 모범답: Thanks, but I'll take the bus. Let's meet again sometime.
+    - 모범답: Thanks, but I'll take the bus. Let's get together again sometime.
     - 모범답: That's okay, I'll take the subway. See you next time!
     - 필수표현(정규식): `bus|subway|walk|okay|fine` / `next time|again|sometime|soon|see you`
     - 못 알아들었을 때: So how are you getting home? ↳ 집에는 어떻게 가요?
@@ -1201,7 +1201,7 @@
     ↳ 대기 시간이 40분쯤인데 괜찮으세요?
   - **나 (환자)** — 지시: 괜찮다고 하고, 해외 보험이 되는지 물어보세요.  `미션: 보험 확인하기`  `패턴: Do you take ~?`
     - 모범답: That's okay. Do you take international insurance?
-    - 모범답: Fine. Can I use my overseas insurance?
+    - 모범답: That works for me. Do you take international travel insurance?
     - 필수표현(정규식): `insurance` / `take|accept|cover|use|work`
     - 못 알아들었을 때: Anything else? ↳ 다른 건요?
 - **접수 직원:** Yes, we do. Please have a seat.  
@@ -1267,7 +1267,7 @@
   ↳ 안녕하세요, 무엇을 도와드릴까요?
 - **나 (손님)** — 지시: 기침에 먹을 약이 필요하다고 말하세요.  `미션: 필요한 약 말하기`  `패턴: I need something for ~`
   - 모범답: I need something for a cough.
-  - 모범답: Do you have something for a cold?
+  - 모범답: I'm looking for something for a cough.
   - 필수표현(정규식): `cough|cold` / `need|something|medicine|looking for`
   - 못 알아들었을 때: What do you need? ↳ 뭐가 필요하세요?
 - **약사:** This cough syrup works well.  
@@ -1278,23 +1278,23 @@
   - 필수표현(정규식): `how often|how many times|how much|when` / `take|drink|use`
   - 못 알아들었을 때: Do you have any questions? ↳ 궁금한 점 있으세요?
 - **[갈림길 A]**
-  - **약사:** Take it three times a day after meals.  
-    ↳ 하루 세 번 식후에 드세요.
+  - **약사:** Three times a day after meals, as it says on the label.  
+    ↳ 라벨에 적힌 대로 하루 세 번 식후에 드세요.
   - **나 (손님)** — 지시: 먹고 운전해도 괜찮은지 물어보세요.  `미션: 주의사항 확인하기`  `패턴: Is it okay to ~?`
     - 모범답: Is it okay to drive after taking it?
     - 모범답: Can I drive after I take it?
     - 필수표현(정규식): `drive|driving` / `okay|ok|can i|safe|alright|all right`
     - 못 알아들었을 때: Anything else? ↳ 다른 건요?
 - **[갈림길 B]**
-  - **약사:** Every six hours, but no more than four times a day.  
-    ↳ 6시간마다 드시는데 하루 네 번을 넘으면 안 돼요.
+  - **약사:** Every six hours, no more than four times a day. It's on the label.  
+    ↳ 6시간마다 드시고 하루 네 번을 넘으면 안 돼요. 라벨에도 적혀 있어요.
   - **나 (손님)** — 지시: 술을 마셔도 괜찮은지 물어보세요.  `미션: 주의사항 확인하기`  `패턴: Is it okay to ~?`
     - 모범답: Is it okay to drink alcohol with it?
     - 모범답: Can I have a beer while I'm taking this?
     - 필수표현(정규식): `drink|alcohol|beer|wine` / `okay|ok|can i|safe|alright|all right`
     - 못 알아들었을 때: Anything else? ↳ 다른 건요?
-- **약사:** Better not. It can make you sleepy.  
-  ↳ 안 하시는 게 좋아요. 졸릴 수 있어요.
+- **약사:** Better not. It can make you drowsy.  
+  ↳ 안 하시는 게 좋아요. 졸음이 올 수 있어요.
 - **나 (손님)** — 지시: 알겠다고 하고 고맙다고 말하세요.  `패턴: Got it, thanks`
   - 모범답: Got it. Thank you!
   - 모범답: Okay, thanks for telling me.
@@ -1373,8 +1373,8 @@
     - 필수표현(정규식): `salt|salty|sodium` / `should|need|less|cut|reduce|avoid`
     - 못 알아들었을 때: What would you like to know? ↳ 뭐가 궁금하세요?
 - **[갈림길 B]**
-  - **의사:** Yes, I'll prescribe a mild one for now.  
-    ↳ 네, 일단 약한 약을 처방해 드릴게요.
+  - **의사:** Yes, let's start with a medication to lower your blood pressure.  
+    ↳ 네, 혈압을 낮추는 약부터 시작해 봐요.
   - **나 (환자)** — 지시: 운동을 해도 괜찮은지 물어보세요.  `미션: 생활 주의사항 묻기`  `패턴: Is it okay to ~?`
     - 모범답: Is it okay to exercise?
     - 모범답: Can I still work out?
@@ -1419,7 +1419,7 @@
   - **면접관:** Do you have a degree related to marketing?  
     ↳ 마케팅 관련 학위가 있으세요?
   - **나 (지원자)** — 지시: 아니요, 심리학을 전공했는데 도움이 많이 됐다고 말하세요.  `미션: 전공 말하기`  `패턴: I majored in ~`
-    - 모범답: No, I majored in psychology, but it really helps.
+    - 모범답: No, I majored in psychology, but it's helped me understand what customers want.
     - 모범답: Actually, I studied psychology. It helps me understand customers.
     - 필수표현(정규식): `psychology` / `major|studied|degree`
     - 못 알아들었을 때: What did you study? ↳ 무엇을 공부하셨어요?
@@ -1453,7 +1453,7 @@
     ↳ 좋아요. 그럼 약점은요?
   - **나 (지원자)** — 지시: 발표가 약점이지만 수업을 듣고 있다고 말하세요.  `미션: 약점과 개선 노력 말하기`  `패턴: My weakness is ~, but ~`
     - 모범답: My weakness is public speaking, but I'm taking a class.
-    - 모범답: I'm not great at presentations, but I'm practicing every week.
+    - 모범답: I'm not great at presentations, but I'm taking a public speaking class.
     - 필수표현(정규식): `public speaking|presentation|speaking` / `but|however|class|course|practic|working on`
     - 못 알아들었을 때: Is there anything you'd like to improve? ↳ 개선하고 싶은 점이 있으세요?
 - **[갈림길 B]**
@@ -1461,7 +1461,7 @@
     ↳ 동료들은 어떤 점을 개선하면 좋다고 하나요?
   - **나 (지원자)** — 지시: 일을 너무 많이 맡는 편이지만 거절하는 법을 배우고 있다고 말하세요.  `미션: 약점과 개선 노력 말하기`  `패턴: My weakness is ~, but ~`
     - 모범답: I tend to take on too much, but I'm learning to say no.
-    - 모범답: I sometimes take on too many tasks, but now I prioritize better.
+    - 모범답: My weakness is taking on too many tasks, but I'm learning to say no.
     - 필수표현(정규식): `too much|too many|take on|say no|many things` / `but|learning|working on|now|try`
     - 못 알아들었을 때: What could you improve? ↳ 무엇을 개선할 수 있을까요?
 - **면접관:** That's a good answer.  
@@ -1478,7 +1478,7 @@
 - **면접관:** Why did you apply for this position?  
   ↳ 이 자리에 왜 지원하셨어요?
 - **나 (지원자)** — 지시: 회사의 친환경 제품이 좋아서 지원했다고 말하세요.  `미션: 지원 동기 말하기`  `패턴: The reason I applied is ~`
-  - 모범답: The reason I applied is your eco-friendly products.
+  - 모범답: The reason I applied is that I really like your eco-friendly products.
   - 모범답: I applied because I love your green products.
   - 필수표현(정규식): `reason|applied|apply|because` / `eco|green|environment|sustainab|product`
   - 못 알아들었을 때: What made you apply? ↳ 지원한 계기가 뭐예요?
@@ -1525,7 +1525,7 @@
   ↳ 합격을 알려 드려요! 연봉은 5천만 원입니다.
 - **나 (합격자)** — 지시: 제안은 감사하지만 조금 더 기대했다고 말하세요.  `미션: 제안에 감사하기`  `패턴: I appreciate the offer, but ~`
   - 모범답: I appreciate the offer, but I was hoping for a bit more.
-  - 모범답: Thank you for the offer. However, I expected a little more.
+  - 모범답: I appreciate the offer, but I was hoping for a little more.
   - 필수표현(정규식): `appreciate|thank|thanks` / `but|however|hoping|expected|expecting`
   - 못 알아들었을 때: What do you think of the offer? ↳ 제안 어떻게 생각하세요?
 - **인사 담당자:** I see. What were you expecting?  
@@ -1593,7 +1593,7 @@
   - **팀장 레이첼:** Your work is good, but you could speak up more in meetings.  
     ↳ 일은 잘하는데 회의에서 의견을 더 말하면 좋겠어요.
   - **나 (팀원)** — 지시: 노력하겠다고 하고, 승진하려면 그 밖에 무엇이 필요한지 물어보세요.  `미션: 승진 조건 묻기`  `패턴: What would I need to ~?`
-    - 모범답: I'll work on that. What else would I need to get promoted?
+    - 모범답: I'll work on that. What else would I need to do to get promoted?
     - 모범답: Got it. What would I need to do for a promotion?
     - 필수표현(정규식): `promot|next level|senior` / `what|how|need|else`
     - 못 알아들었을 때: Anything else you'd like to ask? ↳ 또 묻고 싶은 거 있어요?

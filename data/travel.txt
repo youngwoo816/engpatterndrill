@@ -50,7 +50,7 @@ Do I need a visa? | 비자가 필요한가요?
 Do I need to show my passport? | 여권 보여 드려야 하나요?
 
 ## I'm here for ~ | ~ 때문에 왔어요 | 입국심사 답변
-I'm here for vacation. | 휴가로 왔어요.
+I'm here for a short vacation. | 짧은 휴가로 왔어요.
 I'm here for business. | 출장으로 왔어요.
 I'm here to visit my family. | 가족 만나러 왔어요.
 I'm here for a conference. | 학회 때문에 왔어요.
@@ -174,7 +174,7 @@ That's all for now. | 일단 그게 다예요.
 ## Could I get ~ without ~? | ~ 빼고 주실 수 있어요? | 맞춤 주문
 Could I get it without onions? | 양파 빼고 주실 수 있어요?
 Could I get the dressing on the side? | 드레싱은 따로 주실 수 있어요?
-Could I get it less spicy? | 덜 맵게 해 주실 수 있어요?
+Could I get it a little less spicy? | 조금 덜 맵게 해 주실 수 있어요?
 Could I get a small one? | 작은 사이즈로 주실 수 있어요?
 Could I get oat milk instead? | 대신 귀리 우유로 주실 수 있어요?
 Could I get it with no ice? | 얼음 빼 줄 수 있어요?
@@ -420,7 +420,7 @@ Is it possible to go inside? | 안에 들어가 볼 수 있나요?
 Is it possible to get there by bus? | 거기 버스로 갈 수 있나요?
 Is it possible to change the date? | 날짜 변경이 가능한가요?
 Is it possible to cancel? | 취소가 가능한가요?
-Is it possible to get a Korean map? | 한국어 지도 받을 수 있어요?
+Is it possible to get a map in Korean? | 한국어로 된 지도 받을 수 있어요?
 Is it possible to see it in one day? | 하루 만에 다 볼 수 있나요?
 Is it possible to book ahead? | 미리 예약할 수 있어요?
 

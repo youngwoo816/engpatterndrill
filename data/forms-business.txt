@@ -161,7 +161,7 @@ about | Just reaching out about your order. | 주문 건으로 연락드려요.
 contact | I'm reaching out about the invoice. | 청구서 건으로 연락드려요.
 check | Just checking on the delivery. | 배송 확인하려고요.
 소개 | Hi, I'm Jiho from ABC. | 안녕하세요, ABC의 지호예요.
-소개 | Mr. Lee gave me your contact. | 이 선생님께 연락처 받았어요.
+소개 | Mr. Lee gave me your contact information. | 이 선생님께 연락처 받았어요.
 인사 | Hope you had a great weekend! | 주말 잘 보내셨죠?
 호칭 | Hi Sarah, | 사라 님, 안녕하세요.
 @16 I'm following up on ~
@@ -508,7 +508,7 @@ to부정사 | The client wants to cut the budget. | 고객이 예산 줄이고 �
 @47 I'm out ~
 긍정 | I'm out from May 3rd to the 7th. | 5월 3일부터 7일까지 없어요.
 이유 | I'm out this morning for a doctor's appointment. | 오늘 오전엔 병원 가서 없어요.
-휴가 | I'm off on vacation next week. | 다음 주에 휴가 가요.
+휴가 | I'm on vacation next week. | 다음 주에 휴가예요.
 병가 | I'm out sick today. | 오늘 아파서 쉬어요.
 지각 | I'll be in late tomorrow. | 내일 늦게 출근해요.
 조퇴 | I'm heading out early today. | 오늘 일찍 퇴근해요.
@@ -540,7 +540,7 @@ to부정사 | I'm calling to check on my order. | 주문 확인하려고 전화�
 마무리 | Thanks for calling! | 전화 줘서 고마워요!
 @50 Can we get a few more days ~?
 긍정 | Can we get one more week? | 일주일만 더 받을 수 있을까요?
-긍정 | Can we get until the end of the month? | 월말까지 받을 수 있을까요?
+긍정 | Can we get a few more days? Would the end of the month work? | 며칠 더 받을 수 있을까요? 월말까지면 될까요?
 주어 변화 | Can I get a few more days on the report? | 보고서 며칠만 더 받을 수 있을까요?
 need | We just need a bit more time. | 시간이 조금만 더 필요해요.
 move | Can we move the deadline to Monday? | 마감 월요일로 옮길 수 있을까요?
@@ -595,7 +595,7 @@ clear | Let's be clear about the deadline. | 마감은 확실히 해 둬요.
 관용 | Just to be safe, let's test it again. | 혹시 모르니까 한 번 더 테스트해요.
 @55 How about we ~?
 긍정 | How about we start with the easy questions? | 쉬운 질문부터 하는 거 어때요?
-긍정 | How about we talk it over lunch? | 점심 먹으면서 얘기하는 거 어때요?
+긍정 | How about we talk about it over lunch? | 점심 먹으면서 얘기하는 거 어때요?
 긍정 | How about we take a quick break? | 잠깐 쉬는 거 어때요?
 what if | What if we tried a different approach? | 다르게 해 보면 어때요?
 why don't | Why don't we split the work? | 일을 나누는 게 어때요?
@@ -679,7 +679,7 @@ check in | Just checking in on the report. | 보고서 어떻게 돼 가나 해�
 요청 | Can you fill in for me at the meeting? | 회의에 저 대신 들어가 줄래요?
 요청 | Could you record the meeting for me? | 회의 녹화 좀 해 줄래요?
 사과 | Sorry to mess up your schedule. | 일정 꼬이게 해서 죄송해요.
-응답 | No problem, let's find another time. | 괜찮아요, 다른 시간 찾아보죠.
+응답 | No problem. Let's find another time. | 괜찮아요, 다른 시간 찾아보죠.
 응답 | That works. See you then. | 좋아요. 그때 봬요.
 @63 I'm not sure that'll work
 긍정 | I'm not sure that'll work. | 그건 어려울 것 같아요.

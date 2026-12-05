@@ -176,7 +176,7 @@ A | 911, where are you? | 911입니다, 어디세요?
 B | There's been a car accident on Main Street. | 메인가에서 교통사고가 났어요.
 @51
 A | What should I do? | 어떻게 해야 해요?
-B | Stay with him and keep him warm. Help is coming. | 곁에 있으면서 따뜻하게 해 주세요. 구조대가 오고 있어요.
+B | Stay with him and stay on the line. Help is on the way. | 곁에 계시고 전화 끊지 마세요. 구조대가 가고 있어요.
 @52
 A | Are you okay, sir? | 괜찮으세요?
 B | No, I need a doctor right now. My chest hurts. | 아니요, 지금 당장 의사가 필요해요. 가슴이 아파요.

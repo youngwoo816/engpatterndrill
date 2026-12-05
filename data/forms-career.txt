@@ -161,7 +161,7 @@
 자격 | I hold a Google Analytics certificate. | 구글 애널리틱스 자격증이 있어요.
 자격 | I can code in JavaScript and Python. | 자바스크립트와 파이썬으로 코딩할 수 있어요.
 자격 | I have a basic knowledge of Chinese. | 중국어를 기초 수준으로 알아요.
-자격 | My English is at a business level. | 제 영어는 비즈니스 수준이에요.
+자격 | I'm comfortable using English at work. | 업무에서 영어를 편하게 써요.
 자격 | Do you have any certifications? | 자격증이 있으세요?
 자격 | What software are you familiar with? | 어떤 소프트웨어를 다룰 줄 아세요?
 @16 I've worked on ~
@@ -337,7 +337,7 @@
 성장 | Is there a learning budget? | 교육비 지원이 있나요?
 성장 | Will I get to lead projects? | 제가 프로젝트를 이끌 수 있을까요?
 성장 | Do people often move between teams? | 팀 간 이동이 자주 있나요?
-성장 | Where are the people who had this job before? | 이 자리에 있던 분들은 지금 어디에 계세요?
+성장 | What career paths have people in this role taken? | 이 자리에 있던 분들은 어떤 경력을 밟았나요?
 성장 | Is there room to grow in this role? | 이 직무에서 성장할 여지가 있나요?
 성장 | How does the company invest in its employees? | 회사는 직원에게 어떻게 투자하나요?
 @32 What's the next step ~?
@@ -522,7 +522,7 @@
 추천서 | Could you mention my project work? | 제 프로젝트 업무를 언급해 주실 수 있나요?
 추천서 | I need it by the end of next week. | 다음 주 말까지 필요해요.
 추천서 | I've attached my resume for reference. | 참고로 제 이력서를 첨부했어요.
-추천서 | Could I get a certificate of career history? | 경력증명서를 받을 수 있을까요?
+추천서 | Could I get a letter confirming my employment history? | 경력증명서를 받을 수 있을까요?
 추천서 | Can you check if my resume sounds natural? | 제 이력서가 자연스러운지 봐 주실 수 있나요?
 추천서 | Thank you so much for the reference. | 추천해 주셔서 정말 감사해요.
 추천서 | I'd be happy to write you a reference. | 기꺼이 추천서를 써 드릴게요.
@@ -577,7 +577,7 @@
 직무전환 | I'm retraining as a nurse. | 간호사가 되려고 다시 공부하고 있어요.
 직무전환 | I completed a course to prepare for the switch. | 전환을 위해 과정을 수료했어요.
 직무전환 | I'm building a new portfolio. | 새 포트폴리오를 만들고 있어요.
-직무전환 | It's scary to start from zero. | 처음부터 시작하는 게 무서워요.
+직무전환 | It's scary to start from scratch. | 처음부터 시작하는 게 무서워요.
 직무전환 | I took a pay cut to change careers. | 직종을 바꾸려고 연봉을 낮췄어요.
 직무전환 | I wish I had done it sooner. | 더 일찍 할 걸 그랬어요.
 직무전환 | Why did you decide to change fields? | 왜 분야를 바꾸기로 했어요?

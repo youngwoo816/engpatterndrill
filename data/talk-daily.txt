@@ -17,7 +17,7 @@ A | That's okay. | 괜찮아.
 @4
 A | Do you have any plans for the summer? | 여름에 무슨 계획 있어?
 B | I'm thinking of taking a trip to Japan. | 일본 여행 갈까 생각 중이야.
-A | Nice, I love Japan. | 좋다, 나 일본 정말 좋아해.
+A | Nice! I love Japan. | 좋다, 나 일본 정말 좋아해.
 ! I'm thinking to take a trip. | I'm thinking of taking a trip. | thinking of + 동사ing
 @5
 A | What do you want to do tonight? | 오늘 밤에 뭐 하고 싶어?
@@ -226,7 +226,7 @@ A | Can you come to my birthday dinner? | 내 생일 저녁에 올 수 있어?
 B | I'm afraid I can't. I have to work late. | 아쉽지만 못 가. 늦게까지 일해야 해.
 @58
 A | Do you want another drink? | 한 잔 더 할래?
-B | No thanks, I need to go home now. | 아니 괜찮아, 이제 집에 가야 해.
+B | No, thanks. I need to go home now. | 아니 괜찮아, 이제 집에 가야 해.
 @59
 A | Let's go to the gym. | 헬스장 가자.
 B | I don't want to go today. I'm exhausted. | 오늘은 가기 싫어. 너무 지쳤어.
@@ -246,7 +246,7 @@ B | Not yet. I can't find my keys. | 아직. 열쇠를 못 찾겠어.
 A | Did you check your jacket? | 재킷 주머니 확인해 봤어?
 @64
 A | The meeting is at three thirty. | 회의 세 시 반이야.
-B | Sorry, I didn't catch that. Three thirty? | 미안, 못 들었어. 세 시 반이라고?
+B | Sorry, I didn't catch that. Did you say three thirty? | 미안, 못 들었어. 세 시 반이라고 했어?
 @65
 A | Is the music too loud? | 음악 너무 커?
 B | A bit. Could you turn it down a little? | 좀. 조금만 줄여 줄 수 있어?

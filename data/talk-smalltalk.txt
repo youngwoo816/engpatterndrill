@@ -23,8 +23,8 @@ B | I know! Any plans for the weekend? | 그러게! 주말에 계획 있어?
 A | I haven't seen you at the gym. | 헬스장에서 안 보이더라.
 B | Yeah, I've been working late a lot lately. | 응, 요즘 야근을 많이 하고 있어.
 @8
-A | Guess what? | 그거 알아?
-B | What? Did you hear about Tom's new job? | 뭔데? 톰 새 직장 소식 들었어?
+A | You look excited. What's up? | 신나 보이네. 무슨 일이야?
+B | Oh, did you hear about Tom's new job? | 아, 톰 새 직장 소식 들었어?
 @9
 A | Hi, I don't think we've met. | 안녕하세요, 처음 뵙는 것 같네요.
 B | Hi! What brings you here tonight? | 안녕하세요! 오늘 여긴 어쩐 일이에요?
@@ -67,7 +67,7 @@ A | I can't come tonight. I have to finish a report. | 오늘 밤엔 못 가. �
 B | Fair enough. Maybe next time. | 그럴 만하네. 다음에 하자.
 @21
 A | I love hiking on weekends. | 나 주말에 등산하는 거 좋아해.
-B | Nice! I'm more into swimming. What about you, any other hobbies? | 좋다! 나는 수영을 더 좋아해. 너는, 다른 취미 있어?
+B | Nice! I'm more into swimming. What about you? What else do you like to do? | 좋다! 나는 수영을 더 좋아해. 너는? 또 뭐 하는 거 좋아해?
 @22
 A | I met a famous actor at the airport. | 공항에서 유명 배우를 만났어.
 B | No way! So, what did you say? | 말도 안 돼! 그래서, 뭐라고 했어?
@@ -93,7 +93,7 @@ B | How long have you lived there? | 거기 산 지 얼마나 됐어?
 ! How long do you live there? | How long have you lived there? | 지금까지의 기간은 have + 과거분사
 @29
 A | I'm new in this neighborhood. | 이 동네 처음이에요.
-B | Do you know any good cafés around here? I just moved, too. | 이 근처 괜찮은 카페 알아요? 저도 막 이사 왔거든요.
+B | Do you know any good cafés around here? I just moved here too. | 이 근처 괜찮은 카페 알아요? 저도 막 이사 왔거든요.
 @30
 A | I'm free this weekend. | 나 이번 주말에 한가해.
 B | I was wondering, do you want to see a movie? | 궁금했는데, 영화 볼래?

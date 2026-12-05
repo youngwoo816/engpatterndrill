@@ -37,8 +37,8 @@
 35 | I'll get back to you {1}. | {1} 다시 연락할게요. | 시간: by Friday=금요일까지 / this afternoon=오늘 오후에 / tomorrow morning=내일 오전에 / next week=다음 주에 / in an hour=한 시간 뒤에
 36 | I'll take care of {1}. | {1} 제가 할게요. | 명사: the booking=예약은 / the invoice=청구서는 / the client=고객 쪽은 / the paperwork=서류는 / the rest=나머지는
 37 | The {1} is {2}. | {1} {2}. | 명사: project=프로젝트는 / website=웹사이트 작업은 / event planning=행사 준비는 ;; 상태: on track=잘 가고 있어요 / behind schedule=일정보다 늦어요 / ahead of schedule=일정보다 빨라요
-38 | We're short on {1}. | {1} 부족해요. | 명사: time=시간이 / staff=사람이 / budget=예산이 / space=공간이 / supplies=비품이
-39 | What's the status of {1}? | {1} 어떻게 돼 가요? | 명사: the order=주문 / the project=프로젝트 / the payment=결제 / my request=제 요청 / the hiring=채용
+38 | We're short on {1}. | {1} 부족해요. | 명사: time=시간이 / staff=사람이 / funding=자금이 / space=공간이 / supplies=비품이
+39 | What's the status of {1}? | {1} 어떻게 돼 가요? | 명사: the order=주문 / the project=프로젝트 / the payment=결제 / my request=제 요청 / the hiring process=채용 절차
 40 | Can I get your OK on {1}? | {1} 승인해 줄래요? | 명사: the budget=예산 / this contract=이 계약서 / the new hire=신규 채용 / the design=디자인 / the final draft=최종안
 41 | Could you walk me through {1}? | {1} 하나씩 설명해 줄래요? | 명사: the process=절차 / the budget=예산 / the new system=새 시스템 / your plan=계획 / the contract=계약서
 42 | I'm swamped with {1} {2}. | {2} {1}에 파묻혀 있어요. | 명사: work=일 / emails=메일 / reports=보고서 ;; 시간: this week=이번 주는 / today=오늘은 / right now=지금

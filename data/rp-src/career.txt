@@ -12,7 +12,7 @@ N 면접실에 들어와 자리에 앉았어요.
 < 경영학을 전공했다고 말하세요. | I majored in ~ | 3 | business|management|administration ;; major|studied|degree | I majored in business administration. || I studied business management. | What was your major? = 전공이 뭐였어요?
 |
 > Do you have a degree related to marketing? | 마케팅 관련 학위가 있으세요?
-< 아니요, 심리학을 전공했는데 도움이 많이 됐다고 말하세요. | I majored in ~ | 3 | psychology ;; major|studied|degree | No, I majored in psychology, but it really helps. || Actually, I studied psychology. It helps me understand customers. | What did you study? = 무엇을 공부하셨어요?
+< 아니요, 심리학을 전공했는데 도움이 많이 됐다고 말하세요. | I majored in ~ | 3 | psychology ;; major|studied|degree | No, I majored in psychology, but it's helped me understand what customers want. || Actually, I studied psychology. It helps me understand customers. | What did you study? = 무엇을 공부하셨어요?
 }
 > Interesting. Thank you. | 흥미롭네요. 감사합니다.
 
@@ -26,10 +26,10 @@ N 면접 중반, 질문이 이어집니다.
 < 예를 들어, 보고서 오류를 찾아 큰 실수를 막았다고 말하세요. | For example, ~ | 2 | example|once|last year ;; error|mistake|problem|found|caught | For example, I found an error in a report and prevented a big mistake. || Once, I caught a mistake in our budget report. | Could you tell me more? = 조금 더 말씀해 주시겠어요?
 {
 > Great. And what about your weaknesses? | 좋아요. 그럼 약점은요?
-< 발표가 약점이지만 수업을 듣고 있다고 말하세요. | My weakness is ~, but ~ | 3 | public speaking|presentation|speaking ;; but|however|class|course|practic|working on | My weakness is public speaking, but I'm taking a class. || I'm not great at presentations, but I'm practicing every week. | Is there anything you'd like to improve? = 개선하고 싶은 점이 있으세요?
+< 발표가 약점이지만 수업을 듣고 있다고 말하세요. | My weakness is ~, but ~ | 3 | public speaking|presentation|speaking ;; but|however|class|course|practic|working on | My weakness is public speaking, but I'm taking a class. || I'm not great at presentations, but I'm taking a public speaking class. | Is there anything you'd like to improve? = 개선하고 싶은 점이 있으세요?
 |
 > What do your coworkers say you could improve? | 동료들은 어떤 점을 개선하면 좋다고 하나요?
-< 일을 너무 많이 맡는 편이지만 거절하는 법을 배우고 있다고 말하세요. | My weakness is ~, but ~ | 3 | too much|too many|take on|say no|many things ;; but|learning|working on|now|try | I tend to take on too much, but I'm learning to say no. || I sometimes take on too many tasks, but now I prioritize better. | What could you improve? = 무엇을 개선할 수 있을까요?
+< 일을 너무 많이 맡는 편이지만 거절하는 법을 배우고 있다고 말하세요. | My weakness is ~, but ~ | 3 | too much|too many|take on|say no|many things ;; but|learning|working on|now|try | I tend to take on too much, but I'm learning to say no. || My weakness is taking on too many tasks, but I'm learning to say no. | What could you improve? = 무엇을 개선할 수 있을까요?
 }
 > That's a good answer. | 좋은 답변이네요.
 
@@ -38,7 +38,7 @@ M 지원 동기 말하기 | 맞는 인재인 이유 말하기 | 면접관에게 
 P The reason I applied is ~ ; I'd be a good fit because ~ ; Could you tell me more about ~?
 N 면접이 거의 끝나 가요.
 > Why did you apply for this position? | 이 자리에 왜 지원하셨어요?
-< 회사의 친환경 제품이 좋아서 지원했다고 말하세요. | The reason I applied is ~ | 1 | reason|applied|apply|because ;; eco|green|environment|sustainab|product | The reason I applied is your eco-friendly products. || I applied because I love your green products. | What made you apply? = 지원한 계기가 뭐예요?
+< 회사의 친환경 제품이 좋아서 지원했다고 말하세요. | The reason I applied is ~ | 1 | reason|applied|apply|because ;; eco|green|environment|sustainab|product | The reason I applied is that I really like your eco-friendly products. || I applied because I love your green products. | What made you apply? = 지원한 계기가 뭐예요?
 > And why should we hire you? | 왜 당신을 뽑아야 할까요?
 < 이 업계를 잘 알아서 잘 맞을 거라고 말하세요. | I'd be a good fit because ~ | 2 | fit|right person|match|because|experience ;; industry|market|field|experience|know | I'd be a good fit because I know this industry well. || I have the right experience, and I know the market well. | What makes you a good fit? = 어떤 점이 잘 맞나요?
 {
@@ -56,7 +56,7 @@ M 제안에 감사하기 | 희망 연봉 말하기 | 조정 요청하기
 P I appreciate the offer, but ~ ; I'm looking for a salary of ~ ; Would it be possible to ~?
 N 인사 담당자에게서 전화가 왔어요.
 > We'd like to offer you the job! The salary is fifty million won. | 합격을 알려 드려요! 연봉은 5천만 원입니다.
-< 제안은 감사하지만 조금 더 기대했다고 말하세요. | I appreciate the offer, but ~ | 1 | appreciate|thank|thanks ;; but|however|hoping|expected|expecting | I appreciate the offer, but I was hoping for a bit more. || Thank you for the offer. However, I expected a little more. | What do you think of the offer? = 제안 어떻게 생각하세요?
+< 제안은 감사하지만 조금 더 기대했다고 말하세요. | I appreciate the offer, but ~ | 1 | appreciate|thank|thanks ;; but|however|hoping|expected|expecting | I appreciate the offer, but I was hoping for a bit more. || I appreciate the offer, but I was hoping for a little more. | What do you think of the offer? = 제안 어떻게 생각하세요?
 > I see. What were you expecting? | 그렇군요. 얼마를 생각하셨어요?
 < 6천만 원 정도를 원한다고 말하세요. | I'm looking for a salary of ~ | 2 | sixty|60 ;; million|salary|around|about | I'm looking for a salary of around sixty million won. || Around sixty million won. | What salary did you have in mind? = 어느 정도 생각하셨어요?
 {
@@ -82,6 +82,6 @@ N 월간 1:1 면담 시간이에요.
 < 감사하다고 하고, 승진하려면 무엇을 해야 하는지 물어보세요. | What would I need to ~? | 3 | promot|next level|senior ;; what|how|need | Thank you. What would I need to do to get promoted? || Thanks. How can I move to the next level? | Do you have any questions? = 질문 있어요?
 |
 > Your work is good, but you could speak up more in meetings. | 일은 잘하는데 회의에서 의견을 더 말하면 좋겠어요.
-< 노력하겠다고 하고, 승진하려면 그 밖에 무엇이 필요한지 물어보세요. | What would I need to ~? | 3 | promot|next level|senior ;; what|how|need|else | I'll work on that. What else would I need to get promoted? || Got it. What would I need to do for a promotion? | Anything else you'd like to ask? = 또 묻고 싶은 거 있어요?
+< 노력하겠다고 하고, 승진하려면 그 밖에 무엇이 필요한지 물어보세요. | What would I need to ~? | 3 | promot|next level|senior ;; what|how|need|else | I'll work on that. What else would I need to do to get promoted? || Got it. What would I need to do for a promotion? | Anything else you'd like to ask? = 또 묻고 싶은 거 있어요?
 }
 > Let's set some clear goals together for next quarter. | 다음 분기 목표를 같이 분명하게 세워 봐요.

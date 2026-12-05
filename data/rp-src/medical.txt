@@ -12,7 +12,7 @@ N 동네 병원 접수 창구 앞이에요.
 < 서류를 받으며, 여행자 보험이 되는지 물어보세요. | Do you take ~? | 3 | insurance ;; take|accept|cover|use|work | Okay. Do you take travel insurance? || Sure. Can I use my travel insurance here? | Do you have any questions? = 궁금한 점 있으세요?
 |
 > The wait is about forty minutes. Is that okay? | 대기 시간이 40분쯤인데 괜찮으세요?
-< 괜찮다고 하고, 해외 보험이 되는지 물어보세요. | Do you take ~? | 3 | insurance ;; take|accept|cover|use|work | That's okay. Do you take international insurance? || Fine. Can I use my overseas insurance? | Anything else? = 다른 건요?
+< 괜찮다고 하고, 해외 보험이 되는지 물어보세요. | Do you take ~? | 3 | insurance ;; take|accept|cover|use|work | That's okay. Do you take international insurance? || That works for me. Do you take international travel insurance? | Anything else? = 다른 건요?
 }
 > Yes, we do. Please have a seat. | 네, 됩니다. 앉아서 기다려 주세요.
 
@@ -40,17 +40,17 @@ M 필요한 약 말하기 | 복용법 묻기 | 주의사항 확인하기
 P I need something for ~ ; How often should I take ~? ; Is it okay to ~?
 N 약국에 들어왔어요.
 > Hi, how can I help you? | 안녕하세요, 무엇을 도와드릴까요?
-< 기침에 먹을 약이 필요하다고 말하세요. | I need something for ~ | 1 | cough|cold ;; need|something|medicine|looking for | I need something for a cough. || Do you have something for a cold? | What do you need? = 뭐가 필요하세요?
+< 기침에 먹을 약이 필요하다고 말하세요. | I need something for ~ | 1 | cough|cold ;; need|something|medicine|looking for | I need something for a cough. || I'm looking for something for a cough. | What do you need? = 뭐가 필요하세요?
 > This cough syrup works well. | 이 기침 시럽이 잘 들어요.
 < 얼마나 자주 먹어야 하는지 물어보세요. | How often should I take ~? | 2 | how often|how many times|how much|when ;; take|drink|use | How often should I take it? || How many times a day should I take this? | Do you have any questions? = 궁금한 점 있으세요?
 {
-> Take it three times a day after meals. | 하루 세 번 식후에 드세요.
+> Three times a day after meals, as it says on the label. | 라벨에 적힌 대로 하루 세 번 식후에 드세요.
 < 먹고 운전해도 괜찮은지 물어보세요. | Is it okay to ~? | 3 | drive|driving ;; okay|ok|can i|safe|alright|all right | Is it okay to drive after taking it? || Can I drive after I take it? | Anything else? = 다른 건요?
 |
-> Every six hours, but no more than four times a day. | 6시간마다 드시는데 하루 네 번을 넘으면 안 돼요.
+> Every six hours, no more than four times a day. It's on the label. | 6시간마다 드시고 하루 네 번을 넘으면 안 돼요. 라벨에도 적혀 있어요.
 < 술을 마셔도 괜찮은지 물어보세요. | Is it okay to ~? | 3 | drink|alcohol|beer|wine ;; okay|ok|can i|safe|alright|all right | Is it okay to drink alcohol with it? || Can I have a beer while I'm taking this? | Anything else? = 다른 건요?
 }
-> Better not. It can make you sleepy. | 안 하시는 게 좋아요. 졸릴 수 있어요.
+> Better not. It can make you drowsy. | 안 하시는 게 좋아요. 졸음이 올 수 있어요.
 < 알겠다고 하고 고맙다고 말하세요. | Got it, thanks | - | thank|thanks|got it|okay|ok|see | Got it. Thank you! || Okay, thanks for telling me. | Is that clear? = 이해되셨어요?
 
 === med-emergency | 응급 상황 신고하기 | 길에서 사람이 쓰러졌어요. 911에 전화해서 상황을 알리세요. | 신고자 | 911 상담원
@@ -82,7 +82,7 @@ N 일주일 뒤, 검사 결과를 들으러 병원에 왔어요.
 > Not yet. Let's try changing your diet first. | 아직은요. 먼저 식단부터 바꿔 봐요.
 < 소금을 줄여야 하는지 물어보세요. | Should I ~? | 3 | salt|salty|sodium ;; should|need|less|cut|reduce|avoid | Should I eat less salt? || Do I need to cut down on salt? | What would you like to know? = 뭐가 궁금하세요?
 |
-> Yes, I'll prescribe a mild one for now. | 네, 일단 약한 약을 처방해 드릴게요.
+> Yes, let's start with a medication to lower your blood pressure. | 네, 혈압을 낮추는 약부터 시작해 봐요.
 < 운동을 해도 괜찮은지 물어보세요. | Is it okay to ~? | 3 | exercise|work out|working out|run|gym|walk ;; okay|ok|can i|should|safe | Is it okay to exercise? || Can I still work out? | What would you like to know? = 뭐가 궁금하세요?
 }
 > Yes. Walking thirty minutes a day is great. Come back in a month. | 네. 하루 30분 걷기가 좋아요. 한 달 뒤에 다시 오세요.

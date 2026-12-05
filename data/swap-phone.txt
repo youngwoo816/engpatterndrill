@@ -57,6 +57,6 @@
 55 | {1} | {1} | 상황: I think you have the wrong number.=전화 잘못 거신 것 같아요. / There's no one here by that name.=그런 사람 여기 없어요. / Sorry, wrong number.=죄송해요, 잘못 걸었네요. / I must have misdialed.=번호를 잘못 눌렀나 봐요.
 56 | I've been on hold for {1}. | {1} 동안 대기했어요. | 시간: twenty minutes=20분 / half an hour=30분 / almost an hour=거의 한 시간 / ages=한참
 57 | {1} | {1} | 거절: I'm not interested, thanks.=관심 없어요, 감사합니다. / Please take me off your list.=연락 목록에서 빼 주세요. / Please don't call again.=다시 전화하지 마세요. / I'm busy right now.=지금 바빠요.
-58 | {1} | {1} | 상황: My battery's about to die.=배터리가 곧 꺼질 것 같아. / I'm going into a tunnel.=터널 들어가. / I've got really bad signal.=신호가 너무 안 좋아. / I'm almost out of data.=데이터가 거의 없어.
+58 | {1} | {1} | 상황: My battery's about to die.=배터리가 곧 꺼질 것 같아. / I'm going into a tunnel.=터널 들어가. / I've got a really weak signal.=신호가 너무 안 좋아. / I'm almost out of data.=데이터가 거의 없어.
 59 | Sorry, I have to {1}. | 미안, {1}. | 행동: take this=이 전화 받아야 해 / answer this=이거 받아야 해 / call you back=다시 걸어야 해 / go=가 봐야 해
 60 | {1} | {1} | 상황: Did the call drop?=전화 끊겼어? / Are you still there?=아직 듣고 있어? / I think we got cut off.=끊겼던 것 같아. / You disappeared for a second.=잠깐 소리가 안 들렸어.

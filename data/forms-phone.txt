@@ -6,7 +6,7 @@
 직장 | Hi, this is Ms. Cho's assistant. | 안녕하세요, 조 선생님 비서입니다.
 회신 | Hi, this is Leo. You left me a message. | 안녕하세요, 레오예요. 메시지 남기셨더라고요.
 소개 | Hello, this is the delivery driver. | 여보세요, 배달 기사입니다.
-고객 | Hi, this is a customer of yours. | 안녕하세요, 고객인데요.
+고객 | Hi, this is a customer calling about an order. | 안녕하세요, 주문 건으로 전화드린 고객인데요.
 가족 | Hi, it's Mom. Call me when you can. | 엄마야. 시간 될 때 전화해.
 업체 | Hi, this is Green Cleaning calling about your booking. | 안녕하세요, 그린클리닝인데 예약 건으로 전화드렸어요.
 학교 | Hello, this is Minho's teacher. | 안녕하세요, 민호 담임입니다.
@@ -216,7 +216,7 @@
 겹침 | Sorry, I thought you were done. | 죄송해요, 말씀 끝나신 줄 알았어요.
 겹침 | Let me finish, and then you can jump in. | 제 말 끝나면 말씀하세요.
 겹침 | Sorry, there's a lag on my end. | 죄송해요, 제 쪽이 좀 늦게 들려요.
-겹침 | Please, you first. | 먼저 하세요.
+겹침 | Please, go ahead. | 먼저 하세요.
 겹침 | Sorry, I didn't mean to interrupt. | 죄송해요, 말 끊으려던 건 아니었어요.
 겹침 | Okay, I'll wait until you're finished. | 네, 말씀 끝나실 때까지 기다릴게요.
 @21 Can I leave a message?
@@ -346,7 +346,7 @@
 변경 | Can we bump it to next week? | 다음 주로 미뤄도 될까요?
 변경 | I need to move our meeting up an hour. | 미팅을 한 시간 앞당겨야 해요.
 변경 | Something urgent came up at work. | 회사에 급한 일이 생겼어요.
-변경 | I'm stuck in traffic, can we push it back? | 차가 막혀서 그런데 미뤄도 될까요?
+변경 | I'm stuck in traffic. Can we push it back? | 차가 막혀서 그런데 미뤄도 될까요?
 변경 | Would it be possible to change the date? | 날짜 변경 가능할까요?
 변경 | Is there a fee to reschedule? | 일정 변경하면 수수료 있어요?
 변경 | Thanks for being flexible. | 맞춰 주셔서 감사해요.
@@ -435,7 +435,7 @@
 공유 | Let me make it full screen. | 전체 화면으로 할게요.
 공유 | Sorry, wrong tab. | 죄송해요, 탭을 잘못 띄웠네요.
 공유 | Let me switch to the next slide. | 다음 슬라이드로 넘길게요.
-공유 | I'll pass screen sharing to Ella. | 화면 공유를 엘라한테 넘길게요.
+공유 | I'll stop sharing so Ella can share her screen. | 엘라가 화면 공유할 수 있게 제 공유는 끌게요.
 공유 | I can't share my screen for some reason. | 왜인지 화면 공유가 안 돼요.
 공유 | Could you make the text bigger? | 글자 좀 크게 해 주실래요?
 공유 | Okay, I'll stop sharing. | 네, 공유 끝낼게요.
@@ -588,7 +588,7 @@
 카메라 | Cameras are optional today. | 오늘은 카메라 안 켜셔도 돼요.
 카메라 | I'll turn my camera on in a minute. | 잠시 후에 카메라 켤게요.
 카메라 | My camera isn't working today. | 오늘 카메라가 안 돼요.
-카메라 | Sorry, I'm eating, so camera off. | 죄송해요, 밥 먹는 중이라 카메라 끌게요.
+카메라 | Sorry, I'm eating, so I'll keep my camera off. | 죄송해요, 밥 먹는 중이라 카메라 끌게요.
 카메라 | It's nice to finally see your face. | 드디어 얼굴 보니 반갑네요.
 카메라 | Love the bookshelf behind you. | 뒤에 책장 멋지네요.
 카메라 | Can you turn off the filter? | 필터 꺼 주실래요?
@@ -628,7 +628,7 @@
 거절 | Please stop calling me. | 그만 전화해 주세요.
 @58 My battery's about to die
 끊김 | My phone's at two percent. | 폰 배터리가 2%야.
-끊김 | I'm going underground, I'll lose signal. | 지하로 들어가서 신호 끊길 거야.
+끊김 | I'm going underground, so I might lose my signal. | 지하로 들어가서 신호가 끊길 수도 있어.
 끊김 | Let me call you back on Wi-Fi. | 와이파이로 다시 걸게.
 끊김 | Can I borrow your charger? | 충전기 좀 빌려도 될까?
 끊김 | I'll text you the rest. | 나머지는 문자로 보낼게.
@@ -640,7 +640,7 @@
 @59 Sorry, I have to take this
 다른전화 | Sorry, it's the school calling. | 미안, 학교에서 전화가 왔어.
 다른전화 | Do you mind if I get this? | 이거 받아도 될까?
-다른전화 | Hold that thought, I'll be right back. | 그 얘기 잠깐 기억해 둬, 금방 올게.
+다른전화 | Hold that thought. I'll be right back. | 그 얘기 잠깐 기억해 둬, 금방 올게.
 다른전화 | Can I put you on speaker? | 스피커로 해도 돼?
 다른전화 | I need to switch to the other line. | 다른 전화로 넘어가야 해.
 다른전화 | Let me call you back in two minutes. | 2분 뒤에 다시 걸게.

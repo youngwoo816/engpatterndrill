@@ -207,4 +207,4 @@ A | Can you join the client call at two? | 2시 고객 통화 들어올 수 있�
 B | Sorry, I'm double-booked at two. Can we do three? | 죄송한데 2시에 일정이 겹쳤어요. 3시 어때요?
 @63
 A | Can you finish this by tonight? | 오늘 밤까지 이거 끝낼 수 있어요?
-B | I'm not sure that'll work. How about tomorrow noon? | 그건 좀 어려울 것 같아요. 내일 정오는 어때요?
+B | I'm not sure that'll work. How about noon tomorrow? | 그건 좀 어려울 것 같아요. 내일 정오는 어때요?

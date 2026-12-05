@@ -253,7 +253,7 @@ served | Is it served with rice? | 밥이랑 같이 나와요?
 요청 | Can I have a lid, please? | 뚜껑 하나 주실래요?
 요청 | Can I get a straw? | 빨대 하나 주실래요?
 @24 How do I get to ~?
-긍정 | How do I get to the city hall? | 시청에 어떻게 가요?
+긍정 | How do I get to City Hall? | 시청에 어떻게 가요?
 긍정 | How do I get to the train station from here? | 여기서 기차역에 어떻게 가요?
 긍정 | How do I get to Gate 12? | 12번 게이트에 어떻게 가요?
 긍정 | How do I get to the top? | 꼭대기에 어떻게 올라가요?
@@ -269,7 +269,7 @@ can | How can I get to the old town? | 구시가지에 어떻게 갈 수 있어�
 긍정 | Which subway line goes to the stadium? | 지하철 몇 호선이 경기장에 가요?
 긍정 | Which road goes to the harbor? | 어느 길이 항구로 가요?
 번호 | What number bus should I take? | 몇 번 버스를 타야 해요?
-공항 | Which gate is my flight? | 제 비행기는 몇 번 게이트예요?
+공항 | Which gate does my flight leave from? | 제 비행기는 몇 번 게이트에서 출발해요?
 공항 | Which terminal is it? | 몇 번 터미널이에요?
 비교 | Which one is faster? | 어느 게 더 빨라요?
 응답 | Take the number 5. | 5번 타세요.
@@ -364,7 +364,7 @@ come in | Does this come in other colors? | 이거 다른 색도 나와요?
 응답 | This is the last one. | 이게 마지막 하나예요.
 @34 Can I try ~ on?
 긍정 | Can I try on this coat? | 이 코트 입어 봐도 돼요?
-신발 | Can I try these shoes in a 9? | 이 신발 9 사이즈로 신어 봐도 돼요?
+신발 | Can I try these on in a size nine? | 이 신발 9 사이즈로 신어 봐도 돼요?
 탈의실 | How many items can I take in? | 몇 벌까지 가지고 들어갈 수 있어요?
 의견 | How does it look? | 어때 보여요?
 칭찬 | It looks good on you. | 잘 어울려요.
@@ -621,7 +621,7 @@ suggest | What would you suggest for a rainy day? | 비 오는 날엔 뭘 하면
 긍정 | Could I extend my stay by two nights? | 이틀 더 연장할 수 있을까요?
 would like | I'd like to change the date of my booking. | 예약 날짜를 바꾸고 싶어요.
 need to | I need to cancel my booking. | 예약을 취소해야 해요.
-인원 | We'll be two more people. | 두 명이 더 올 거예요.
+인원 | There'll be two more people in our group. | 일행이 두 명 더 있어요.
 지각 | We're going to be about 20 minutes late. | 20분 정도 늦을 것 같아요.
 의문 | Is it too late to cancel? | 취소하기엔 너무 늦었나요?
 의문 | Will I be charged for canceling? | 취소하면 요금이 부과되나요?

@@ -3,7 +3,7 @@
 1 | I'd like to see a doctor about {1}. | {1} 진료받고 싶어요. | 부위: my back=허리 때문에 / my knee=무릎 때문에 / a rash=발진 때문에 / my stomach=배 때문에 / my headaches=두통 때문에
 2 | I'm here {1}. | {1} 왔어요. | 목적: for my follow-up=재진 받으러 / for my test results=검사 결과 받으러 / for a checkup=검진 받으러 / for my vaccine=예방접종 하러
 3 | Do you take {1}? | {1} 돼요? | 대상: walk-ins=예약 없이 와도 / my insurance=제 보험 / credit cards=카드 결제 / international patients=외국인 환자도
-4 | How long will {1} take? | {1} 얼마나 걸려요? | 대상: the test=검사는 / the results=결과는 / the wait=대기는 / the surgery=수술은
+4 | How long will {1} take? | {1} 얼마나 걸려요? | 대상: the test=검사는 / the results=결과는 / the checkup=검진은 / the surgery=수술은
 5 | I need to change my appointment to {1}. | 예약을 {1} 바꿔야 해요. | 시간: Friday=금요일로 / next week=다음 주로 / the afternoon=오후로 / a later time=더 늦은 시간으로
 6 | Are you taking any {1}? | 드시는 {1} 있으세요? | 종류: medication=약 / vitamins=비타민 / supplements=영양제 / painkillers=진통제
 7 | I'm allergic to {1}. | {1} 알레르기 있어요. | 원인: penicillin=페니실린 / peanuts=땅콩 / shellfish=갑각류 / pollen=꽃가루 / latex=라텍스

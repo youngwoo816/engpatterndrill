@@ -519,7 +519,7 @@ Say hi to your mom for me. | 어머니께 안부 전해 줘.
 Tell Jenny I said hi. | 제니한테 안부 전해 줘.
 Give my best to your family. | 가족들께 안부 전해 줘.
 Send my love to the kids. | 애들한테 사랑한다고 전해 줘.
-Tell him congratulations from me. | 내가 축하한다고 전해 줘.
+Tell him I said congrats. | 내가 축하한다고 했다고 전해 줘.
 Say hello to everyone at work. | 회사 사람들한테 안부 전해 줘.
 Remember me to your parents. | 부모님께 안부 전해 드려.
 I'll pass that along. | 전해 줄게.

@@ -63,7 +63,7 @@ A | What's your biggest weakness? | 가장 큰 약점이 뭔가요?
 B | My weakness is public speaking, but I'm taking a class. | 제 약점은 발표지만 수업을 듣고 있어요.
 @19
 A | Why did you apply for this position? | 이 자리에 왜 지원하셨어요?
-B | The reason I applied is your focus on innovation. | 지원한 이유는 귀사의 혁신 중심 문화 때문이에요.
+B | The reason I applied is that I admire your focus on innovation. | 지원한 이유는 귀사의 혁신 중심 문화 때문이에요.
 ! The reason I applied is because I like it. | The reason I applied is that I like it. | The reason ~ is that이 정확해요
 @20
 A | Why do you want to leave your current job? | 왜 지금 직장을 떠나려고 하세요?

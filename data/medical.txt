@@ -24,7 +24,7 @@ Do you take walk-ins? | 예약 없이 와도 돼요?
 Do you take my insurance? | 제 보험 되나요?
 Do you take credit cards? | 카드 결제 돼요?
 Do you see children here? | 여기서 아이 진료도 해요?
-Do you have an English form? | 영어로 된 서류 있어요?
+Do you have this form in English? | 이 서류 영어로 된 거 있어요?
 Do I need a referral? | 의뢰서가 필요한가요?
 Is there an interpreter available? | 통역해 주실 분 있나요?
 Are you open on weekends? | 주말에도 진료해요?
@@ -379,7 +379,7 @@ Is it okay to give this to my child? | 아이한테 줘도 괜찮아요?
 Can I take it with my other medicine? | 다른 약이랑 같이 먹어도 돼요?
 Will it make me sleepy? | 졸려요?
 Can I drive after taking this? | 먹고 운전해도 돼요?
-Is it safe for breastfeeding? | 모유 수유 중에 먹어도 안전해요?
+Is this safe to take while I'm breastfeeding? | 모유 수유 중에 이거 먹어도 안전해요?
 Are there any side effects? | 부작용 있어요?
 
 ## Do you have ~? | ~ 있어요? | 약국 물품 찾기
@@ -441,7 +441,7 @@ What should I put for "emergency contact"? | "비상 연락처"엔 뭘 쓰면 �
 I don't understand this question. | 이 질문을 모르겠어요.
 Do I need to fill out both sides? | 양면 다 써야 해요?
 Can someone help me with this form? | 이 양식 작성 좀 도와주실 분 있어요?
-Here you go, it's all filled out. | 여기요, 다 작성했어요.
+Here you go. It's all filled out. | 여기요, 다 작성했어요.
 
 ## I'm here with my ~ | ~와 같이 왔어요 | 보호자로 왔을 때
 I'm here with my son. | 아들이랑 같이 왔어요.
@@ -457,7 +457,7 @@ Is it safe for him to go to school? | 학교 보내도 괜찮아요?
 Can I get a vaccine for my trip? | 여행 때문에 예방접종 받을 수 있을까요?
 Can I get extra medicine for my trip? | 여행 기간 동안 먹을 약 더 받을 수 있을까요?
 Do I need any shots for Thailand? | 태국 가려면 맞아야 할 주사 있어요?
-Can I get a letter for my medication? | 약 관련 소견서 받을 수 있을까요?
+Can I get a letter explaining why I need this medication? | 이 약이 왜 필요한지 적힌 소견서 받을 수 있을까요?
 Can I take this medicine on a plane? | 이 약 비행기에 가지고 타도 돼요?
 I need a fit-to-fly certificate. | 탑승 가능 확인서가 필요해요.
 What should I bring in my first-aid kit? | 구급상자에 뭘 챙기면 돼요?
@@ -563,14 +563,14 @@ Can you write it down? | 적어 주실 수 있어요?
 Can you draw it for me? | 그림으로 그려 주실 수 있어요?
 Can I use a translation app? | 번역 앱 써도 될까요?
 Do you have a Korean interpreter? | 한국어 통역사 있어요?
-Let me check I understood correctly. | 제가 제대로 이해했는지 확인할게요.
+Let me make sure I understood that correctly. | 제가 제대로 이해했는지 확인할게요.
 
 ## I lost my ~ | ~를 잃어버렸어요 | 약·처방 분실
 I lost my medicine. | 약을 잃어버렸어요.
 I lost my prescription. | 처방전을 잃어버렸어요.
 I left my pills at home. | 약을 집에 두고 왔어요.
 I ran out of my medication. | 약이 다 떨어졌어요.
-My luggage with my medicine got lost. | 약이 든 짐을 분실했어요.
+I lost my luggage, and my medication was inside. | 짐을 잃어버렸는데 그 안에 약이 있었어요.
 Can you call my doctor in Korea? | 한국에 있는 제 주치의한테 연락해 주실 수 있어요?
 I know the name of the medicine. | 약 이름은 알아요.
 Here's a photo of the label. | 라벨 사진 여기 있어요.

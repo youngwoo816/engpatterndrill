@@ -23,7 +23,7 @@ B | Do I need to take out my laptop? | 노트북도 꺼내야 하나요?
 A | Yes, please put it in a separate tray. | 네, 따로 바구니에 넣어 주세요.
 @6
 A | What's the purpose of your visit? | 방문 목적이 뭔가요?
-B | I'm here for vacation. | 여행하러 왔어요.
+B | I'm here for a short vacation. | 짧게 여행하러 왔어요.
 @7
 A | How long will you be staying? | 얼마나 머무실 건가요?
 B | I'm staying for ten days. | 열흘 머물 거예요.
@@ -70,7 +70,7 @@ A | Right this way. | 이쪽으로 오세요.
 A | Are you ready to order? | 주문하시겠어요?
 B | Yes, I'll have the chicken pasta. | 네, 치킨 파스타로 할게요.
 @18
-A | Anything else for the burger? | 버거에 더 요청하실 거 있으세요?
+A | Any changes to the burger? | 버거에 바꾸실 거 있으세요?
 B | Could I get it without pickles? | 피클 빼고 주실 수 있어요?
 A | No problem. | 문제없어요.
 @19
@@ -260,7 +260,7 @@ A | Your flight has been canceled. | 항공편이 취소됐어요.
 B | Canceled? What am I supposed to do now? | 취소요? 저 이제 어떻게 해야 해요?
 A | We'll rebook you on the next flight. | 다음 항공편으로 다시 예약해 드릴게요.
 @64
-A | Where are you? The dinner's starting. | 어디야? 저녁 시작해.
+A | Where are you? Dinner's starting. | 어디야? 저녁 시작해.
 B | I'm stuck in traffic. I'll be late. | 차가 막혀서 꼼짝 못 하고 있어. 늦을 거야.
 ! I'm stuck at the traffic. | I'm stuck in traffic. | 교통 체증에 갇힌 건 in traffic
 @65
